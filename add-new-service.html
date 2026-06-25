@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Service – Evemantik</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root { --orange:#F05A28; --dark-bg:#1a1333; --sidebar-width:250px; }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Segoe UI',sans-serif;background:#f9f9f9;color:#111;min-height:100vh;display:flex;flex-direction:column;}
+
+    /* SIDEBAR */
+    .sidebar{width:var(--sidebar-width);min-height:100vh;background:#fff;border-right:1px solid #eee;display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:200;overflow-y:auto;}
+    .sidebar-logo{padding:18px 20px 10px;font-size:1.35rem;font-weight:700;color:#111;text-decoration:none;display:block;}
+    .sidebar-logo span{color:var(--orange);}
+    .sidebar-nav{padding:8px 0;flex:1;}
+    .nav-label{font-size:.7rem;text-transform:uppercase;color:#aaa;font-weight:600;padding:14px 20px 4px;letter-spacing:.06em;}
+    .sidebar-link{display:flex;align-items:center;gap:10px;padding:9px 20px;color:#444;text-decoration:none;font-size:.9rem;transition:background .15s;cursor:pointer;}
+    .sidebar-link:hover{background:#f5f5f5;color:#111;}
+    .sidebar-link.active{background:var(--dark-bg);color:#fff;border-radius:8px;margin:0 10px;}
+    .unlock-box{margin:16px 14px;background:#f5f5f5;border-radius:10px;padding:14px;font-size:.8rem;color:#555;}
+    .unlock-box strong{display:block;font-size:.85rem;color:#111;margin-bottom:4px;}
+    .btn-create{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:600;font-size:.9rem;cursor:pointer;margin-top:10px;width:100%;}
+    .sidebar-user{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid #eee;font-size:.82rem;}
+    .avatar{width:34px;height:34px;background:var(--dark-bg);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;}
+    .avatar.sm{width:28px;height:28px;font-size:.65rem;}
+    .sidebar-user-name{font-weight:600;}
+    .sidebar-user-role{color:#888;font-size:.75rem;}
+
+    /* TOPBAR */
+    .topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:56px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:100;}
+    .topbar-title h6{font-size:1rem;font-weight:700;margin:0;}
+    .topbar-title p{font-size:.75rem;color:#888;margin:0;}
+    .topbar-right{display:flex;align-items:center;gap:12px;}
+    .search-bar{border:1px solid #ddd;border-radius:8px;padding:6px 14px;font-size:.82rem;outline:none;width:200px;background:#fafafa;}
+    .search-bar:focus{border-color:var(--orange);}
+    .icon-btn{background:none;border:none;font-size:1.2rem;color:#555;cursor:pointer;padding:4px;position:relative;}
+    .notif-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;position:absolute;top:2px;right:2px;}
+    .user-pill{display:flex;align-items:center;gap:6px;background:#f5f5f5;border-radius:20px;padding:4px 10px;font-size:.82rem;cursor:pointer;font-weight:600;}
+    .hamburger{display:none;background:none;border:none;font-size:1.4rem;color:#333;cursor:pointer;padding:4px;}
+
+    /* MAIN */
+    .main-content{margin-left:var(--sidebar-width);margin-top:56px;padding:28px;flex:1;}
+
+    /* STEP HEADER */
+    .step-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:16px;}
+    .step-header-left{display:flex;align-items:center;gap:14px;flex:1;}
+    .btn-back{background:#f0f0f0;border:none;border-radius:20px;padding:7px 16px;font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;color:#333;white-space:nowrap;}
+    .btn-back:hover{background:#e4e4e4;}
+    .step-title-wrap{flex:1;}
+    .step-title-wrap h5{font-size:1rem;font-weight:700;margin:0 0 4px;}
+    .progress-bar-wrap{height:3px;background:#e5e5e5;border-radius:2px;overflow:hidden;}
+    .progress-bar-fill{height:100%;background:var(--dark-bg);border-radius:2px;transition:width .35s ease;}
+    .step-label{font-size:.8rem;color:#888;white-space:nowrap;}
+
+    /* SECTION */
+    .section-heading{margin-bottom:18px;}
+    .section-heading h5{font-size:1.05rem;font-weight:700;margin:0 0 2px;}
+    .section-heading p{font-size:.82rem;color:#888;margin:0;}
+
+    /* FORM CARD */
+    .form-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:24px;margin-bottom:20px;}
+    .form-label-custom{font-size:.88rem;font-weight:600;margin-bottom:10px;display:block;}
+    .input-custom{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:.88rem;outline:none;color:#111;background:#fff;}
+    .input-custom:focus{border-color:#aaa;}
+    .input-custom::placeholder{color:#bbb;}
+    textarea.input-custom{resize:vertical;min-height:100px;}
+    .char-count{font-size:.75rem;color:#aaa;margin-top:6px;}
+    .form-divider{border:none;border-top:1px solid #f0f0f0;margin:20px 0;}
+
+    /* CATEGORY */
+    .category-list{display:flex;flex-wrap:wrap;gap:8px;}
+    .cat-pill{border:1px solid #ddd;border-radius:20px;padding:5px 14px;font-size:.8rem;cursor:pointer;background:#fff;color:#444;transition:all .15s;}
+    .cat-pill:hover{border-color:#aaa;}
+    .cat-pill.selected{background:var(--dark-bg);color:#fff;border-color:var(--dark-bg);}
+
+    /* PRICING TOGGLE */
+    .pricing-toggle{display:flex;gap:0;background:#f5f5f5;border-radius:10px;padding:4px;width:fit-content;margin-bottom:18px;}
+    .pricing-toggle button{border:none;background:none;border-radius:8px;padding:8px 22px;font-size:.85rem;font-weight:500;cursor:pointer;color:#666;transition:all .15s;}
+    .pricing-toggle button.active{background:#fff;color:#111;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+    .price-range-row{display:flex;gap:12px;}
+    .price-range-row .input-custom{flex:1;}
+
+    /* PHOTO UPLOAD */
+    .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
+    .photo-slot{border:1.5px dashed #ccc;border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#aaa;font-size:.78rem;gap:6px;transition:border-color .15s,background .15s;position:relative;overflow:hidden;background:#fafafa;}
+    .photo-slot:hover{border-color:#888;background:#f5f5f5;}
+    .photo-slot .bi{font-size:1.4rem;}
+    .photo-slot.has-image{border-style:solid;border-color:#ddd;}
+    .photo-slot.has-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .remove-photo{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;cursor:pointer;}
+    .upload-more-slot{border:1.5px dashed #ccc;border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#aaa;font-size:.78rem;gap:6px;background:#fafafa;max-width:calc(33.33% - 8px);}
+    .upload-more-slot:hover{border-color:#888;}
+    .upload-more-slot .bi{font-size:1.4rem;}
+    .photo-count{font-size:.75rem;color:#999;margin-top:8px;}
+
+    /* REVIEW TABLE */
+    .review-table{width:100%;border-collapse:collapse;}
+    .review-table tr{border-bottom:1px solid #f0f0f0;}
+    .review-table tr:last-child{border-bottom:none;}
+    .review-table td{padding:16px 20px;font-size:.9rem;}
+    .review-table td:first-child{color:#999;width:40%;}
+    .review-table td:last-child{font-weight:600;text-align:right;}
+
+    /* PRIMARY BTN */
+    .btn-primary-custom{display:block;width:100%;background:var(--dark-bg);color:#fff;border:none;border-radius:10px;padding:15px;font-size:.95rem;font-weight:700;cursor:pointer;text-align:center;transition:background .15s;}
+    .btn-primary-custom:hover{background:#2a1f50;}
+
+    /* STATUS SCREENS */
+    .status-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;min-height:420px;}
+    .status-icon-wrap{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:28px;}
+    .status-icon-wrap.blue{background:#e8f0fe;}
+    .status-icon-wrap.amber{background:#fff8e6;}
+    .status-icon-wrap.green{background:#e8f8ef;}
+    .status-icon-wrap svg{width:64px;height:64px;}
+    .status-screen h4{font-size:1.3rem;font-weight:800;margin-bottom:10px;}
+    .status-screen p{font-size:.9rem;color:#666;max-width:420px;margin:0 auto 28px;line-height:1.6;}
+
+    .review-progress-box{background:#f5f5f5;border-radius:10px;padding:14px 18px;width:100%;max-width:520px;margin-bottom:24px;}
+    .review-progress-label{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--orange);margin-bottom:10px;}
+    .review-progress-label .dot{width:8px;height:8px;background:var(--orange);border-radius:50%;}
+    .review-progress-track{height:6px;background:#e0e0e0;border-radius:4px;overflow:hidden;}
+    .review-progress-track-fill{height:100%;width:55%;background:var(--orange);border-radius:4px;}
+
+    .published-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+    .btn-view-services{background:var(--dark-bg);color:#fff;border:none;border-radius:10px;padding:13px 28px;font-size:.9rem;font-weight:700;cursor:pointer;}
+    .btn-view-services:hover{background:#2a1f50;}
+    .btn-add-another{background:#f0f0f0;color:#111;border:none;border-radius:10px;padding:13px 28px;font-size:.9rem;font-weight:600;cursor:pointer;}
+    .btn-add-another:hover{background:#e0e0e0;}
+    .btn-check-status{background:#f0f0f0;color:#111;border:none;border-radius:10px;padding:13px 20px;font-size:.9rem;font-weight:600;cursor:pointer;max-width:520px;width:100%;}
+    .btn-check-status:hover{background:#e0e0e0;}
+
+    .step-panel{display:none;}
+    .step-panel.active{display:block;}
+
+    /* FOOTER */
+    .site-footer{background:var(--dark-bg);color:#ccc;padding:48px 40px 24px;margin-left:var(--sidebar-width);}
+    .footer-brand{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:8px;}
+    .footer-tagline{font-size:.85rem;color:#aaa;max-width:260px;line-height:1.5;}
+    .footer-email-row{display:flex;gap:10px;margin-top:22px;}
+    .footer-email-row input{flex:1;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;padding:8px 14px;font-size:.82rem;outline:none;}
+    .footer-email-row input::placeholder{color:#aaa;}
+    .footer-email-row input:focus{border-color:var(--orange);}
+    .btn-subscribe{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:.82rem;font-weight:600;cursor:pointer;}
+    .footer-links a{display:block;color:#ccc;text-decoration:none;font-size:.85rem;margin-bottom:12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 18px;}
+    .footer-links a:hover{border-color:var(--orange);color:#fff;}
+    .footer-social{display:flex;flex-direction:column;gap:12px;font-size:.85rem;}
+    .footer-social a{color:#ccc;text-decoration:none;display:flex;align-items:center;gap:8px;}
+    .footer-social a:hover{color:#fff;}
+    .social-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+    .si-x{background:#000;color:#fff;}
+    .si-fb{background:#1877f2;color:#fff;}
+    .si-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;}
+    .si-li{background:#0a66c2;color:#fff;}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:16px;display:flex;gap:24px;flex-wrap:wrap;font-size:.78rem;color:#aaa;}
+    .footer-bottom a{color:#aaa;text-decoration:none;}
+    .footer-bottom a:hover{color:#fff;}
+
+    /* OVERLAY */
+    .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199;}
+    .sidebar-overlay.open{display:block;}
+
+    /* RESPONSIVE */
+    @media(max-width:767px){
+      .sidebar{transform:translateX(-100%);transition:transform .25s ease;}
+      .sidebar.open{transform:translateX(0);}
+      .topbar{left:0;padding:0 16px;}
+      .hamburger{display:block;}
+      .search-bar{display:none;}
+      .main-content{margin-left:0;padding:16px;}
+      .site-footer{margin-left:0;padding:32px 20px 16px;}
+      .photo-grid{grid-template-columns:repeat(2,1fr);}
+      .upload-more-slot{max-width:calc(50% - 6px);}
+      .price-range-row{flex-direction:column;}
+      .step-header{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <a class="sidebar-logo" href="#">Evemant<span>ik</span></a>
+  <div class="sidebar-nav">
+    <a class="sidebar-link" href="#"><i class="bi bi-house"></i> Home</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-calendar-event"></i> Explore Events</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-shop"></i> Vendor Marketplace</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-ticket"></i> My Tickets</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-bookmark"></i> Saved Events</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-wallet2"></i> Wallet</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-chat"></i> Messages</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-bell"></i> Notification</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-person"></i> Profile</a>
+    <div class="nav-label">Vendor</div>
+    <a class="sidebar-link" href="#"><i class="bi bi-speedometer2"></i> Vendor Dashboard</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-grid"></i> My Services</a>
+    <a class="sidebar-link active" href="#"><i class="bi bi-plus-circle"></i> Add Services</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-calendar-check"></i> Vendor Bookings</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-clipboard"></i> Booking Request</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-headset"></i> Contact &amp; Support</a>
+  </div>
+  <div class="unlock-box">
+    <strong>Unlock Organizer</strong>
+    Create your first event to unlock organizer tools
+    <button class="btn-create">Create Event</button>
+  </div>
+  <div class="sidebar-user">
+    <div class="avatar">AO</div>
+    <div>
+      <div class="sidebar-user-name">Alex Okonkwo</div>
+      <div class="sidebar-user-role">Vendor</div>
+    </div>
+  </div>
+</nav>
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="hamburger" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+    <div class="topbar-title">
+      <h6>Add New Service</h6>
+      <p>List a new service for organizers to book</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <input class="search-bar" type="text" placeholder="Search events, people…"/>
+    <button class="icon-btn"><i class="bi bi-bell"></i><span class="notif-dot"></span></button>
+    <div class="user-pill">
+      <div class="avatar sm">AO</div>
+      Alex <i class="bi bi-chevron-down" style="font-size:.7rem"></i>
+    </div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main-content" id="mainContent">
+
+  <!-- STEP 1 -->
+  <div class="step-panel active" id="step1">
+    <div class="step-header">
+      <div class="step-header-left">
+        <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+        <div class="step-title-wrap">
+          <h5>Add New Service</h5>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:25%"></div></div>
+        </div>
+      </div>
+      <div class="step-label">Step 1 of 4</div>
+    </div>
+    <div class="section-heading"><h5>Service Details</h5><p>Describe your service offering</p></div>
+    <div class="form-card">
+      <label class="form-label-custom">Service Title</label>
+      <input class="input-custom" id="serviceTitle" type="text" placeholder="e.g. Full-Day Wedding Photographic Package"/>
+      <hr class="form-divider"/>
+      <label class="form-label-custom">Category</label>
+      <div class="category-list" id="categoryList">
+        <button class="cat-pill" onclick="selectCat(this)">Catering</button>
+        <button class="cat-pill" onclick="selectCat(this)">Photography &amp; video</button>
+        <button class="cat-pill" onclick="selectCat(this)">Decoration</button>
+        <button class="cat-pill" onclick="selectCat(this)">Sound &amp; Lighting</button>
+        <button class="cat-pill" onclick="selectCat(this)">Makeup &amp; Beauty</button>
+        <button class="cat-pill" onclick="selectCat(this)">Security</button>
+        <button class="cat-pill" onclick="selectCat(this)">MC / Host</button>
+        <button class="cat-pill" onclick="selectCat(this)">Transportation</button>
+        <button class="cat-pill" onclick="selectCat(this)">Venue</button>
+      </div>
+      <hr class="form-divider"/>
+      <label class="form-label-custom">Description</label>
+      <textarea class="input-custom" id="serviceDesc" maxlength="500"
+        placeholder="Describe your service in detail. Include what's covered, your experience, and why clients should choose you…"
+        oninput="updateCharCount()"></textarea>
+      <div class="char-count" id="charCount">0/500 characters</div>
+    </div>
+    <button class="btn-primary-custom" onclick="goToStep(2)">Next: Pricing &nbsp;→</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-panel" id="step2">
+    <div class="step-header">
+      <div class="step-header-left">
+        <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+        <div class="step-title-wrap">
+          <h5>Add New Service</h5>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+      <div class="step-label">Step 2 of 4</div>
+    </div>
+    <div class="section-heading"><h5>Pricing Information</h5><p>Set your service pricing</p></div>
+    <div class="form-card">
+      <label class="form-label-custom">Pricing Type</label>
+      <div class="pricing-toggle">
+        <button class="active" id="btnFixed" onclick="setPricingType('fixed')">Fixed Price</button>
+        <button id="btnRange" onclick="setPricingType('range')">Price Range</button>
+      </div>
+      <div id="fixedPriceWrap">
+        <label class="form-label-custom">Price (₦)</label>
+        <input class="input-custom" id="fixedPrice" type="number" placeholder="e.g. 80000"/>
+      </div>
+      <div id="rangePriceWrap" style="display:none;">
+        <label class="form-label-custom">Price Range (₦)</label>
+        <div class="price-range-row">
+          <input class="input-custom" id="priceMin" type="number" placeholder="Min e.g. 50000"/>
+          <input class="input-custom" id="priceMax" type="number" placeholder="Max e.g. 150000"/>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary-custom" onclick="goToStep(3)">Next: Portfolio &nbsp;→</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-panel" id="step3">
+    <div class="step-header">
+      <div class="step-header-left">
+        <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+        <div class="step-title-wrap">
+          <h5>Add New Service</h5>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+      <div class="step-label">Step 3 of 4</div>
+    </div>
+    <div class="section-heading"><h5>Portfolio Photos</h5><p>Add photos to showcase your work</p></div>
+    <div class="form-card">
+      <div class="photo-grid" id="photoGrid">
+        <div class="photo-slot" onclick="triggerPhotoUpload(0)" id="slot0"><i class="bi bi-image"></i><span>Add Photo</span></div>
+        <div class="photo-slot" onclick="triggerPhotoUpload(1)" id="slot1"><i class="bi bi-image"></i><span>Add Photo</span></div>
+        <div class="photo-slot" onclick="triggerPhotoUpload(2)" id="slot2"><i class="bi bi-image"></i><span>Add Photo</span></div>
+      </div>
+      <div class="upload-more-slot" onclick="triggerMoreUpload()">
+        <i class="bi bi-upload"></i><span>Upload More</span>
+      </div>
+      <div class="photo-count" id="photoCount">0 / 3 Images selected. Recommended: 5-10 photos</div>
+      <input type="file" id="fileInput0" accept="image/*" style="display:none" onchange="handlePhoto(event,0)"/>
+      <input type="file" id="fileInput1" accept="image/*" style="display:none" onchange="handlePhoto(event,1)"/>
+      <input type="file" id="fileInput2" accept="image/*" style="display:none" onchange="handlePhoto(event,2)"/>
+      <input type="file" id="fileInputMore" accept="image/*" multiple style="display:none" onchange="handleMorePhotos(event)"/>
+    </div>
+    <button class="btn-primary-custom" onclick="goToStep(4)">Next: Review &nbsp;→</button>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-panel" id="step4">
+    <div class="step-header">
+      <div class="step-header-left">
+        <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+        <div class="step-title-wrap">
+          <h5>Add New Service</h5>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="step-label">Step 4 of 4</div>
+    </div>
+    <div class="section-heading"><h5>Review Service</h5><p>Confirm your service listing before publishing</p></div>
+    <div class="form-card" style="padding:0;overflow:hidden;">
+      <table class="review-table">
+        <tr><td>Title</td><td id="reviewTitle">—</td></tr>
+        <tr><td>Category</td><td id="reviewCategory">—</td></tr>
+        <tr><td>Price</td><td id="reviewPrice">—</td></tr>
+        <tr><td>Portfolio</td><td id="reviewPortfolio">0 images</td></tr>
+      </table>
+    </div>
+    <button class="btn-primary-custom" onclick="goToStep(5)">Submit for Review</button>
+  </div>
+
+  <!-- SCREEN 5: Submitted -->
+  <div class="step-panel" id="step5">
+    <div class="step-header" style="justify-content:flex-start;">
+      <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+    </div>
+    <div class="status-screen">
+      <div class="status-icon-wrap blue">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#3B6EF8" stroke-width="4"/>
+          <path d="M20 33l8 8 16-16" stroke="#3B6EF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4>Service Submitted!</h4>
+      <p>Your service is now under review. We'll notify you once it's approved</p>
+      <button class="btn-check-status" onclick="goToStep(6)">Check Review Status</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 6: Under Review -->
+  <div class="step-panel" id="step6">
+    <div class="step-header" style="justify-content:flex-start;">
+      <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+    </div>
+    <div class="status-screen">
+      <div class="status-icon-wrap amber">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#E09400" stroke-width="4"/>
+          <path d="M32 20v12l7 7" stroke="#E09400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4>Service Under Review</h4>
+      <p>Our team is reviewing your service listing. Estimated time: 2-4 hours</p>
+      <div class="review-progress-box">
+        <div class="review-progress-label"><span class="dot"></span> Review in progress</div>
+        <div class="review-progress-track"><div class="review-progress-track-fill"></div></div>
+      </div>
+      <button class="btn-primary-custom" style="max-width:520px;" onclick="goToStep(7)">Skip to Approved (Demo)</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 7: Published -->
+  <div class="step-panel" id="step7">
+    <div class="step-header" style="justify-content:flex-start;">
+      <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+    </div>
+    <div class="status-screen">
+      <div class="status-icon-wrap green">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#22a55b" stroke-width="4"/>
+          <path d="M20 33l8 8 16-16" stroke="#22a55b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4>Service Published!</h4>
+      <p>Your service is now live on the Evemantik marketplace.<br/>Organizers can now find and book you</p>
+      <div class="published-cta">
+        <button class="btn-view-services">View My Services</button>
+        <button class="btn-add-another" onclick="resetWizard()">Add Another</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" id="siteFooter">
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <div class="footer-brand">Evemantik</div>
+      <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+      <div class="footer-email-row">
+        <input type="email" placeholder="Your Email" id="footerEmail"/>
+        <button class="btn-subscribe" onclick="handleSubscribe()">Subscribe</button>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 offset-md-1">
+      <div class="footer-links">
+        <a href="#">Homepage</a>
+        <a href="#">About Us</a>
+        <a href="#">How it works</a>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="footer-social">
+        <a href="#"><span class="social-icon si-x"><i class="bi bi-twitter-x"></i></span> X (Twitter)</a>
+        <a href="#"><span class="social-icon si-fb"><i class="bi bi-facebook"></i></span> Facebook</a>
+        <a href="#"><span class="social-icon si-ig"><i class="bi bi-instagram"></i></span> Instagram</a>
+        <a href="#"><span class="social-icon si-li"><i class="bi bi-linkedin"></i></span> Linkedin</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>2026 Evemantik All right reserved</span>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms and Conditions</a>
+    <a href="#">Contact Support</a>
+  </div>
+</footer>
+
+<script>
+  let currentStep = 1;
+  let selectedCategory = '';
+  let photoCounts = [false, false, false];
+  let extraPhotos = 0;
+
+  function goToStep(n) {
+    document.getElementById('step' + currentStep).classList.remove('active');
+    currentStep = n;
+    document.getElementById('step' + currentStep).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n === 4) populateReview();
+  }
+
+  function goBack() {
+    if (currentStep > 1) goToStep(currentStep - 1);
+  }
+
+  function selectCat(el) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedCategory = el.textContent.trim();
+  }
+
+  function updateCharCount() {
+    const v = document.getElementById('serviceDesc').value.length;
+    document.getElementById('charCount').textContent = v + '/500 characters';
+  }
+
+  function setPricingType(type) {
+    if (type === 'fixed') {
+      document.getElementById('btnFixed').classList.add('active');
+      document.getElementById('btnRange').classList.remove('active');
+      document.getElementById('fixedPriceWrap').style.display = 'block';
+      document.getElementById('rangePriceWrap').style.display = 'none';
+    } else {
+      document.getElementById('btnRange').classList.add('active');
+      document.getElementById('btnFixed').classList.remove('active');
+      document.getElementById('fixedPriceWrap').style.display = 'none';
+      document.getElementById('rangePriceWrap').style.display = 'block';
+    }
+  }
+
+  function triggerPhotoUpload(idx) { document.getElementById('fileInput' + idx).click(); }
+  function triggerMoreUpload() { document.getElementById('fileInputMore').click(); }
+
+  function handlePhoto(event, idx) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const slot = document.getElementById('slot' + idx);
+      slot.classList.add('has-image');
+      slot.onclick = null;
+      slot.innerHTML = '<img src="' + e.target.result + '" alt="photo"/><button class="remove-photo" onclick="removePhoto(event,' + idx + ')"><i class="bi bi-x"></i></button>';
+      photoCounts[idx] = true;
+      updatePhotoCount();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleMorePhotos(event) {
+    extraPhotos += event.target.files.length;
+    updatePhotoCount();
+    document.getElementById('fileInputMore').value = '';
+  }
+
+  function removePhoto(event, idx) {
+    event.stopPropagation();
+    const slot = document.getElementById('slot' + idx);
+    slot.classList.remove('has-image');
+    slot.innerHTML = '<i class="bi bi-image"></i><span>Add Photo</span>';
+    slot.onclick = function(){ triggerPhotoUpload(idx); };
+    photoCounts[idx] = false;
+    document.getElementById('fileInput' + idx).value = '';
+    updatePhotoCount();
+  }
+
+  function updatePhotoCount() {
+    const filled = photoCounts.filter(Boolean).length + extraPhotos;
+    document.getElementById('photoCount').textContent = filled + ' / 3 Images selected. Recommended: 5-10 photos';
+  }
+
+  function populateReview() {
+    const title = document.getElementById('serviceTitle').value.trim() || '—';
+    const cat = selectedCategory || '—';
+    let price = '—';
+    const isFixed = document.getElementById('btnFixed').classList.contains('active');
+    if (isFixed) {
+      const v = document.getElementById('fixedPrice').value.trim();
+      price = v ? '₦' + Number(v).toLocaleString() : '—';
+    } else {
+      const mn = document.getElementById('priceMin').value.trim();
+      const mx = document.getElementById('priceMax').value.trim();
+      if (mn && mx) price = '₦' + Number(mn).toLocaleString() + ' – ₦' + Number(mx).toLocaleString();
+    }
+    const imgs = photoCounts.filter(Boolean).length + extraPhotos;
+    document.getElementById('reviewTitle').textContent = title;
+    document.getElementById('reviewCategory').textContent = cat;
+    document.getElementById('reviewPrice').textContent = price;
+    document.getElementById('reviewPortfolio').textContent = imgs + ' image' + (imgs !== 1 ? 's' : '');
+  }
+
+  function resetWizard() {
+    document.getElementById('serviceTitle').value = '';
+    document.getElementById('serviceDesc').value = '';
+    document.getElementById('charCount').textContent = '0/500 characters';
+    selectedCategory = '';
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('selected'));
+    document.getElementById('fixedPrice').value = '';
+    document.getElementById('priceMin').value = '';
+    document.getElementById('priceMax').value = '';
+    setPricingType('fixed');
+    [0,1,2].forEach(i => {
+      const slot = document.getElementById('slot' + i);
+      slot.classList.remove('has-image');
+      slot.innerHTML = '<i class="bi bi-image"></i><span>Add Photo</span>';
+      slot.onclick = function(){ triggerPhotoUpload(i); };
+      document.getElementById('fileInput' + i).value = '';
+    });
+    photoCounts = [false, false, false];
+    extraPhotos = 0;
+    updatePhotoCount();
+    goToStep(1);
+  }
+
+  function handleSubscribe() {
+    const email = document.getElementById('footerEmail').value.trim();
+    if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+    alert('Subscribed with ' + email + '!');
+    document.getElementById('footerEmail').value = '';
+  }
+
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+
+  function fixLayout() {
+    const ml = window.innerWidth <= 767 ? '0' : 'var(--sidebar-width)';
+    document.getElementById('mainContent').style.marginLeft = ml;
+    document.getElementById('siteFooter').style.marginLeft = ml;
+  }
+  window.addEventListener('resize', fixLayout);
+  fixLayout();
+</script>
+</body>
+</html>

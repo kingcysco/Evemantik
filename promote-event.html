@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Promote Event · Evemantik</title>
+<style>
+:root{
+  --bg:#f7f7fa; --surface:#fff; --ink:#0b0b12; --ink-2:#1b1b27; --muted:#6b6b7a;
+  --line:#ececf1; --line-2:#e3e3ea;
+  --brand:#1b0b2e; --brand-2:#2a1247; --orange:#ff5a1f; --green:#16a34a; --green-soft:#dcfce7;
+  --purple:#7c3aed; --purple-soft:#efe9ff; --blue:#2563eb; --blue-soft:#e6efff;
+  --footer:#1b0b2e;
+  --radius:14px; --shadow:0 1px 2px rgba(10,10,30,.04),0 8px 24px rgba(10,10,30,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+
+/* Layout */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:8px;padding:18px 18px 12px;font-weight:800;font-size:22px}
+.brand .e{color:var(--orange)}
+.brand .rest{background:linear-gradient(90deg,var(--brand) 30%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{padding:8px;overflow:auto;flex:1}
+.nav .group-sep{height:1px;background:var(--line);margin:8px 6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#26263a;font-size:14.5px;font-weight:500}
+.nav a:hover{background:#f3f3f8}
+.nav a.active{background:var(--brand);color:#fff}
+.nav a .ic{width:18px;height:18px;display:inline-grid;place-items:center;opacity:.9}
+.vendor-card{margin:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.vendor-card h4{margin:0 0 4px;color:var(--green);font-size:14px}
+.vendor-card p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.35}
+.vendor-card button{background:var(--green);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:13.5px}
+.me{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;flex:0 0 auto}
+.me .nm{font-size:14px;font-weight:600;line-height:1.1}
+.me .rl{font-size:12px;color:var(--muted)}
+
+/* Main */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 28px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-title h1{margin:0;font-size:20px}
+.top-title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.search{display:flex;align-items:center;gap:8px;background:#f1f1f6;border-radius:10px;padding:9px 12px;min-width:280px}
+.search input{border:0;background:transparent;outline:0;width:100%;font-size:14px}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#f1f1f6;position:relative}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.pill{display:flex;align-items:center;gap:8px;background:#f1f1f6;padding:5px 10px 5px 5px;border-radius:999px}
+.menu-btn{display:none;width:38px;height:38px;border-radius:10px;background:#f1f1f6;place-items:center}
+
+.content{padding:24px 28px 40px;max-width:1100px;width:100%;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:8px;background:#f1f1f6;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+.back:hover{background:#e9e9f0}
+
+/* Stepper header */
+.step-head{display:flex;align-items:center;gap:18px;margin:18px 0 6px;flex-wrap:wrap}
+.step-head .title{font-weight:700;border-bottom:2px solid var(--ink);padding:6px 2px}
+.step-head .count{margin-left:auto;color:var(--muted);font-size:14px}
+.progress{height:3px;background:#ececf1;border-radius:2px;overflow:hidden;margin:8px 0 20px}
+.progress > i{display:block;height:100%;background:var(--ink);transition:width .35s}
+
+/* Cards / sections */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.section-title{margin:18px 0 4px;font-size:18px}
+.section-sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+/* Step 1 hero */
+.hero{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:21/7;background:#000}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:.92;display:block}
+.hero .meta{position:absolute;left:18px;bottom:14px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero .meta h3{margin:0;font-size:20px}
+.hero .meta p{margin:2px 0 0;font-size:13px;opacity:.9}
+.why{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.why h3{margin:0 0 12px;font-size:16px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.why-card{padding:18px;border-radius:12px;text-align:center}
+.why-card .v{font-weight:800;font-size:20px;margin-top:4px}
+.why-card .l{color:var(--muted);font-size:13px}
+.why-card.p{background:var(--purple-soft);color:var(--purple)}
+.why-card.b{background:var(--blue-soft);color:var(--blue)}
+.why-card.g{background:var(--green-soft);color:var(--green)}
+.why-card .l,.why-card .v{color:#0b0b12}
+.why-card.p .ic,.why-card.b .ic,.why-card.g .ic{font-size:18px}
+.info{margin-top:16px;background:#f6f6fa;border-radius:12px;padding:18px}
+.info h4{margin:0 0 8px}
+.info p{margin:0 0 8px;color:#3a3a4a;font-size:14px;line-height:1.55}
+
+/* Step 2 chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{padding:9px 14px;border-radius:999px;background:#f1f1f6;color:#2b2b3a;font-size:13.5px;font-weight:500;border:1px solid transparent;transition:.15s}
+.chip:hover{background:#e9e9f0}
+.chip.on{background:var(--ink);color:#fff}
+.chip.on::before{content:"✓ ";margin-right:4px}
+.chips-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600}
+.chips-head .ring{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);position:relative}
+.chips-head .ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink)}
+.chips-foot{margin-top:14px;color:var(--muted);font-size:13.5px}
+
+/* Step 3 budget */
+.field{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}
+.input{width:100%;padding:14px 16px;border-radius:10px;border:1px solid var(--line-2);background:#f4f4f8;font-size:16px;font-weight:600;outline:none}
+.input:focus{border-color:var(--ink);background:#fff}
+.budgets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.b-pill{padding:12px;text-align:center;border-radius:8px;background:#f1f1f6;font-weight:600;font-size:14px;border:1px solid transparent}
+.b-pill.on{background:var(--ink);color:#fff}
+.duration{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.d-pill{padding:18px 8px;border-radius:10px;background:#fff;border:1px solid var(--line-2);text-align:center;transition:.15s}
+.d-pill .n{font-size:20px;font-weight:800}
+.d-pill .u{color:var(--muted);font-size:13px;font-weight:600}
+.d-pill.on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(0,0,0,.05)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#eef0f4;border-radius:12px;padding:16px;margin-top:18px;text-align:center}
+.summary .l{color:var(--muted);font-size:13px}
+.summary .v{font-weight:800;font-size:16px;margin-top:2px}
+
+/* Step 4 preview */
+.preview-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.preview-head{display:flex;justify-content:space-between;padding:12px 16px;color:var(--muted);font-size:13px}
+.preview-head .sp{color:var(--orange);font-weight:600}
+.preview-img{width:100%;aspect-ratio:21/6;object-fit:cover;display:block}
+.preview-body{padding:14px 16px}
+.tag-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.tag{padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.tag.music{background:var(--purple-soft);color:var(--purple)}
+.tag.promoted{color:var(--orange);font-weight:700;padding:3px 0}
+.preview-body h3{margin:2px 0 6px;font-size:17px}
+.preview-body .m{color:var(--muted);font-size:13px}
+.cta-dark{display:block;width:100%;background:var(--brand);color:#fff;padding:14px;border-radius:10px;font-weight:600;font-size:15px;text-align:center;margin-top:14px}
+.cta-dark:hover{background:#100620}
+.summary2{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.summary2 h3{margin:0 0 12px;font-size:16px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}
+.row .k{color:var(--muted)}
+.row .v{font-weight:700}
+
+/* Step 5 success */
+.success{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 12px}
+.success .ring{width:180px;height:180px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin-bottom:20px}
+.success .ring .check{width:120px;height:120px;border-radius:50%;border:6px solid var(--green);display:grid;place-items:center;color:var(--green);font-size:60px;font-weight:700}
+.success h2{margin:8px 0 6px;font-size:22px}
+.success p{margin:0;color:var(--muted);max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;background:#fff}
+.stat .v{font-size:24px;font-weight:800}
+.stat .l{color:var(--ink-2);font-size:13px;margin-top:2px}
+.stat .s{color:var(--muted);font-size:12px}
+
+/* CTAs bar */
+.cta-bar{margin-top:22px}
+.cta-bar .btn{display:block;width:100%;background:var(--brand);color:#fff;padding:16px;border-radius:12px;font-weight:700;font-size:15px;text-align:center}
+.cta-bar .btn:hover{background:#100620}
+.cta-bar .btn .ar{margin-left:6px}
+
+/* Footer (shared) */
+footer{background:var(--footer);color:#fff;padding:48px 28px 30px;margin-top:auto}
+.foot-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;align-items:start}
+.foot-brand h3{margin:0 0 10px;font-size:22px}
+.foot-brand p{margin:0 0 18px;color:#cfc6e0;font-size:14px;line-height:1.55;max-width:340px}
+.subscribe{display:flex;gap:10px;max-width:520px}
+.subscribe input{flex:1;padding:14px 16px;border-radius:8px;background:transparent;border:1.5px solid var(--orange);color:#fff;outline:none}
+.subscribe input::placeholder{color:#fff;opacity:.9}
+.subscribe button{background:var(--orange);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700}
+.foot-links{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.foot-links a{border:1.5px solid var(--orange);padding:12px 28px;border-radius:8px;font-weight:700;min-width:220px;text-align:center}
+.foot-social{display:flex;flex-direction:column;gap:14px}
+.foot-social a{display:flex;align-items:center;gap:12px;font-weight:600}
+.foot-social .sq{width:34px;height:34px;border-radius:6px;background:var(--orange);display:grid;place-items:center;color:#fff;font-weight:800}
+.foot-bottom{max-width:1200px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#cfc6e0;font-size:14px}
+.foot-bottom a:hover{color:#fff}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0b0b12;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Drawer / responsive */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+
+@media (max-width:1024px){
+  .why-grid,.summary,.stats,.budgets,.duration{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;height:100vh;width:280px;transform:translateX(-100%);transition:.25s;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:grid}
+  .topbar{grid-template-columns:auto 1fr auto;padding:12px 14px}
+  .search{min-width:0;display:none}
+  .top-title h1{font-size:17px}
+  .content{padding:18px 14px 30px}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-links a{width:100%;min-width:0}
+}
+@media (max-width:480px){
+  .why-grid,.summary,.stats,.duration{grid-template-columns:1fr}
+  .budgets{grid-template-columns:repeat(2,1fr)}
+  .step-head .count{width:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="e">E</span><span class="rest">vemantik</span></div>
+    <nav class="nav" id="nav">
+      <a href="#" data-nav="Home"><span class="ic">🏠</span>Home</a>
+      <a href="#" data-nav="Explore Events"><span class="ic">🔎</span>Explore Events</a>
+      <a href="#" data-nav="Vendor Marketplace"><span class="ic">🛍️</span>Vendor Marketplace</a>
+      <a href="#" data-nav="My Tickets"><span class="ic">🎫</span>My Tickets</a>
+      <a href="#" data-nav="Saved Events"><span class="ic">🔖</span>Saved Events</a>
+      <a href="#" data-nav="Wallet"><span class="ic">💳</span>Wallet</a>
+      <a href="#" data-nav="Notification"><span class="ic">🔔</span>Notification</a>
+      <a href="#" data-nav="Profile"><span class="ic">👤</span>Profile</a>
+      <div class="group-sep"></div>
+      <a href="#" data-nav="Create Event"><span class="ic">＋</span>Create Event</a>
+      <a href="#" data-nav="My Events"><span class="ic">📅</span>My Events</a>
+      <a href="#" data-nav="Edit Event"><span class="ic">📝</span>Edit Event</a>
+      <a href="#" data-nav="Attendee List"><span class="ic">👥</span>Attendee List</a>
+      <a href="#" data-nav="Ticket Management"><span class="ic">🎟️</span>Ticket Management</a>
+      <a href="#" data-nav="Analytics"><span class="ic">📊</span>Analytics</a>
+      <a href="#" class="active" data-nav="Promote Event"><span class="ic">📣</span>Promote Event</a>
+      <div class="group-sep"></div>
+      <a href="#" data-nav="Contact & Support"><span class="ic">🎧</span>Contact & Support</a>
+    </nav>
+    <div class="vendor-card">
+      <h4>Become a Vendor</h4>
+      <p>List your services and get booked by organizers</p>
+      <button onclick="toast('Vendor onboarding coming soon')">Get Started</button>
+    </div>
+    <div class="me">
+      <div class="avatar">AO</div>
+      <div><div class="nm">Alex Okonkwo</div><div class="rl">Organizer</div></div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="top-title">
+        <h1>Promote Event</h1>
+        <p>Boost your event visibility with targeted ads</p>
+      </div>
+      <div class="top-actions">
+        <div class="search"><span>🔎</span><input id="globalSearch" placeholder="Search events, people..."></div>
+        <button class="icon-btn" onclick="toast('No new notifications')" aria-label="Notifications">🔔<span class="dot"></span></button>
+        <button class="pill" onclick="toast('Profile menu')"><span class="avatar" style="width:28px;height:28px;font-size:11px">AO</span><span style="font-size:14px;font-weight:600">Alex</span><span style="color:#888">▾</span></button>
+      </div>
+    </header>
+
+    <section class="content">
+      <button class="back" id="backBtn">← Back</button>
+
+      <!-- STEP HEADER -->
+      <div class="step-head">
+        <div class="title">Promote Event</div>
+        <div class="count" id="stepCount">Step 1 of 5</div>
+      </div>
+      <div class="progress"><i id="progressBar" style="width:20%"></i></div>
+
+      <!-- STEP 1 -->
+      <div class="screen" data-step="1">
+        <div class="hero">
+          <img alt="Event cover" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=70&auto=format&fit=crop">
+          <div class="meta"><h3>Afrobeats Summer Festival 2026</h3><p>Jul 12, 2026</p></div>
+        </div>
+        <div class="why">
+          <h3>Why Promote?</h3>
+          <div class="why-grid">
+            <div class="why-card p"><div class="ic">👁️</div><div class="v">10x</div><div class="l">More Visibility</div></div>
+            <div class="why-card b"><div class="ic">👥</div><div class="v">50k+</div><div class="l">Wider Reach</div></div>
+            <div class="why-card g"><div class="ic">📈</div><div class="v">+40%</div><div class="l">Ticket Sales</div></div>
+          </div>
+        </div>
+        <div class="info">
+          <h4>Interest-Based Targeting</h4>
+          <p>Your ads are shown to users who selected matching interests during onboarding. Target "Music" and your event reaches Afrobeats fans directly. Reach the people who are most likely to attend your event by promoting it to users based on their interests and preferences.</p>
+          <p>For example, if you select Music as your target category, your promotion can be shown directly to users who follow music-related events, including Afrobeats concerts, live performances, DJ nights, and music festivals.</p>
+          <p>Interest-based targeting helps you maximize your marketing budget by reducing wasted impressions and increasing the likelihood of attracting attendees who are genuinely interested in your event.</p>
+        </div>
+        <div class="cta-bar"><button class="btn" data-go="2">Start Campaign Setup <span class="ar">→</span></button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="screen" data-step="2" hidden>
+        <h2 class="section-title">Select Target Audience</h2>
+        <p class="section-sub">Choose interests to target users who are likely to attend</p>
+        <div class="card">
+          <div class="chips-head"><span class="ring"></span> Interest Categories</div>
+          <div class="chips" id="chips"></div>
+          <div class="chips-foot" id="chipsFoot">0 categories selected · Estimated audience: 0 users</div>
+        </div>
+        <div class="cta-bar"><button class="btn" data-go="3">Set Budget <span class="ar">→</span></button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="screen" data-step="3" hidden>
+        <h2 class="section-title">Budget & Duration</h2>
+        <p class="section-sub">Set your campaign spend and how long it runs</p>
+        <div class="card">
+          <label class="field">Total Budget (₦)</label>
+          <input class="input" id="budgetInput" type="number" value="25000" min="1000" step="500">
+          <div class="budgets" id="budgets">
+            <button class="b-pill" data-b="5000">₦5,000</button>
+            <button class="b-pill" data-b="10000">₦10,000</button>
+            <button class="b-pill on" data-b="25000">₦25,000</button>
+            <button class="b-pill" data-b="50000">₦50,000</button>
+          </div>
+          <label class="field" style="margin-top:22px">Campaign Duration</label>
+          <div class="duration" id="duration">
+            <button class="d-pill" data-d="3"><div class="n">3</div><div class="u">days</div></button>
+            <button class="d-pill on" data-d="7"><div class="n">7</div><div class="u">days</div></button>
+            <button class="d-pill" data-d="14"><div class="n">14</div><div class="u">days</div></button>
+            <button class="d-pill" data-d="30"><div class="n">30</div><div class="u">days</div></button>
+          </div>
+          <div class="summary">
+            <div><div class="l">Daily Budget</div><div class="v" id="sDaily">₦3,571/day</div></div>
+            <div><div class="l">Est. Reach</div><div class="v" id="sReach">85,714+</div></div>
+            <div><div class="l">Duration</div><div class="v" id="sDur">7 days</div></div>
+          </div>
+        </div>
+        <div class="cta-bar"><button class="btn" data-go="4">Preview Campaign <span class="ar">→</span></button></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="screen" data-step="4" hidden>
+        <h2 class="section-title">Campaign Preview</h2>
+        <p class="section-sub">This is how your ad will appear to users</p>
+        <div class="preview-card">
+          <div class="preview-head"><span>Ad Preview · Home Feed</span><span class="sp">Sponsored</span></div>
+          <img class="preview-img" alt="" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=70&auto=format&fit=crop">
+          <div class="preview-body">
+            <div class="tag-row"><span class="tag music">Music</span><span class="tag promoted">Promoted</span></div>
+            <h3>Afrobeats Summer Festival 2026</h3>
+            <div class="m">Jul 12, 2026 · Eko Convention Centre</div>
+            <button class="cta-dark" onclick="toast('Preview only')">Get Ticket</button>
+          </div>
+        </div>
+        <div class="summary2">
+          <h3>Campaign Summary</h3>
+          <div class="row"><span class="k">Target Audiences</span><span class="v" id="rTargets">—</span></div>
+          <div class="row"><span class="k">Duration</span><span class="v" id="rDur">7 days</span></div>
+          <div class="row"><span class="k">Daily Budget</span><span class="v" id="rDaily">₦3,571</span></div>
+          <div class="row"><span class="k">Total Spend</span><span class="v" id="rTotal">₦25,000</span></div>
+          <div class="row"><span class="k">Estimated Reach</span><span class="v" id="rReach">85,714+ users</span></div>
+        </div>
+        <div class="cta-bar"><button class="btn" data-go="5">Proceed to Payment 💳</button></div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="screen" data-step="5" hidden>
+        <div class="success">
+          <div class="ring"><div class="check">✓</div></div>
+          <h2>Campaign Live! 🚀</h2>
+          <p id="liveMsg">Your event ad is now being shown across Evemantik.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">0</div><div class="l">Impressions</div><div class="s">so far</div></div>
+          <div class="stat"><div class="v">0</div><div class="l">Reach</div><div class="s">users</div></div>
+          <div class="stat"><div class="v" id="daysLeft">7</div><div class="l">Days Left</div><div class="s">remaining</div></div>
+        </div>
+        <div class="cta-bar"><button class="btn" onclick="toast('Analytics opening...')">View Campaign Analytics</button></div>
+      </div>
+
+    </section>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <h3>Evemantik</h3>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <form class="subscribe" onsubmit="subscribe(event)">
+            <input type="email" required placeholder="Your Email" id="subEmail">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="foot-links">
+          <a href="#" onclick="navFoot(event,'Homepage')">Homepage</a>
+          <a href="#" onclick="navFoot(event,'About Us')">About Us</a>
+          <a href="#" onclick="navFoot(event,'How it works')">How it works</a>
+        </div>
+        <div class="foot-social">
+          <a href="#" onclick="navFoot(event,'X')"><span class="sq">𝕏</span> X (Twitter)</a>
+          <a href="#" onclick="navFoot(event,'Facebook')"><span class="sq">f</span> Facebook</a>
+          <a href="#" onclick="navFoot(event,'Instagram')"><span class="sq">◎</span> Instagram</a>
+          <a href="#" onclick="navFoot(event,'LinkedIn')"><span class="sq">in</span> Linkedin</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>2026 Evemantik All right reserved</div>
+        <a href="#" onclick="navFoot(event,'Privacy Policy')">Privacy Policy</a>
+        <a href="#" onclick="navFoot(event,'Terms and Conditions')">Terms and Conditions</a>
+        <a href="#" onclick="navFoot(event,'Contact Support')">Contact Support</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- State ----------
+const interests = ["Music","Tech","Business","Food & Dining","Art & Culture","Sports","Fashion","Entertainment","Education","Health & Wellness","Entrepreneurship","Oil and Gas","Movies","Finance and Investing","Technology & Innovation","Software Development & Coding","Career & Professional Development","Startups & Innovation","Fitness","Drinks","Healthcare & Medical","Travel & Tourism","Photography & Videography","Real Estate & Property","Automotive & Mobility","Construction & Infrastructure","Shopping & Retails","Family & Parenting","Weddings & Celebrations","Charity & Non-profit","Agriculture & Agribusiness","Science & Research","Design & Creativity","Media & Content Creation","Outdoor & Adventure Activities"];
+const state = { step:1, selected:new Set(["Music","Entertainment"]), budget:25000, days:7 };
+
+// ---------- Toast ----------
+const toastEl = document.getElementById('toast');
+let tt;
+function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>toastEl.classList.remove('show'),2000); }
+
+// ---------- Drawer ----------
+const sidebar=document.getElementById('sidebar'), scrim=document.getElementById('scrim');
+document.getElementById('menuBtn').onclick=()=>{sidebar.classList.add('open');scrim.classList.add('on')};
+function closeDrawer(){sidebar.classList.remove('open');scrim.classList.remove('on')}
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active'); toast(a.dataset.nav+' selected'); closeDrawer();
+}));
+
+// ---------- Step navigation ----------
+function showStep(n){
+  state.step=Math.max(1,Math.min(5,n));
+  document.querySelectorAll('.screen').forEach(s=>s.hidden = (+s.dataset.step!==state.step));
+  document.getElementById('stepCount').textContent='Step '+state.step+' of 5';
+  document.getElementById('progressBar').style.width=(state.step*20)+'%';
+  if(state.step===4) syncReview();
+  if(state.step===5) {
+    document.getElementById('daysLeft').textContent=state.days;
+    const sel=[...state.selected];
+    document.getElementById('liveMsg').textContent='Your event ad is now being shown to '+(sel.join(', ')||'all')+' enthusiasts across Evemantik.';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  const next=+b.dataset.go;
+  if(next===3 && state.selected.size===0){ toast('Select at least one interest'); return; }
+  if(next===4 && (!state.budget||state.budget<1000)){ toast('Enter a valid budget'); return; }
+  if(next===5){ toast('Payment processed ✓'); }
+  showStep(next);
+}));
+document.getElementById('backBtn').onclick=()=>{ if(state.step>1) showStep(state.step-1); else toast('At the first step'); };
+
+// ---------- Step 2 chips ----------
+const chipsEl=document.getElementById('chips');
+function renderChips(){
+  chipsEl.innerHTML='';
+  interests.forEach(name=>{
+    const b=document.createElement('button');
+    b.className='chip'+(state.selected.has(name)?' on':'');
+    b.textContent=name;
+    b.onclick=()=>{ state.selected.has(name)?state.selected.delete(name):state.selected.add(name); renderChips(); updateChipsFoot(); };
+    chipsEl.appendChild(b);
+  });
+}
+function updateChipsFoot(){
+  const n=state.selected.size;
+  const reach=n*12000;
+  document.getElementById('chipsFoot').textContent=n+' categor'+(n===1?'y':'ies')+' selected · Estimated audience: '+reach.toLocaleString()+'+ users';
+}
+renderChips(); updateChipsFoot();
+
+// ---------- Step 3 budget ----------
+const budgetInput=document.getElementById('budgetInput');
+function setBudget(v){ state.budget=+v||0; budgetInput.value=state.budget; document.querySelectorAll('#budgets .b-pill').forEach(p=>p.classList.toggle('on',+p.dataset.b===state.budget)); updateSummary(); }
+function setDays(d){ state.days=+d; document.querySelectorAll('#duration .d-pill').forEach(p=>p.classList.toggle('on',+p.dataset.d===state.days)); updateSummary(); }
+function updateSummary(){
+  const daily=Math.round(state.budget/state.days);
+  const reach=daily*24;
+  document.getElementById('sDaily').textContent='₦'+daily.toLocaleString()+'/day';
+  document.getElementById('sReach').textContent=reach.toLocaleString()+'+';
+  document.getElementById('sDur').textContent=state.days+' days';
+}
+document.querySelectorAll('#budgets .b-pill').forEach(p=>p.onclick=()=>setBudget(p.dataset.b));
+document.querySelectorAll('#duration .d-pill').forEach(p=>p.onclick=()=>setDays(p.dataset.d));
+budgetInput.addEventListener('input',e=>setBudget(e.target.value));
+updateSummary();
+
+// ---------- Step 4 review ----------
+function syncReview(){
+  const sel=[...state.selected];
+  const daily=Math.round(state.budget/state.days);
+  document.getElementById('rTargets').textContent=sel.length?sel.join(', '):'—';
+  document.getElementById('rDur').textContent=state.days+' days';
+  document.getElementById('rDaily').textContent='₦'+daily.toLocaleString();
+  document.getElementById('rTotal').textContent='₦'+state.budget.toLocaleString();
+  document.getElementById('rReach').textContent=(daily*24).toLocaleString()+'+ users';
+}
+
+// ---------- Footer ----------
+function subscribe(e){ e.preventDefault(); const v=document.getElementById('subEmail').value; toast('Subscribed: '+v); e.target.reset(); }
+function navFoot(e,name){ e.preventDefault(); toast(name+' clicked'); }
+
+// search
+document.getElementById('globalSearch').addEventListener('keydown',e=>{ if(e.key==='Enter') toast('Searching: '+e.target.value); });
+
+showStep(1);
+</script>
+</body>
+</html>

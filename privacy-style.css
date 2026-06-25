@@ -1,0 +1,110 @@
+:root {
+    --primary-purple: #1A0B2E;
+    --accent-purple: #2D0C4E;
+    --orange-cta: #FF5C00;
+    --bg-gray: #F8F9FA;
+    --text-muted: #6C757D;
+    --border-color: #E9ECEF;
+    --dark-purple-footer: #120621;
+    --light-muted: #A0A0A0;
+}
+
+html, body {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.extra-small {
+    font-size: 0.75rem;
+}
+
+.text-purple { color: var(--primary-purple); }
+.bg-purple { background-color: var(--primary-purple); }
+.bg-dark-purple { background-color: var(--dark-purple-footer); }
+.text-orange { color: var(--orange-cta); }
+.btn-orange { 
+    background-color: var(--orange-cta); 
+    color: white;
+    border: none;
+}
+.btn-orange:hover {
+    background-color: #e65200;
+    color: white;
+}
+
+.text-light-muted { color: var(--light-muted); }
+.border-light-muted { border-color: #2D2D2D !important; }
+
+/* Header Styling */
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+/* Content Styling */
+.content-wrapper {
+    max-width: 900px;
+}
+
+.policy-content h2 {
+    font-size: 2.5rem;
+}
+
+.policy-content section h4 {
+    color: #000;
+    margin-top: 2rem;
+}
+
+.policy-content ul {
+    padding-left: 1.2rem;
+}
+
+.policy-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer Styling */
+.bg-dark-input {
+    background-color: #1F1133 !important;
+}
+
+.bg-dark-input::placeholder {
+    color: #666;
+}
+
+.footer-links .btn-outline-light {
+    border-color: #333;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.footer-links .btn-outline-light:hover {
+    background-color: #222;
+    border-color: #444;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+    .policy-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .footer-links .btn-outline-light {
+        width: 100%;
+    }
+}

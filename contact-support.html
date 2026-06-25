@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evemantik – Contact &amp; Support</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens ─────────────────────────────────────────── */
+    :root {
+      --brand-red:    #E8311A;
+      --brand-navy:   #1A1A2E;
+      --brand-dark:   #111118;
+      --text-primary: #1A1A2E;
+      --text-muted:   #6B7280;
+      --border:       #E5E7EB;
+      --bg-light:     #F9FAFB;
+      --white:        #FFFFFF;
+      --footer-bg:    #111118;
+      --radius-sm:    6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text-primary);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Sora', sans-serif;
+      color: var(--brand-navy);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Navbar ─────────────────────────────────────────── */
+    .site-navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0 1.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .site-navbar .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .navbar-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .navbar-logo .eve { color: var(--brand-navy); }
+    .navbar-logo .man { color: var(--brand-red);  }
+    .navbar-logo .tik { color: var(--brand-navy); }
+
+    .navbar-centre {
+      flex: 1;
+      text-align: center;
+    }
+    .navbar-centre .page-title {
+      font-family: 'Sora', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .navbar-centre .page-sub {
+      font-size: .72rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-shrink: 0;
+    }
+
+    .search-bar {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: .35rem .9rem;
+      font-size: .8rem;
+      width: 200px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-bar:focus { border-color: var(--brand-red); }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .icon-btn:hover { color: var(--brand-red); }
+
+    .notif-badge {
+      position: absolute;
+      top: 0; right: 0;
+      width: 8px; height: 8px;
+      background: var(--brand-red);
+      border-radius: 50%;
+      border: 1.5px solid var(--white);
+    }
+
+    .avatar-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--brand-navy);
+      color: var(--white);
+      font-size: .75rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+    }
+
+    /* ── Mobile drawer ──────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px; left: 0;
+      width: 100%;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-search {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: .5rem 1rem;
+      font-size: .85rem;
+      outline: none;
+    }
+
+    /* ── Sub-nav ────────────────────────────────────────── */
+    .sub-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: .6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: .3rem .75rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .back-btn:hover { background: var(--bg-light); }
+
+    .sub-nav-label {
+      font-size: .85rem;
+      font-weight: 600;
+      border-bottom: 2px solid var(--text-primary);
+      padding-bottom: 2px;
+    }
+
+    /* ── Main Content ───────────────────────────────────── */
+    .main-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .intro-text {
+      font-size: .95rem;
+      color: var(--text-primary);
+      margin-bottom: .3rem;
+    }
+
+    /* Contact info block */
+    .contact-block {
+      margin-top: 1rem;
+    }
+    .contact-block-title {
+      font-size: .9rem;
+      font-weight: 600;
+      margin-bottom: .5rem;
+      color: var(--text-primary);
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      font-size: .9rem;
+      margin-bottom: .4rem;
+      color: var(--text-primary);
+    }
+    .contact-item i {
+      color: var(--brand-red);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .contact-item a { color: var(--brand-red); }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* Hours table */
+    .hours-block {
+      margin-top: 1.2rem;
+    }
+    .hours-title {
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+      color: var(--text-primary);
+    }
+    .hours-row {
+      display: flex;
+      gap: 1.5rem;
+      font-size: .88rem;
+      margin-bottom: .2rem;
+      flex-wrap: wrap;
+    }
+    .hours-day  { min-width: 200px; color: var(--text-primary); }
+    .hours-time { color: var(--text-muted); }
+    .hours-closed { color: var(--brand-red); font-weight: 600; }
+
+    /* Divider */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* FAQ heading */
+    .faq-heading {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 1.2rem;
+    }
+
+    /* FAQ accordion */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: .9rem 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 1rem;
+    }
+    .faq-question-text {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+    }
+    .faq-icon {
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: transform .25s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--brand-red); }
+
+    .faq-answer {
+      font-size: .88rem;
+      color: var(--text-muted);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+      padding-top: 0;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-top: .5rem;
+    }
+
+    /* Special FAQ blocks (Fraud / Stay Connected) */
+    .faq-special {
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-special-title {
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: .25rem;
+    }
+    .faq-special-body {
+      font-size: .88rem;
+      color: var(--text-muted);
+    }
+    .faq-special-body a { color: var(--brand-red); }
+    .faq-special-body a:hover { text-decoration: underline; }
+
+    /* Tagline */
+    .tagline {
+      margin-top: 1.8rem;
+      font-size: .88rem;
+      color: var(--text-muted);
+    }
+    .tagline .brand-name { color: var(--brand-red); font-weight: 800; }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    .site-footer {
+      background: var(--footer-bg);
+      color: var(--white);
+      padding: 3rem 1.5rem 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .footer-tagline {
+      font-size: .9rem;
+      color: #9CA3AF;
+      max-width: 260px;
+      line-height: 1.5;
+      margin-bottom: 1.4rem;
+    }
+    .email-row {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .email-input {
+      flex: 1;
+      min-width: 160px;
+      border: 1px solid #374151;
+      background: transparent;
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      padding: .6rem 1rem;
+      font-size: .85rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .email-input::placeholder { color: #6B7280; }
+    .email-input:focus { border-color: var(--brand-red); }
+    .subscribe-btn {
+      background: var(--brand-red);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: .6rem 1.4rem;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .subscribe-btn:hover { background: #c8281a; }
+
+    .footer-nav-btn {
+      display: block;
+      width: 100%;
+      border: 1px solid #374151;
+      background: transparent;
+      color: var(--white);
+      text-align: center;
+      padding: .6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: .6rem;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .footer-nav-btn:hover { border-color: var(--brand-red); background: rgba(232,49,26,.08); }
+
+    .social-list { list-style: none; padding: 0; margin: 0; }
+    .social-list li {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .7rem;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+    .social-icon {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .si-x  { background: #000; }
+    .si-fb { background: #1877F2; }
+    .si-ig { background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .si-li { background: #0A66C2; }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #1F2937;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom span, .footer-bottom a { font-size: .78rem; color: #6B7280; }
+    .footer-bottom a:hover { color: var(--white); }
+    .footer-bottom-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .search-bar, .navbar-centre { display: none; }
+      .hamburger-btn { display: flex; }
+      .faq-heading { font-size: 1.4rem; }
+      .hours-day { min-width: 160px; }
+    }
+    @media (max-width: 480px) {
+      .main-content { padding: 1.5rem 1rem 3rem; }
+      .hours-row { gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════ -->
+  <header class="site-navbar">
+    <div class="nav-inner">
+      <div class="navbar-logo">
+        <span class="eve">Eve</span><span class="man">man</span><span class="tik">tik</span>
+      </div>
+
+      <div class="navbar-centre">
+        <p class="page-title">Contact &amp; Support</p>
+        <p class="page-sub">Need Help? We're Here for You</p>
+      </div>
+
+      <div class="navbar-right">
+        <input class="search-bar" type="search" placeholder="Search events, people…" aria-label="Search" />
+        <button class="icon-btn" aria-label="Notifications">
+          <i class="bi bi-bell"></i>
+          <span class="notif-badge"></span>
+        </button>
+        <button class="avatar-btn" aria-label="User account">OY</button>
+        <span style="font-size:.82rem;font-weight:500;color:var(--text-primary);">Ola</span>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <input class="mobile-search" type="search" placeholder="Search events, people…" aria-label="Mobile search" />
+  </div>
+
+  <!-- ══ SUB-NAV ══════════════════════════════════════════ -->
+  <nav class="sub-nav" aria-label="Breadcrumb">
+    <button class="back-btn" id="backBtn">
+      <i class="bi bi-arrow-left"></i> Back
+    </button>
+    <span class="sub-nav-label">Evemantik Contact &amp; Support</span>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Intro -->
+    <p class="intro-text">
+      Whether you're an event organizer, attendee, vendor, or partner, our support team is available to assist you.
+    </p>
+
+    <!-- Customer Support contacts -->
+    <div class="contact-block">
+      <p class="contact-block-title">Customer Support</p>
+
+      <div class="contact-item">
+        <i class="bi bi-envelope"></i>
+        <span>Email: <a href="mailto:support@evemantik.com">support@evemantik.com</a></span>
+      </div>
+      <div class="contact-item">
+        <i class="bi bi-briefcase"></i>
+        <span>Business Inquiries: <a href="mailto:business@evemantik.com">business@evemantik.com</a></span>
+      </div>
+      <div class="contact-item">
+        <i class="bi bi-handshake"></i>
+        <span>Partnerships: <a href="mailto:partnerships@evemantik.com">partnerships@evemantik.com</a></span>
+      </div>
+    </div>
+
+    <!-- Support Hours -->
+    <div class="hours-block">
+      <p class="hours-title">Support Hours:</p>
+      <div class="hours-row">
+        <span class="hours-day">Monday – Friday:</span>
+        <span class="hours-time">8:00 AM – 6:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday:</span>
+        <span class="hours-time">9:00 AM – 2:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday &amp; Public Holidays:</span>
+        <span class="hours-closed">Closed</span>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- FAQ -->
+    <h2 class="faq-heading">Frequently Asked Questions</h2>
+
+    <div class="faq-list" id="faqList">
+
+      <div class="faq-item">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          <span class="faq-question-text">How do I buy a ticket?</span>
+          <i class="bi bi-plus faq-icon"></i>
+        </div>
+        <div class="faq-answer">Browse an event, select your preferred ticket type, complete payment, and receive your digital ticket instantly.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          <span class="faq-question-text">How do I access my ticket?</span>
+          <i class="bi bi-plus faq-icon"></i>
+        </div>
+        <div class="faq-answer">All purchased tickets are available in your account dashboard and can be downloaded to your device.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          <span class="faq-question-text">Can I get a refund?</span>
+          <i class="bi bi-plus faq-icon"></i>
+        </div>
+        <div class="faq-answer">Refund eligibility depends on the event organizer's refund policy.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          <span class="faq-question-text">How do organizers create events?</span>
+          <i class="bi bi-plus faq-icon"></i>
+        </div>
+        <div class="faq-answer">Create an organizer account, access the dashboard, and follow the event creation process.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          <span class="faq-question-text">How do I report a problem?</span>
+          <i class="bi bi-plus faq-icon"></i>
+        </div>
+        <div class="faq-answer">Contact our support team via email with details of the issue, and we will assist you as quickly as possible.</div>
+      </div>
+
+    </div>
+
+    <!-- Report Abuse -->
+    <div class="faq-special">
+      <p class="faq-special-title">Report Abuse or Fraud</p>
+      <p class="faq-special-body">
+        If you suspect fraudulent tickets, suspicious activities, or platform misuse, please contact:<br />
+        <a href="mailto:fraud@evemantik.com">fraud@evemantik.com</a>
+      </p>
+    </div>
+
+    <!-- Stay Connected -->
+    <div class="faq-special" style="border-bottom:none;">
+      <p class="faq-special-title">Stay Connected</p>
+      <p class="faq-special-body">
+        Follow Evemantik on our social media channels for updates, announcements, and upcoming events.
+      </p>
+    </div>
+
+    <!-- Tagline -->
+    <p class="tagline">
+      <span class="brand-name">Evemantik</span> — Simplifying Event Management and Ticketing.
+    </p>
+
+  </main>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container-fluid">
+      <div class="row g-4">
+
+        <!-- Brand + subscribe -->
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="footer-logo">Evemantik</div>
+          <p class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <div class="email-row">
+            <input type="email" class="email-input" placeholder="Your Email" aria-label="Newsletter email" />
+            <button class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div class="col-0 col-lg-2 d-none d-lg-block"></div>
+
+        <!-- Nav links -->
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="#"><button class="footer-nav-btn">Homepage</button></a>
+          <a href="#"><button class="footer-nav-btn">About Us</button></a>
+          <a href="#"><button class="footer-nav-btn">How it works</button></a>
+        </div>
+
+        <!-- Social -->
+        <div class="col-6 col-md-4 col-lg-4">
+          <ul class="social-list">
+            <li>
+              <span class="social-icon si-x"><i class="bi bi-twitter-x"></i></span>
+              X (Twitter)
+            </li>
+            <li>
+              <span class="social-icon si-fb"><i class="bi bi-facebook"></i></span>
+              Facebook
+            </li>
+            <li>
+              <span class="social-icon si-ig"><i class="bi bi-instagram"></i></span>
+              Instagram
+            </li>
+            <li>
+              <span class="social-icon si-li"><i class="bi bi-linkedin"></i></span>
+              Linkedin
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms and Conditions</a>
+          <a href="#">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ── Hamburger toggle ─────────────────────────────── */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu   = document.getElementById('mobileMenu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      hamburgerBtn.querySelector('i').className = isOpen ? 'bi bi-x' : 'bi bi-list';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburgerBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', false);
+        hamburgerBtn.querySelector('i').className = 'bi bi-list';
+      }
+    });
+
+    /* ── Back button ──────────────────────────────────── */
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (window.history.length > 1) history.back();
+    });
+
+    /* ── FAQ accordion ────────────────────────────────── */
+    document.querySelectorAll('.faq-question').forEach((q) => {
+      const activate = () => {
+        const item     = q.closest('.faq-item');
+        const isOpen   = item.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-item').forEach((i) => {
+          i.classList.remove('open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', false);
+        });
+
+        // Open clicked (if it wasn't already open)
+        if (!isOpen) {
+          item.classList.add('open');
+          q.setAttribute('aria-expanded', true);
+        }
+      };
+
+      q.addEventListener('click', activate);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    });
+
+    /* ── Subscribe ────────────────────────────────────── */
+    document.getElementById('subscribeBtn').addEventListener('click', () => {
+      const input = document.querySelector('.email-input');
+      const email = input.value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!email || !emailRe.test(email)) {
+        input.style.borderColor = '#E8311A';
+        input.focus();
+        return;
+      }
+
+      const btn = document.getElementById('subscribeBtn');
+      input.style.borderColor = '#10B981';
+      btn.textContent = 'Subscribed ✓';
+      btn.style.background = '#10B981';
+      input.value = '';
+
+      setTimeout(() => {
+        btn.textContent = 'Subscribe';
+        btn.style.background = '';
+        input.style.borderColor = '';
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>

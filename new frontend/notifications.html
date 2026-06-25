@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Event Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="notifications-style.css">
+</head>
+<body>
+    <div class="container-fluid h-100 p-0">
+        <div class="row g-0 h-100">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3 h-100 d-flex flex-column">
+                    <div class="px-4 mb-4">
+                        <div class="logo-icon bg-purple text-white rounded p-2 d-inline-block">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section px-4 mb-3">
+                        <h6 class="text-uppercase text-muted small fw-bold">Main</h6>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-house-door me-2"></i> Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-search me-2"></i> Explore Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-shop me-2"></i> Vendor Marketplace</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-ticket-perforated me-2"></i> My Tickets</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bookmark me-2"></i> Saved Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-wallet2 me-2"></i> Wallet</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-chat-left-dots me-2"></i> Messages</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#"><i class="bi bi-bell me-2"></i> Notifications</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-person me-2"></i> Profile</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section px-4 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <h6 class="text-uppercase text-muted small fw-bold mb-0">Organizer</h6>
+                            <span class="badge bg-orange ms-2">PRO</span>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-plus-lg me-2"></i> Create Event</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-calendar-event me-2"></i> My Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-pencil-square me-2"></i> Edit Event</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-people me-2"></i> Attendee List</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-ticket-detailed me-2"></i> Ticket Management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bar-chart me-2"></i> Analytics</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-megaphone me-2"></i> Promote Event</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-auto p-4 border-top">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar bg-dark text-white rounded-circle me-2">TB</div>
+                            <div class="user-info">
+                                <p class="mb-0 text-muted extra-small">Organizer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top Header -->
+                <header class="d-flex justify-content-between align-items-center py-3 border-bottom mb-4">
+                    <div class="header-title">
+                        <h2 class="h4 mb-0 fw-bold">Notifications</h2>
+                        <p class="text-muted small mb-0">Stay up to date</p>
+                    </div>
+                    <div class="header-actions d-flex align-items-center">
+                        <div class="search-box me-3 d-none d-lg-block">
+                            <input type="text" class="form-control rounded-pill bg-light border-0 px-4" placeholder="Search events, people...">
+                        </div>
+                        <button class="btn btn-link text-dark position-relative me-2">
+                            <i class="bi bi-bell"></i>
+                            <span class="position-absolute top-25 start-75 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                        </button>
+                        <div class="d-flex align-items-center bg-light rounded-pill px-2 py-1">
+                            <div class="avatar-sm bg-purple text-white rounded-circle me-2">AO</div>
+                            <span class="small fw-bold me-2 d-none d-sm-inline">Thowo</span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </div>
+                        <button class="btn d-md-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar">
+                            <i class="bi bi-list fs-4"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="notifications-container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-0 fw-bold">Notifications</h5>
+                            <p class="text-muted small">3 unread notifications</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-light btn-sm text-muted rounded-pill px-3"><i class="bi bi-check2-all me-1"></i> Mark all read</button>
+                            <button class="btn btn-light btn-sm text-muted rounded-circle"><i class="bi bi-gear"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Chips -->
+                    <div class="filter-chips d-flex gap-2 mb-4 overflow-auto pb-2">
+                        <button class="btn btn-dark btn-sm rounded-pill px-4">All</button>
+                        <button class="btn btn-light btn-sm rounded-pill px-3 text-muted">Tickets</button>
+                        <button class="btn btn-light btn-sm rounded-pill px-3 text-muted">Reminders</button>
+                        <button class="btn btn-light btn-sm rounded-pill px-3 text-muted">Vendor</button>
+                        <button class="btn btn-light btn-sm rounded-pill px-3 text-muted">Bookings</button>
+                        <button class="btn btn-light btn-sm rounded-pill px-3 text-muted">Promotions</button>
+                    </div>
+
+                    <!-- Notification List -->
+                    <div class="notification-list">
+                        <!-- Notification Item 1 (Unread Purple) -->
+                        <div class="notification-card unread-purple p-3 mb-3 d-flex align-items-start">
+                            <div class="notif-icon-container bg-purple-light text-purple rounded p-2 me-3">
+                                <i class="bi bi-ticket-perforated"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-1 fw-bold small">Ticket Confirmed</h6>
+                                    <span class="dot-indicator bg-purple"></span>
+                                </div>
+                                <p class="mb-1 text-muted extra-small">Your ticket for Afrobeats Summer Festival 2026 has been confirmed. Check your email for the QR code.</p>
+                                <span class="text-muted extra-small">2 min ago</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 2 (Unread Orange) -->
+                        <div class="notification-card unread-orange p-3 mb-3 d-flex align-items-start">
+                            <div class="notif-icon-container bg-orange-light text-orange rounded p-2 me-3">
+                                <i class="bi bi-bell"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-1 fw-bold small">Event Tomorrow!</h6>
+                                    <span class="dot-indicator bg-orange"></span>
+                                </div>
+                                <p class="mb-1 text-muted extra-small">Don't forget - Naija Art Weekend starts tomorrow at 10:00 AM at Nike Art Gallery, Lekki.</p>
+                                <span class="text-muted extra-small">1 hr ago</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 3 (Unread Green) -->
+                        <div class="notification-card unread-green p-3 mb-3 d-flex align-items-start">
+                            <div class="notif-icon-container bg-green-light text-green rounded p-2 me-3">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-1 fw-bold small">Vendor Application Approved</h6>
+                                    <span class="dot-indicator bg-green"></span>
+                                </div>
+                                <p class="mb-1 text-muted extra-small">Congratulations! Your vendor application for Bright Lens Photography has been approved. You can now list services.</p>
+                                <span class="text-muted extra-small">3 hrs ago</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 4 (Read) -->
+                        <div class="notification-card p-3 mb-3 d-flex align-items-start border">
+                            <div class="notif-icon-container bg-light text-muted rounded p-2 me-3">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold small">Booking Request Received</h6>
+                                <p class="mb-1 text-muted extra-small">You have a new booking request from Kemi Adeyemi for Event Photography & Video on Jun 28.</p>
+                                <span class="text-muted extra-small">5 hrs ago</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 5 (Read) -->
+                        <div class="notification-card p-3 mb-3 d-flex align-items-start border">
+                            <div class="notif-icon-container bg-light text-muted rounded p-2 me-3">
+                                <i class="bi bi-tag"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold small">Early Bird Discount!</h6>
+                                <p class="mb-1 text-muted extra-small">Lagos Tech Summit 2026 - Get 20% off tickets for the next 24 hours. Use code EARLYBIRD.</p>
+                                <span class="text-muted extra-small">Yesterday</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 6 (Read) -->
+                        <div class="notification-card p-3 mb-3 d-flex align-items-start border">
+                            <div class="notif-icon-container bg-light text-muted rounded p-2 me-3">
+                                <i class="bi bi-bell"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold small">Event This Weekend</h6>
+                                <p class="mb-1 text-muted extra-small">Burna Boy Live Experience is this Saturday at Teslim Balogun Stadium. Doors open at 5 PM.</p>
+                                <span class="text-muted extra-small">2 days ago</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 7 (Read) -->
+                        <div class="notification-card p-3 mb-3 d-flex align-items-start border">
+                            <div class="notif-icon-container bg-light text-muted rounded p-2 me-3">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold small">Registration Successful</h6>
+                                <p class="mb-1 text-muted extra-small">You are registered for the Entrepreneurship Bootcamp on Jul 5. Your free ticket is ready.</p>
+                                <span class="text-muted extra-small">Yesterday</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification Item 8 (Read) -->
+                        <div class="notification-card p-3 mb-3 d-flex align-items-start border">
+                            <div class="notif-icon-container bg-light text-muted rounded p-2 me-3">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold small">Booking Confirmed by Vendor</h6>
+                                <p class="mb-1 text-muted extra-small">Bright Lens Photography has confirmed your booking request for the DevFest Lagos 2026 event.</p>
+                                <span class="text-muted extra-small">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="notifications-script.js"></script>
+</body>
+</html>

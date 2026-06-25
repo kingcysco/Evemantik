@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+
+    <link rel="stylesheet" href="login.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="blob-top-right"></div>
+
+    <div class="container">
+      <!-- Left Panel -->
+      <div class="left-panel">
+        <img class="left-image" src="./auth-illustration.png" alt="" />
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <div class="login-card">
+          <h1>Welcome back</h1>
+
+          <p class="subtitle">
+            Sign In your account securely by using your email and password
+          </p>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label>Email</label>
+
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" placeholder="Enter your email" required />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label>Password</label>
+
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                required
+              />
+
+              <button type="button" id="togglePassword" class="eye-btn">
+                <i class="fa-solid fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember -->
+          <div class="FG-link">
+            <div class="terms-row">
+            <input type="checkbox" id="terms" />
+            <label for="terms"> Save Password </label>
+          </div>
+          <div class="forgot-link">
+            <a href="./fogetpass.html">Forgot password</a>
+          </div>
+          </div>
+          <!-- Login -->
+          <a href="./new.html">
+            <button class="login-btn">Sign In</button>
+          </a>
+
+          <!-- Divider -->
+          <div class="or-divider">
+            <span>Or</span>
+          </div>
+
+          <!-- Google -->
+
+          <a href="google.com" class="a">
+            <button class="google-btn">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
+                alt="Google"
+              />
+              Sign in with Google
+            </button>
+          </a>
+
+          <div class="signup">
+            Don't have an account?
+            <a href="./Create.html">
+              Sign Up
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/javascript/login.js"></script>
+  </body>
+</html>

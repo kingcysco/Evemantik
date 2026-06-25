@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Evemantik — Ticket Management</title>
+<style>
+:root{
+  --purple:#1b0738;--accent:#7c3aed;--accent-soft:#ede9fe;
+  --orange:#ff5a1f;--green:#16a34a;--green-soft:#dcfce7;
+  --blue:#3b82f6;--blue-soft:#dbeafe;
+  --bg:#f7f7fb;--card:#fff;--ink:#0b0b16;--muted:#6b7280;--line:#eceaf3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{padding:20px 22px;font-weight:800;font-size:22px}
+.brand .e{background:linear-gradient(180deg,#ff5a1f,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#1f2937;font-size:14.5px}
+.nav a:hover{background:#f5f3ff}
+.nav a.active{background:var(--purple);color:#fff}
+.ico{width:18px;display:inline-flex;justify-content:center}
+.cta{margin:14px;background:#f1fbf3;border:1px solid #d6f3df;border-radius:14px;padding:14px}
+.cta h4{margin:0 0 4px;color:#0f5132;font-size:13px}
+.cta p{margin:0 0 10px;color:#5b6b63;font-size:12.5px;line-height:1.4}
+.cta button{background:#16a34a;color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;width:100%}
+.me{margin-top:auto;padding:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.me small{display:block;color:var(--muted);font-size:12px}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.menu-btn{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center}
+.h-title h1{margin:0;font-size:18px}
+.h-title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.search{margin-left:auto;flex:0 1 320px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:999px;background:#f8f7fc;font-size:13.5px;outline:none}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9ca3af}
+.bell{width:38px;height:38px;border-radius:50%;background:#f1f0f7;display:grid;place-items:center;position:relative}
+.bell::after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--orange);border-radius:50%;border:2px solid #fff}
+.userchip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line)}
+
+.content{padding:22px 28px 40px;display:flex;flex-direction:column;gap:16px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:14px;border:1px solid var(--line)}
+.stat.p{background:#f5f1ff;border-color:#e5d9ff}
+.stat.g{background:#effaf2;border-color:#cfeed8}
+.stat.b{background:#eff6ff;border-color:#d6e7fb}
+.stat .n{font-size:28px;font-weight:800}
+.stat.p .n{color:var(--accent)}
+.stat.g .n{color:var(--green)}
+.stat.b .n{color:var(--blue)}
+.stat small{display:block;color:#374151;font-size:13.5px}
+
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools .find{flex:1;min-width:220px;position:relative}
+.tools .find input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:12px;background:#f4f3f9;font-size:14px;outline:none}
+.tools .find svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;font-weight:600;font-size:13.5px;border:1px solid var(--line);background:#fff}
+.btn.dark{background:#0b0b16;color:#fff;border-color:#0b0b16}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tk-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tk-head h4{margin:0;font-size:14.5px}
+.tk-head small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+.qr{width:56px;height:56px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;border-radius:6px;padding:4px;background:#fff;border:1px solid #f1f0f7;flex:0 0 56px}
+.qr i{background:#e5e7eb;border-radius:1px}
+.qr i.on{background:var(--accent)}
+.qid{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#374151;background:#f6f5fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tk-foot{display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px}
+.pill.s{background:var(--green-soft);color:#15803d}
+.pill.n{background:var(--blue-soft);color:#1d4ed8}
+.dl{width:30px;height:30px;border-radius:50%;background:#f1f0f7;display:grid;place-items:center;color:#6b7280}
+.dl:hover{background:#e7e5ef}
+
+footer{background:var(--purple);color:#fff;padding:40px 28px 22px;margin-top:auto}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;max-width:1200px}
+.f-grid h2{font-size:24px;margin:0 0 12px}
+.f-grid p{color:#cbb8e6;line-height:1.6;margin:0 0 18px;max-width:380px}
+.sub{display:flex;gap:10px;max-width:520px}
+.sub input{flex:1;padding:14px 18px;border-radius:12px;border:2px solid var(--orange);background:transparent;color:#fff;outline:none;font-size:14px}
+.sub input::placeholder{color:#cbb8e6}
+.sub button{background:var(--orange);color:#fff;padding:0 22px;border-radius:12px;font-weight:700}
+.f-links{display:flex;flex-direction:column;gap:12px}
+.f-links button{border:2px solid #fff;border-radius:999px;padding:12px 22px;font-weight:600}
+.f-soc{display:flex;flex-direction:column;gap:12px}
+.f-soc a{display:flex;align-items:center;gap:10px;font-weight:600}
+.f-soc .si{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.copy{border-top:1px solid #3a1a66;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#cbb8e6;font-size:13.5px}
+.copy a{color:#fff;font-weight:600}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#0b0b16;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.backdrop.show{display:block}
+
+@media (max-width:1100px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:-300px;width:280px;z-index:30;transition:left .25s}
+  .side.open{left:0}
+  .menu-btn{display:inline-flex}
+  .search{display:none}
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .content{padding:18px}
+  footer{padding:30px 18px}
+  .top{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><span class="e">E</span>vemantik</div>
+    <nav class="nav">
+      <a href="#" data-nav><span class="ico">🏠</span> Home</a>
+      <a href="#" data-nav><span class="ico">🧭</span> Explore Events</a>
+      <a href="#" data-nav><span class="ico">🛍️</span> Vendor Marketplace</a>
+      <a href="#" data-nav><span class="ico">🎟️</span> My Tickets</a>
+      <a href="#" data-nav><span class="ico">🔖</span> Saved Events</a>
+      <a href="#" data-nav><span class="ico">💳</span> Wallet</a>
+      <a href="#" data-nav><span class="ico">🔔</span> Notification</a>
+      <a href="#" data-nav><span class="ico">👤</span> Profile</a>
+      <a href="#" data-nav><span class="ico">＋</span> Create Event</a>
+      <a href="#" data-nav><span class="ico">📅</span> My Events</a>
+      <a href="#" data-nav><span class="ico">📝</span> Edit Event</a>
+      <a href="#" data-nav><span class="ico">👥</span> Attendee List</a>
+      <a href="#" data-nav class="active"><span class="ico">🎫</span> Ticket Management</a>
+      <a href="#" data-nav><span class="ico">📊</span> Analytics</a>
+      <a href="#" data-nav><span class="ico">📣</span> Promote Event</a>
+      <a href="#" data-nav><span class="ico">🎧</span> Contact & Support</a>
+    </nav>
+    <div class="cta">
+      <h4>Become a Vendor</h4>
+      <p>List your services and get booked by organizers</p>
+      <button onclick="toast('Vendor onboarding started')">Get Started</button>
+    </div>
+    <div class="me">
+      <div class="av">AO</div>
+      <div><strong>Alex Okonkwo</strong><small>Organizer</small></div>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="bd" onclick="toggleSide()"></div>
+
+  <div class="main">
+    <div class="top">
+      <button class="menu-btn" onclick="toggleSide()" aria-label="Menu">☰</button>
+      <div class="h-title">
+        <h1>Ticket management</h1>
+        <p>QR codes and check-in status</p>
+      </div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input placeholder="Search events, people..." />
+      </div>
+      <button class="bell" onclick="toast('No new notifications')">🔔</button>
+      <button class="userchip"><span class="av" style="width:28px;height:28px">AO</span><span>Alex ▾</span></button>
+    </div>
+
+    <div class="content">
+      <div class="stats">
+        <div class="stat p"><div class="n" id="s-total">6</div><small>Total Issued</small></div>
+        <div class="stat g"><div class="n" id="s-scan">3</div><small>Scanned / Checked In</small></div>
+        <div class="stat b"><div class="n" id="s-not">3</div><small>Not Yet Scanned</small></div>
+      </div>
+
+      <div class="tools">
+        <div class="find">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" placeholder="Search by holder or QR ID..." />
+        </div>
+        <button class="btn" onclick="syncTickets()">⟳ Sync</button>
+        <button class="btn dark" onclick="exportCsv()">⬇ Export</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <footer>
+      <div class="f-grid">
+        <div>
+          <h2>Evemantik</h2>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <form class="sub" onsubmit="event.preventDefault();subscribe()">
+            <input id="em" type="email" placeholder="Your Email" required />
+            <button>Subscribe</button>
+          </form>
+        </div>
+        <div class="f-links">
+          <button onclick="toast('Go to Homepage')">Homepage</button>
+          <button onclick="toast('About Us')">About Us</button>
+          <button onclick="toast('How it works')">How it works</button>
+        </div>
+        <div class="f-soc">
+          <a href="#" onclick="event.preventDefault();toast('X (Twitter)')"><span class="si" style="background:var(--orange);color:#fff">𝕏</span> X (Twitter)</a>
+          <a href="#" onclick="event.preventDefault();toast('Facebook')"><span class="si" style="background:#1877f2;color:#fff">f</span> Facebook</a>
+          <a href="#" onclick="event.preventDefault();toast('Instagram')"><span class="si" style="background:#e1306c;color:#fff">◎</span> Instagram</a>
+          <a href="#" onclick="event.preventDefault();toast('LinkedIn')"><span class="si" style="background:#0a66c2;color:#fff">in</span> Linkedin</a>
+        </div>
+      </div>
+      <div class="copy">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#" onclick="event.preventDefault();toast('Privacy Policy')">Privacy Policy</a>
+        <a href="#" onclick="event.preventDefault();toast('Terms and Conditions')">Terms and Conditions</a>
+        <a href="#" onclick="event.preventDefault();toast('Contact Support')">Contact Support</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const tickets=[
+  {name:'Chinonso Obi',type:'VIP',event:'DevFest Lagos 2026',id:'QR-DEVF-001',scanned:'8:14 AM'},
+  {name:'Amaka Nwosu',type:'General',event:'DevFest Lagos 2026',id:'QR-DEVF-002',scanned:null},
+  {name:'Emeka Okeke',type:'Early Bird',event:'DevFest Lagos 2026',id:'QR-DEVF-003',scanned:'8:22 AM'},
+  {name:'Fatima Abubakar',type:'General',event:'DevFest Lagos 2026',id:'QR-DEVF-004',scanned:null},
+  {name:'Segun Adeyemi',type:'VIP',event:'DevFest Lagos 2026',id:'QR-DEVF-005',scanned:'8:09 AM'},
+  {name:'Ngozi Eze',type:'General',event:'DevFest Lagos 2026',id:'QR-DEVF-006',scanned:null},
+  {name:'Oluwakayode Idowu',type:'General',event:'DevFest Lagos 2026',id:'QR-DEVF-007',scanned:null},
+  {name:'Azeezat Adegoke',type:'VIP',event:'DevFest Lagos 2026',id:'QR-DEVF-008',scanned:'8:09 AM'},
+  {name:'Elizabeth Adeyemi',type:'General',event:'DevFest Lagos 2026',id:'QR-DEVF-009',scanned:null}
+];
+
+function qrPattern(seed){
+  let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))>>>0;
+  let s='';
+  for(let i=0;i<49;i++){
+    h=(h*1664525+1013904223)>>>0;
+    s+=`<i class="${(h>>(i%24))&1?'on':''}"></i>`;
+  }
+  return s;
+}
+
+function render(list){
+  const g=document.getElementById('grid');
+  if(!list.length){ g.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#6b7280;padding:30px">No tickets match your search.</div>'; return; }
+  g.innerHTML=list.map(t=>`
+    <div class="tk">
+      <div class="tk-head">
+        <div>
+          <h4>${t.name}</h4>
+          <small>${t.type} · ${t.event}</small>
+        </div>
+        <div class="qr" aria-hidden="true">${qrPattern(t.id)}</div>
+      </div>
+      <div class="qid">${t.id}</div>
+      <div class="tk-foot">
+        ${t.scanned
+          ? `<span class="pill s">✓ Scanned ${t.scanned}</span>`
+          : `<span class="pill n">▦ Not Scanned</span>`}
+        <button class="dl" onclick="downloadQR('${t.id}')" title="Download QR">⬇</button>
+      </div>
+    </div>`).join('');
+}
+
+function updateStats(){
+  document.getElementById('s-total').textContent=tickets.length;
+  document.getElementById('s-scan').textContent=tickets.filter(t=>t.scanned).length;
+  document.getElementById('s-not').textContent=tickets.filter(t=>!t.scanned).length;
+}
+
+function filterTickets(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  render(tickets.filter(t=> !q || t.name.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)));
+}
+
+function syncTickets(){
+  toast('Syncing tickets...');
+  setTimeout(()=>toast('All tickets up to date'),900);
+}
+function exportCsv(){
+  const rows=[['Name','Type','Event','QR ID','Status','Scanned At']];
+  tickets.forEach(t=>rows.push([t.name,t.type,t.event,t.id,t.scanned?'Scanned':'Not Scanned',t.scanned||'']));
+  const csv=rows.map(r=>r.map(c=>`"${(c+'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  const a=document.createElement('a'); a.href=url; a.download='tickets.csv'; a.click(); URL.revokeObjectURL(url);
+  toast('Export started');
+}
+function downloadQR(id){ toast('Downloading '+id); }
+
+function toggleSide(){ document.getElementById('side').classList.toggle('open');
+  document.getElementById('bd').classList.toggle('show'); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show');
+  clearTimeout(window._t); window._t=setTimeout(()=>t.classList.remove('show'),1800); }
+function subscribe(){ const e=document.getElementById('em'); if(!e.value) return;
+  toast('Subscribed: '+e.value); e.value=''; }
+
+document.querySelectorAll('[data-nav]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    toast(a.textContent.trim()+' selected');
+    if(innerWidth<=900) toggleSide();
+  });
+});
+document.getElementById('q').addEventListener('input',filterTickets);
+
+updateStats(); render(tickets);
+</script>
+</body>
+</html>

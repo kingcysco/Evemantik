@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Event Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./message-style.css">
+</head>
+<body>
+    <div class="container-fluid h-100 p-0">
+        <div class="row g-0 h-100">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3 h-100 d-flex flex-column">
+                    <div class="px-4 mb-4">
+                        <div class="logo-icon bg-purple text-white rounded p-2 d-inline-block">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section px-4 mb-3">
+                        <h6 class="text-uppercase text-muted small fw-bold">Main</h6>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-house-door me-2"></i> Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-search me-2"></i> Explore Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-ticket-perforated me-2"></i> My Tickets</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bookmark me-2"></i> Saved Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#"><i class="bi bi-chat-left-dots me-2"></i> Messages</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-person me-2"></i> Profile</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section px-4 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <h6 class="text-uppercase text-muted small fw-bold mb-0">Organizer</h6>
+                            <span class="badge bg-orange ms-2">PRO</span>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-plus-lg me-2"></i> Create Event</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-calendar-event me-2"></i> My Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-people me-2"></i> Attendee List</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-ticket-detailed me-2"></i> Ticket Management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bar-chart me-2"></i> Analytics</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-auto p-4 border-top">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar bg-dark text-white rounded-circle me-2">TB</div>
+                            <div class="user-info">
+                                <p class="mb-0 small fw-bold">Organizer</p>
+                                <p class="mb-0 text-muted extra-small">Towobola Badmus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top Header -->
+                <header class="d-flex justify-content-between align-items-center py-3 border-bottom mb-4">
+                    <div class="header-title">
+                        <h2 class="h4 mb-0">Messages</h2>
+                        <p class="text-muted small mb-0">Stay connected with organizers & vendors</p>
+                    </div>
+                    <div class="header-actions d-flex align-items-center">
+                        <div class="search-box me-3 d-none d-lg-block">
+                            <input type="text" class="form-control rounded-pill bg-light border-0 px-4" placeholder="Search events, people...">
+                        </div>
+                        <button class="btn btn-link text-dark position-relative me-2">
+                            <i class="bi bi-bell"></i>
+                            <span class="position-absolute top-25 start-75 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                        </button>
+                        <div class="d-flex align-items-center bg-light rounded-pill px-2 py-1">
+                            <div class="avatar-sm bg-purple text-white rounded-circle me-2">Th</div>
+                            <span class="small fw-bold me-2 d-none d-sm-inline">Thowo</span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </div>
+                        <button class="btn d-md-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar">
+                            <i class="bi bi-list fs-4"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="row h-chat-container">
+                    <!-- Message List -->
+                    <div class="col-lg-4 border-end pe-0 h-100 d-flex flex-column">
+                        <div class="px-3 mb-3">
+                            <input type="text" class="form-control bg-light border-0 py-2 px-3" placeholder="Search messages...">
+                        </div>
+                        <div class="message-list flex-grow-1 overflow-auto">
+                            <!-- Message Item Active -->
+                            <div class="message-item active p-3 d-flex align-items-center">
+                                <div class="avatar bg-purple text-white rounded-circle me-3 position-relative">
+                                    DL
+                                    <span class="status-indicator online"></span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0 fw-bold small">DevFest Lagos Team</h6>
+                                        <span class="text-muted extra-small">2m</span>
+                                    </div>
+                                    <p class="mb-0 text-primary extra-small fw-bold">Organizer</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="mb-0 text-muted extra-small text-truncate">Your ticket has been confirmed!</p>
+                                        <span class="badge rounded-pill bg-dark extra-small">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Message Item -->
+                            <div class="message-item p-3 d-flex align-items-center">
+                                <div class="avatar bg-blue text-white rounded-circle me-3">KA</div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0 fw-bold small">Kemi Adeyemi</h6>
+                                        <span class="text-muted extra-small">14m</span>
+                                    </div>
+                                    <p class="mb-0 text-primary extra-small fw-bold">Attendee</p>
+                                    <p class="mb-0 text-muted extra-small text-truncate">Are you coming to the festival?</p>
+                                </div>
+                            </div>
+                            <!-- Message Item -->
+                            <div class="message-item p-3 d-flex align-items-center">
+                                <div class="avatar bg-success text-white rounded-circle me-3 position-relative">
+                                    SL
+                                    <span class="status-indicator online"></span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0 fw-bold small">Sound & Lights Co.</h6>
+                                        <span class="text-muted extra-small">1h</span>
+                                    </div>
+                                    <p class="mb-0 text-success extra-small fw-bold">Vendor</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="mb-0 text-muted extra-small text-truncate">We can handle AV setup for #80k</p>
+                                        <span class="badge rounded-pill bg-dark extra-small">1</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Message Item -->
+                            <div class="message-item p-3 d-flex align-items-center">
+                                <div class="avatar bg-info text-white rounded-circle me-3">AF</div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0 fw-bold small">Afrobeats Festival HQ</h6>
+                                        <span class="text-muted extra-small">3h</span>
+                                    </div>
+                                    <p class="mb-0 text-primary extra-small fw-bold">Organizer</p>
+                                    <p class="mb-0 text-muted extra-small text-truncate">VIP upgrade is available. Interested?</p>
+                                </div>
+                            </div>
+                            <!-- Message Item -->
+                            <div class="message-item p-3 d-flex align-items-center">
+                                <div class="avatar bg-primary text-white rounded-circle me-3">TO</div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0 fw-bold small">Tunde Olatunji</h6>
+                                        <span class="text-muted extra-small">1d</span>
+                                    </div>
+                                    <p class="mb-0 text-primary extra-small fw-bold">Attendee</p>
+                                    <p class="mb-0 text-muted extra-small text-truncate">See you at the bootcamp!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Window -->
+                    <div class="col-lg-8 h-100 d-flex flex-column bg-white">
+                        <!-- Chat Header -->
+                        <div class="chat-header p-3 border-bottom d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar bg-purple text-white rounded-circle me-3">DL</div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">DevFest Lagos Team</h6>
+                                    <p class="mb-0 text-success extra-small">Online • <span class="text-muted">Organizer</span></p>
+                                </div>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="btn btn-light btn-sm rounded-circle me-1"><i class="bi bi-telephone"></i></button>
+                                <button class="btn btn-light btn-sm rounded-circle me-1"><i class="bi bi-camera-video"></i></button>
+                                <button class="btn btn-light btn-sm rounded-circle"><i class="bi bi-three-dots"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages -->
+                        <div class="chat-body flex-grow-1 p-4 overflow-auto bg-light-gray">
+                            <!-- Received Message -->
+                            <div class="message-group mb-4">
+                                <div class="message-bubble received p-3 mb-1">
+                                    Hi Alex! Welcome to DevFest Lagos 2026 🥳
+                                </div>
+                                <div class="text-muted extra-small ms-1">9:00 AM</div>
+                            </div>
+
+                            <!-- Received Message -->
+                            <div class="message-group mb-4">
+                                <div class="message-bubble received p-3 mb-1">
+                                    Your ticket has been confirmed! Please save your QR code for entry.
+                                </div>
+                                <div class="text-muted extra-small ms-1">9:01 AM</div>
+                            </div>
+
+                            <!-- Sent Message -->
+                            <div class="message-group mb-4 text-end">
+                                <div class="message-bubble sent p-3 mb-1 d-inline-block text-start">
+                                    Amazing! Thank you so much. Really looking forward to it!
+                                </div>
+                                <div class="text-muted extra-small me-1">9:15 AM</div>
+                            </div>
+
+                            <!-- Received Message -->
+                            <div class="message-group mb-4">
+                                <div class="message-bubble received p-3 mb-1">
+                                    We'll send the full schedule next week. Stay tuned!
+                                </div>
+                                <div class="text-muted extra-small ms-1">9:16 AM</div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="chat-footer p-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control rounded-pill bg-light border-0 py-2 px-4" placeholder="Type a message...">
+                                <button class="btn btn-light rounded-circle ms-2" type="button">
+                                    <i class="bi bi-send text-muted"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="./message-script.js"></script>
+</body>
+</html>

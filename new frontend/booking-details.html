@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details - Event Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #1A0B2E;
+            --accent-purple: #2D0C4E;
+            --orange-pro: #FF8A00;
+            --green-success: #00A676;
+            --green-light: #F0FBF4;
+            --red-decline: #FF4D4D;
+            --red-light: #FFF5F5;
+            --bg-gray: #F8F9FA;
+            --text-muted: #6C757D;
+            --border-color: #E9ECEF;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+        }
+
+        .extra-small {
+            font-size: 0.75rem;
+        }
+
+        .bg-purple { background-color: var(--accent-purple); }
+        .bg-orange { background-color: var(--orange-pro); }
+        .bg-success-light { background-color: var(--green-light); }
+
+        /* Sidebar Styling */
+        #sidebar {
+            background-color: #FFFFFF;
+            border-right: 1px solid var(--border-color);
+            z-index: 1000;
+            min-height: 100vh;
+        }
+
+        .sidebar .nav-link {
+            color: #333;
+            font-weight: 500;
+            padding: 0.6rem 0;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .sidebar .nav-link:hover {
+            color: var(--accent-purple);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: var(--primary-purple);
+            color: white !important;
+            border-radius: 8px;
+            padding-left: 15px;
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+
+        /* Vendor Promo Card */
+        .vendor-promo-card {
+            background-color: #F8FBF9;
+            border: 1px solid #E6F4EA;
+            border-radius: 12px;
+        }
+
+        .btn-green-started {
+            background-color: var(--green-success);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Chat Styling */
+        .chat-container {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .message-sent {
+            background-color: var(--primary-purple);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+
+        .message-received {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            color: #333;
+            margin-right: auto;
+            border-bottom-left-radius: 2px;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* Timeline Styling */
+        .timeline-item {
+            position: relative;
+            padding-left: 25px;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 20px;
+            bottom: 0;
+            width: 2px;
+            background-color: #E9ECEF;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #E9ECEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .timeline-dot.active {
+            background-color: var(--green-success);
+            color: white;
+            font-size: 0.6rem;
+        }
+
+        /* Action Buttons */
+        .btn-accept {
+            background-color: var(--green-light);
+            color: var(--green-success);
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-decline {
+            background-color: var(--red-light);
+            color: var(--red-decline);
+            border: none;
+            font-weight: bold;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 991.98px) {
+            .booking-sidebar {
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            #sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            #sidebar.show {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid h-100 p-0">
+        <div class="row g-0 h-100">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3 h-100 d-flex flex-column">
+                    <div class="px-4 mb-4">
+                        <div class="logo-icon bg-purple text-white rounded p-2 d-inline-block">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section px-4 mb-3">
+                        <h6 class="text-uppercase text-muted small fw-bold">Main</h6>
+                        <ul class="nav flex-column">
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house-door me-2"></i> Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-search me-2"></i> Explore Events</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-shop me-2"></i> Vendor Marketplace</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-ticket-perforated me-2"></i> My Tickets</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bookmark me-2"></i> Saved Events</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-wallet2 me-2"></i> Wallet</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-chat-left-dots me-2"></i> Messages</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bell me-2"></i> Notifications</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section px-4 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <h6 class="text-uppercase text-muted small fw-bold mb-0">Organizer</h6>
+                            <span class="badge bg-orange ms-2">PRO</span>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-plus-lg me-2"></i> Create Event</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-calendar-event me-2"></i> My Events</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-pencil-square me-2"></i> Edit Event</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-people me-2"></i> Attendee List</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-ticket-detailed me-2"></i> Ticket Management</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bar-chart me-2"></i> Analytics</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-megaphone me-2"></i> Promote Event</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="px-3 mb-4 mt-auto">
+                        <div class="vendor-promo-card p-3">
+                            <h6 class="fw-bold small mb-1">Become a Vendor</h6>
+                            <p class="text-muted extra-small mb-3">List your services and get booked by organizers</p>
+                            <button class="btn btn-green-started w-100 py-2 rounded-3">Get Started</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 border-top">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar bg-dark text-white me-2 fw-bold" style="font-size: 0.7rem;">TB</div>
+                            <div class="user-info">
+                                <p class="mb-0 text-muted extra-small">Organizer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top Header -->
+                <header class="d-flex justify-content-between align-items-center py-3 border-bottom mb-4">
+                    <div class="header-title">
+                        <h2 class="h4 mb-0 fw-bold">Booking Details</h2>
+                        <p class="text-muted small mb-0">Full booking information and conversation</p>
+                    </div>
+                    <div class="header-actions d-flex align-items-center">
+                        <div class="search-box me-3 d-none d-lg-block">
+                            <input type="text" class="form-control rounded-pill bg-light border-0 px-4" placeholder="Search events, people...">
+                        </div>
+                        <button class="btn btn-link text-dark position-relative me-2"><i class="bi bi-bell"></i></button>
+                        <div class="d-flex align-items-center bg-light rounded-pill px-2 py-1">
+                            <div class="avatar bg-purple text-white me-2">Th</div>
+                            <span class="small fw-bold me-2 d-none d-sm-inline">Thowo</span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </div>
+                        <button class="btn d-md-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar"><i class="bi bi-list fs-4"></i></button>
+                    </div>
+                </header>
+
+                <div class="row">
+                    <!-- Chat & Conversation -->
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-light rounded-pill px-3 py-1 small fw-bold me-3"><i class="bi bi-arrow-left me-1"></i> Back</button>
+                                <div>
+                                    <h5 class="mb-0 fw-bold">Booking #BK-002</h5>
+                                    <p class="text-muted extra-small mb-0">Naija Entrepreneurs Night • Event Photography & Video</p>
+                                </div>
+                            </div>
+                            <span class="text-orange small fw-bold"><i class="bi bi-clock-history me-1"></i> Pending Acceptance</span>
+                        </div>
+
+                        <div class="chat-container mb-4">
+                            <div class="chat-header p-3 border-bottom text-center">
+                                <span class="text-muted extra-small">Conversation History</span>
+                            </div>
+                            <div class="chat-body p-4 bg-light-gray" style="height: 500px; overflow-y: auto;">
+                                <!-- Sent Message -->
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="message-sent message-bubble">
+                                        Hi! I'd love to book your photography services for our entrepreneur's night event on June 28. We expect around 150 guests.
+                                    </div>
+                                    <div class="avatar bg-orange text-white ms-2">KA</div>
+                                </div>
+
+                                <!-- Received Message -->
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="avatar bg-dark text-white me-2">BL</div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="fw-bold small">Bright Lens</span>
+                                            <span class="text-muted extra-small">Jun 10, 4:01 PM</span>
+                                        </div>
+                                        <div class="message-received message-bubble">
+                                            Hello Kemi! Thank you for reaching out. That date works for us. Could you share more details about the event schedule and any specific shots you need?
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sent Message -->
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="flex-grow-1 text-end">
+                                        <div class="d-flex justify-content-between align-items-center mb-1 flex-row-reverse">
+                                            <span class="fw-bold small">Kemi Adeyemi</span>
+                                            <span class="text-muted extra-small">Jun 10, 3:24 PM</span>
+                                        </div>
+                                        <div class="message-sent message-bubble text-start">
+                                            Sure! It's a 3-hour event from 7-10 PM. We'll need coverage of the keynote speakers, panel discussion, and networking session. Award ceremony at the end.
+                                        </div>
+                                    </div>
+                                    <div class="avatar bg-orange text-white ms-2">KA</div>
+                                </div>
+
+                                <!-- Received Message -->
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="avatar bg-dark text-white me-2">BL</div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="fw-bold small">Bright Lens</span>
+                                            <span class="text-muted extra-small">Jun 10, 5:12 PM</span>
+                                        </div>
+                                        <div class="message-received message-bubble">
+                                            Perfect! We'll send 2 photographers and a videographer. We'll also do a highlight reel. Our quote is ₦80,000 for the full package as listed. Shall I send a formal proposal?
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sent Message -->
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="flex-grow-1 text-end">
+                                        <div class="d-flex justify-content-between align-items-center mb-1 flex-row-reverse">
+                                            <span class="fw-bold small">Kemi Adeyemi</span>
+                                            <span class="text-muted extra-small">Jun 10, 5:30 PM</span>
+                                        </div>
+                                        <div class="message-sent message-bubble text-start">
+                                            Yes please! That sounds great. Looking forward to working with you.
+                                        </div>
+                                    </div>
+                                    <div class="avatar bg-orange text-white ms-2">KA</div>
+                                </div>
+                            </div>
+                            <div class="chat-footer p-3 border-top">
+                                <div class="input-group">
+                                    <button class="btn btn-light text-muted"><i class="bi bi-paperclip"></i></button>
+                                    <input type="text" class="form-control border-0 bg-light" placeholder="Type a message...">
+                                    <button class="btn btn-dark"><i class="bi bi-send"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Details -->
+                    <div class="col-lg-4 booking-sidebar">
+                        <div class="card border-0 bg-light-gray rounded-4 p-4 mb-4">
+                            <h6 class="fw-bold mb-4">Booking Details</h6>
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-calendar3 text-muted me-3"></i>
+                                <div>
+                                    <p class="mb-0 small fw-bold">Date</p>
+                                    <p class="mb-0 extra-small text-muted">Jun 28, 2026</p>
+                                </div>
+                            </div>
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-clock text-muted me-3"></i>
+                                <div>
+                                    <p class="mb-0 small fw-bold">Time</p>
+                                    <p class="mb-0 extra-small text-muted">7:00 PM - 10:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-geo-alt text-muted me-3"></i>
+                                <div>
+                                    <p class="mb-0 small fw-bold">Venue</p>
+                                    <p class="mb-0 extra-small text-muted">Four Points Hotel, VI</p>
+                                </div>
+                            </div>
+                            <div class="mb-3 d-flex align-items-start">
+                                <i class="bi bi-people text-muted me-3"></i>
+                                <div>
+                                    <p class="mb-0 small fw-bold">Guests</p>
+                                    <p class="mb-0 extra-small text-muted">150 expected</p>
+                                </div>
+                            </div>
+                            <div class="mb-4 d-flex align-items-start">
+                                <i class="bi bi-camera text-muted me-3"></i>
+                                <div>
+                                    <p class="mb-0 small fw-bold">Service</p>
+                                    <p class="mb-0 extra-small text-muted">Event Photography & Video</p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="extra-small text-muted">Agreed Budget</span>
+                                <span class="fw-bold">₦80,000</span>
+                            </div>
+                        </div>
+
+                        <div class="card border-0 bg-light-gray rounded-4 p-4 mb-4">
+                            <h6 class="fw-bold mb-4">Status Timeline</h6>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot active"><i class="bi bi-check"></i></div>
+                                    <p class="mb-0 small fw-bold">Booking Requested</p>
+                                    <p class="mb-0 extra-small text-muted">Jun 10, 3:24 PM</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot active"><i class="bi bi-check"></i></div>
+                                    <p class="mb-0 small fw-bold">Vendor Responded</p>
+                                    <p class="mb-0 extra-small text-muted">Jun 10, 4:01 PM</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot active"><i class="bi bi-check"></i></div>
+                                    <p class="mb-0 small fw-bold">Details Confirmed</p>
+                                    <p class="mb-0 extra-small text-muted">Jun 10, 5:30 PM</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <p class="mb-0 small fw-bold">Awaiting Acceptance</p>
+                                    <p class="mb-0 extra-small text-muted">Pending</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <p class="mb-0 small fw-bold">Payment Secured</p>
+                                    <p class="mb-0 extra-small text-muted">—</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <p class="mb-0 small fw-bold">Event Day</p>
+                                    <p class="mb-0 extra-small text-muted">Jun 28, 2026</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-accept py-3 rounded-3">Accept Booking</button>
+                            <button class="btn btn-decline py-3 rounded-3">Decline Booking</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-scroll chat to bottom
+            const chatBody = document.querySelector('.chat-body');
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Simple Interaction for buttons
+            const acceptBtn = document.querySelector('.btn-accept');
+            const declineBtn = document.querySelector('.btn-decline');
+
+            if (acceptBtn) {
+                acceptBtn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to accept this booking?')) {
+                        alert('Booking Accepted! Notifying the vendor.');
+                        this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Accepted';
+                        this.disabled = true;
+                        declineBtn.style.display = 'none';
+                    }
+                });
+            }
+
+            if (declineBtn) {
+                declineBtn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to decline this booking?')) {
+                        alert('Booking Declined.');
+                        this.innerHTML = 'Declined';
+                        this.disabled = true;
+                        acceptBtn.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evemantik – Vendor Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --brand-orange: #E8471A;
+      --brand-orange-hover: #c93c14;
+      --brand-dark: #1A1A2E;
+      --sidebar-bg: #ffffff;
+      --sidebar-width: 240px;
+      --topbar-h: 64px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --bg-page: #F9FAFB;
+      --card-bg: #ffffff;
+      --stat-orange-bg: #FFF4EF;
+      --stat-blue-bg: #EFF6FF;
+      --stat-green-bg: #F0FDF4;
+      --stat-orange-icon: #E8471A;
+      --stat-blue-icon: #3B82F6;
+      --stat-green-icon: #22C55E;
+      --tag-active-bg: #1A1A2E;
+      --tag-active-color: #ffffff;
+      --tag-bg: #F3F4F6;
+      --tag-color: #374151;
+      --role-active-bg: #1A1A2E;
+      --role-active-color: #ffffff;
+      --role-inactive-bg: #F3F4F6;
+      --role-inactive-color: #6B7280;
+      --footer-bg: #1A1A2E;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .logo-text { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; }
+    .logo-text span { color: var(--brand-orange); }
+    .hamburger-btn {
+      display: none;
+      background: none; border: none;
+      font-size: 1.4rem; color: var(--text-primary); cursor: pointer;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .search-bar {
+      display: flex; align-items: center;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px; gap: 8px;
+      width: 220px;
+    }
+    .search-bar input {
+      border: none; background: transparent;
+      font-size: 0.85rem; color: var(--text-muted);
+      outline: none; width: 100%;
+    }
+    .search-bar i { color: var(--text-muted); font-size: 0.9rem; }
+    .notif-btn {
+      position: relative;
+      width: 38px; height: 38px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .notif-btn i { font-size: 1rem; color: var(--text-muted); }
+    .notif-badge {
+      position: absolute; top: 5px; right: 5px;
+      width: 8px; height: 8px;
+      background: var(--brand-orange);
+      border-radius: 50%;
+      border: 1.5px solid white;
+    }
+    .user-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brand-dark);
+      color: white; font-size: 0.7rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .user-chip span { font-size: 0.85rem; font-weight: 500; }
+    .user-chip i { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── LAYOUT SHELL ── */
+    .layout {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 900;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-nav { flex: 1; padding: 12px 0; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 16px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .nav-item:hover { background: var(--bg-page); }
+    .nav-item.active {
+      background: var(--brand-dark);
+      color: white;
+      border-radius: 8px;
+      margin: 0 8px;
+    }
+    .nav-item i { font-size: 1rem; flex-shrink: 0; }
+    .nav-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+    .unlock-card {
+      margin: 12px;
+      background: #FFF4EF;
+      border: 1px solid #FDD5C7;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .unlock-card h6 { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .unlock-card p { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+    .btn-create-event {
+      display: inline-block;
+      background: var(--brand-orange);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-create-event:hover { background: var(--brand-orange-hover); color: white; }
+
+    .sidebar-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .avatar-sidebar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--brand-dark);
+      color: white; font-size: 0.72rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-user-info { display: flex; flex-direction: column; }
+    .sidebar-user-info strong { font-size: 0.82rem; font-weight: 600; }
+    .sidebar-user-info span { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header h1 { font-size: 1.35rem; font-weight: 700; }
+    .page-header p { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── PROFILE BANNER ── */
+    .profile-banner {
+      background: linear-gradient(120deg, #2D2D4A 0%, #3E3E60 50%, #6B5B7B 100%);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .profile-banner-left { display: flex; align-items: center; gap: 16px; }
+    .avatar-lg {
+      width: 68px; height: 68px; border-radius: 14px;
+      background: rgba(255,255,255,0.15);
+      color: white; font-size: 1.3rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar-cam {
+      position: absolute; bottom: -4px; right: -4px;
+      width: 22px; height: 22px;
+      background: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .avatar-cam i { font-size: 0.62rem; color: var(--text-primary); }
+    .profile-info h2 { color: white; font-size: 1.15rem; font-weight: 700; }
+    .profile-info p { color: rgba(255,255,255,0.75); font-size: 0.82rem; margin-top: 2px; }
+    .profile-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .ptag {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      font-size: 0.73rem;
+      font-weight: 500;
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+    .btn-edit-profile {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .btn-edit-profile:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── STATS ROW ── */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .stat-icon.orange { background: var(--stat-orange-bg); color: var(--stat-orange-icon); }
+    .stat-icon.blue   { background: var(--stat-blue-bg);   color: var(--stat-blue-icon); }
+    .stat-icon.green  { background: var(--stat-green-bg);  color: var(--stat-green-icon); }
+    .stat-value { font-size: 1.4rem; font-weight: 700; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .section-card h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; }
+
+    /* ── ROLE SWITCHER ── */
+    .role-switcher {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 6px; margin-bottom: 12px;
+    }
+    .role-btn {
+      padding: 9px 0;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .role-btn.inactive { background: var(--role-inactive-bg); color: var(--role-inactive-color); }
+    .role-btn.active   { background: var(--role-active-bg); color: var(--role-active-color); border-color: var(--role-active-bg); }
+    .role-hint { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ── INTERESTS ── */
+    .interests-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .interest-tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .interest-tag.active { background: var(--tag-active-bg); color: var(--tag-active-color); }
+    .interest-tag.inactive { background: var(--tag-bg); color: var(--tag-color); }
+    .interest-tag.inactive:hover { background: #E5E7EB; }
+
+    /* ── SETTINGS LIST ── */
+    .settings-list { display: flex; flex-direction: column; gap: 0; }
+    .settings-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .settings-item:last-child { border-bottom: none; }
+    .settings-item:hover { background: var(--bg-page); margin: 0 -22px; padding-left: 22px; padding-right: 22px; border-radius: 8px; }
+    .settings-item-left { display: flex; align-items: center; gap: 12px; }
+    .settings-item-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .settings-item-label strong { font-size: 0.88rem; font-weight: 600; display: block; }
+    .settings-item-label span  { font-size: 0.78rem; color: var(--text-muted); }
+    .settings-item i.chevron { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--footer-bg);
+      color: white;
+      padding: 52px 40px 28px;
+      margin-top: auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+    .footer-brand h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .footer-brand p  { font-size: 0.83rem; color: rgba(255,255,255,0.6); max-width: 240px; line-height: 1.6; }
+    .footer-email-row {
+      display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap;
+    }
+    .footer-email-input {
+      flex: 1; min-width: 160px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      color: white;
+      padding: 9px 14px;
+      font-size: 0.83rem;
+      outline: none;
+    }
+    .footer-email-input::placeholder { color: rgba(255,255,255,0.45); }
+    .btn-subscribe {
+      background: var(--brand-orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-subscribe:hover { background: var(--brand-orange-hover); }
+
+    .footer-nav h6 { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px; }
+    .footer-link-btn {
+      display: block;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      color: white;
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .footer-link-btn:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+    .footer-social { display: flex; flex-direction: column; gap: 10px; }
+    .social-link {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; color: rgba(255,255,255,0.8);
+      text-decoration: none; cursor: pointer;
+    }
+    .social-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .social-icon.x       { background: #000000; }
+    .social-icon.fb      { background: #1877F2; }
+    .social-icon.ig      { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+    .social-icon.li      { background: #0A66C2; }
+    .social-link:hover span { text-decoration: underline; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: rgba(255,255,255,0.45); text-decoration: none; }
+    .footer-bottom-links a:hover { color: white; }
+
+    /* ── SIDEBAR OVERLAY (mobile) ── */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 850;
+    }
+    .sidebar-overlay.visible { display: block; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 991px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main {
+        margin-left: 0;
+        padding: 20px 16px;
+      }
+      .hamburger-btn { display: block; }
+      .search-bar { width: 160px; }
+    }
+
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stats-row .stat-card:last-child { grid-column: 1 / -1; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .search-bar { display: none; }
+      footer { padding: 36px 20px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .stats-row .stat-card:last-child { grid-column: auto; }
+      .profile-banner { padding: 18px; }
+      .role-switcher { grid-template-columns: repeat(3,1fr); }
+      .topbar { padding: 0 14px; }
+      .main { padding: 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="logo-text"><span>E</span>vemantik</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search events, people…" aria-label="Search"/>
+      </div>
+      <div class="notif-btn" role="button" aria-label="Notifications">
+        <i class="bi bi-bell"></i>
+        <span class="notif-badge"></span>
+      </div>
+      <div class="user-chip" role="button" aria-label="User menu">
+        <div class="avatar-sm">AO</div>
+        <span>Alex</span>
+        <i class="bi bi-chevron-down"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── SIDEBAR OVERLAY ── -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ── LAYOUT ── -->
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-nav">
+        <a href="./new.html" class="nav-item"><i class="bi bi-house"></i> Home</a>
+        <a href="./myevents.html" class="nav-item"><i class="bi bi-search"></i> Explore Events</a>
+        <a href="./vendor-marketplace.html" class="nav-item"><i class="bi bi-shop"></i> Vendor Marketplace</a>
+        <a href="http://127.0.0.1:5501/my-ticket.html" target="_blank" class="nav-item"><i class="bi bi-ticket"></i> My Tickets</a>
+        <a href="./saved-events.html" class="nav-item"><i class="bi bi-bookmark"></i> Saved Events</a>
+        <a href="./wallet.html" class="nav-item"><i class="bi bi-wallet2"></i> Wallet</a>
+        <a href="#" class="nav-item"><i class="bi bi-chat-dots"></i> Messages</a>
+        <a href="./n" class="nav-item"><i class="bi bi-bell"></i> Notification</a>
+        <a href="./vendor_profile.html" class="nav-item active"><i class="bi bi-person"></i> Profile</a>
+        <div class="nav-divider"></div>
+        <a href="./vendor-dashboard.html" class="nav-item"><i class="bi bi-speedometer2"></i> Vendor Dashboard</a>
+        <a href="#" class="nav-item"><i class="bi bi-grid"></i> My Services</a>
+        <a href="#" class="nav-item"><i class="bi bi-plus-circle"></i> Add Services</a>
+        <a href="./vendor-bookings (1).html" class="nav-item"><i class="bi bi-journal-bookmark"></i> Vendor Bookings</a>
+        <a href="#" class="nav-item"><i class="bi bi-inbox"></i> Booking Request</a>
+        <div class="nav-divider"></div>
+        <a href="./contact-support.html" class="nav-item"><i class="bi bi-question-circle"></i> Contact &amp; Support</a>
+      </div>
+
+      <div class="unlock-card">
+        <h6>Unlock Organizer</h6>
+        <p>Create your first event to unlock organizer tools</p>
+        <a href="#" class="btn-create-event">Create Event</a>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar-sidebar">AO</div>
+        <div class="sidebar-user-info">
+          <strong>Alex Okonkwo</strong>
+          <span>Vendor</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Profile</h1>
+        <p>Manage your account</p>
+      </div>
+
+      <!-- Profile Banner -->
+      <div class="profile-banner">
+        <div class="profile-banner-left">
+          <div class="avatar-lg">
+            AO
+            <div class="avatar-cam" role="button" aria-label="Change photo">
+              <i class="bi bi-camera-fill"></i>
+            </div>
+          </div>
+          <div class="profile-info">
+            <h2>Adekunle Ola</h2>
+            <p>adekunleola@gmail.com</p>
+            <div class="profile-tags">
+              <span class="ptag">Vendor</span>
+              <span class="ptag">Lagos, Nigeria</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-edit-profile">
+          <i class="bi bi-pencil-square"></i> Edit Profile
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="bi bi-calendar-check"></i></div>
+          <div>
+            <div class="stat-value">24</div>
+            <div class="stat-label">Events Attended</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="bi bi-star"></i></div>
+          <div>
+            <div class="stat-value">10</div>
+            <div class="stat-label">Events Created</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="bi bi-building"></i></div>
+          <div>
+            <div class="stat-value">None</div>
+            <div class="stat-label">Vendor Status</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Switch Role -->
+      <div class="section-card">
+        <h5>Switch Role (Demo)</h5>
+        <div class="role-switcher">
+          <button class="role-btn inactive" onclick="switchRole(this)">Attendee</button>
+          <button class="role-btn inactive" onclick="switchRole(this)">Organizer</button>
+          <button class="role-btn active"   onclick="switchRole(this)">Vendor</button>
+        </div>
+        <p class="role-hint">Switch to see how the sidebar unlocks for each role.</p>
+      </div>
+
+      <!-- Interests -->
+      <div class="section-card">
+        <h5>Your Interests</h5>
+        <div class="interests-list">
+          <span class="interest-tag active"   onclick="toggleInterest(this)">Music</span>
+          <span class="interest-tag active"   onclick="toggleInterest(this)">Tech</span>
+          <span class="interest-tag active"   onclick="toggleInterest(this)">Business</span>
+          <span class="interest-tag inactive" onclick="toggleInterest(this)">Art</span>
+          <span class="interest-tag inactive" onclick="toggleInterest(this)">Food</span>
+          <span class="interest-tag inactive" onclick="toggleInterest(this)">Travel</span>
+          <span class="interest-tag inactive" onclick="toggleInterest(this)">Photography</span>
+          <span class="interest-tag inactive" onclick="toggleInterest(this)">Fitness</span>
+          <span class="interest-tag inactive" onclick="toggleInterest(this)">Film</span>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="section-card">
+        <div class="settings-list">
+          <div class="settings-item" role="button" tabindex="0" aria-label="Notifications settings">
+            <div class="settings-item-left">
+              <div class="settings-item-icon"><i class="bi bi-bell"></i></div>
+              <div class="settings-item-label">
+                <strong>Notifications</strong>
+                <span>Manage your alerts</span>
+              </div>
+            </div>
+            <i class="bi bi-chevron-right chevron"></i>
+          </div>
+          <div class="settings-item" role="button" tabindex="0" aria-label="Privacy and Security settings">
+            <div class="settings-item-left">
+              <div class="settings-item-icon"><i class="bi bi-shield-lock"></i></div>
+              <div class="settings-item-label">
+                <strong>Privacy &amp; Security</strong>
+                <span>Password, 2FA, privacy</span>
+              </div>
+            </div>
+            <i class="bi bi-chevron-right chevron"></i>
+          </div>
+          <div class="settings-item" role="button" tabindex="0" aria-label="Payment Methods settings">
+            <div class="settings-item-left">
+              <div class="settings-item-icon"><i class="bi bi-credit-card"></i></div>
+              <div class="settings-item-label">
+                <strong>Payment Methods</strong>
+                <span>Cards and billing</span>
+              </div>
+            </div>
+            <i class="bi bi-chevron-right chevron"></i>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /.layout -->
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Evemantik</h3>
+        <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+        <div class="footer-email-row">
+          <input class="footer-email-input" type="email" placeholder="Your Email" aria-label="Email address"/>
+          <button class="btn-subscribe">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <h6>Company</h6>
+        <a href="./new.html" class="footer-link-btn">Homepage</a>
+        <a href="./about-us.html" class="footer-link-btn">About Us</a>
+        <a href="#" class="footer-link-btn">How it works</a>
+      </div>
+
+      <div>
+        <h6 style="font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:14px;">Follow Us</h6>
+        <div class="footer-social">
+          <a href="#" class="social-link">
+            <div class="social-icon x"><i class="bi bi-twitter-x" style="color:white;font-size:0.9rem;"></i></div>
+            <span>X (Twitter)</span>
+          </a>
+          <a href="#" class="social-link">
+            <div class="social-icon fb"><i class="bi bi-facebook" style="color:white;font-size:0.9rem;"></i></div>
+            <span>Facebook</span>
+          </a>
+          <a href="#" class="social-link">
+            <div class="social-icon ig"><i class="bi bi-instagram" style="color:white;font-size:0.9rem;"></i></div>
+            <span>Instagram</span>
+          </a>
+          <a href="#" class="social-link">
+            <div class="social-icon li"><i class="bi bi-linkedin" style="color:white;font-size:0.9rem;"></i></div>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>2026 Evemantik. All rights reserved</span>
+      <div class="footer-bottom-links">
+        <a href="./policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms and Conditions</a>
+        <a href="./contact-support.html">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── SIDEBAR TOGGLE (mobile) ──
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('sidebarOverlay');
+
+    function openSidebar()  { sidebar.classList.add('open');  overlay.classList.add('visible');  }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('visible'); }
+
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+    overlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar on nav click (mobile)
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (window.innerWidth < 992) closeSidebar();
+      });
+    });
+
+    // ── ROLE SWITCHER ──
+    function switchRole(btn) {
+      document.querySelectorAll('.role-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('inactive');
+      });
+      btn.classList.remove('inactive');
+      btn.classList.add('active');
+    }
+
+    // ── INTERESTS TOGGLE ──
+    function toggleInterest(tag) {
+      if (tag.classList.contains('active')) {
+        tag.classList.remove('active');
+        tag.classList.add('inactive');
+      } else {
+        tag.classList.remove('inactive');
+        tag.classList.add('active');
+      }
+    }
+
+    // ── KEYBOARD ACCESSIBILITY for settings items ──
+    document.querySelectorAll('.settings-item').forEach(item => {
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') item.click();
+      });
+    });
+  </script>
+</body>
+</html>

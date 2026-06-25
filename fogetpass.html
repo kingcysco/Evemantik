@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forget Password</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    zoom: 0.873;
+    
+    background: #ffffff;
+    overflow-x: hidden;
+    }
+
+    /* ════════════════════════
+       FULL-HEIGHT SPLIT LAYOUT
+    ════════════════════════ */
+    .split-wrap {
+      display: flex;
+      min-height: 100vh;
+    }
+  .image img{
+   
+    width: 80%;
+    margin-top: 150px;
+    margin-left: 30px;
+    margin-bottom: 20px;
+  }
+    /* ── LEFT PANEL (dark purple) ── */
+    .left-panel {
+      background: hsl(0, 0%, 100%);
+      flex: 0 0 45%;
+      max-width: 45%;
+      position: relative;
+      padding: 32px;
+      overflow: hidden;
+    }
+
+    /* Back button */
+    .back-btn {
+      background: #f97316;
+      border: none;
+      color: #fff;
+      width: 130px;
+      height: 56px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: background .2s, transform .2s;
+    }
+    .back-btn:hover {
+      background: #ea580c;
+      color: #fff;
+      transform: translateX(-3px);
+    }
+
+    /* ── Illustration (CSS-built, matches earlier design) ── */
+    
+    /* ── RIGHT PANEL (white form) ── */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 60px 8%;
+    }
+
+    .fp-title {
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .fp-sub {
+      font-size: 1.15rem;
+      color: #6b7280;
+      line-height: 1.65;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    .form-label {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Pill input */
+    .input-pill { position: relative; margin-bottom: 36px; }
+    .input-pill input {
+      width: 100%;
+      border: 1.5px solid #d1d5db;
+      border-radius: 50px;
+      padding: 17px 50px;
+      font-size: 1rem;
+      color: #1a1a1a;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-pill input::placeholder { color: #9ca3af; }
+    .input-pill input:focus {
+      outline: none;
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 4px rgba(109,40,217,0.1);
+    }
+    .input-pill .left-icon {
+      position: absolute; left: 22px; top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af; font-size: 1.05rem;
+      pointer-events: none;
+    }
+    
+    .blob-top-right {
+      position: fixed;
+      top: -180px;
+      right: -100px;
+      width: 340px;
+      height: 340px;
+      background: #fcd5c0;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+}
+    /* Next button */
+    .btn-next {
+      width: 100%;
+      background: #1e0a3c;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .btn-next:hover { background: #2e1359; color: #fff; transform: translateY(-2px); }
+
+    /* ── Responsive ── */
+    @media (max-width: 991.98px) {
+      .split-wrap { flex-direction: column; }
+      .left-panel {
+        flex: none; max-width: 100%; width: 100%;
+        border-right: none;
+        padding-bottom: 60px;
+      }
+      .right-panel { padding: 50px 6%; }
+      .illustration { margin-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+   <div class="blob-top-right"></div>
+  <div class="split-wrap">
+
+    <!-- ══════════ LEFT PANEL ══════════ -->
+    <div class="left-panel">
+
+      <!-- Back button -->
+       <a href="./login-page.html">
+        <button class="back-btn" type="button">
+        <i class="bi bi-arrow-left"></i>
+       </button>
+       </a>
+      
+
+    <div class="image">
+       <img src="./auth-illustration.png">
+    </div>
+     
+    </div>
+
+    <!-- ══════════ RIGHT PANEL ══════════ -->
+    <div class="right-panel">
+      <div class="w-100">
+
+        <h1 class="fp-title">Forget Password</h1>
+        <p class="fp-sub">
+          Provide the email address associated with your account in the
+          designated field.
+        </p>
+
+        <!-- Email -->
+        <label class="form-label" for="email">Email</label>
+        <div class="input-pill">
+          <i class="bi bi-envelope left-icon"></i>
+          <input type="email" id="email" placeholder="Enter your email"/>
+        </div>
+
+        <!-- Next button -->
+        <button class="btn-next">Next</button>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

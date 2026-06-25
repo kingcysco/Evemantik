@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Services – Evemantik</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #F05A28;
+      --orange-light: #fff3ee;
+      --dark-bg: #1a1333;
+      --sidebar-width: 250px;
+      --text-muted-custom: #888;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── LAYOUT ── */
+    .app-wrapper { display: flex; flex: 1; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-height: 100vh;
+      background: #fff;
+      border-right: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 200;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 18px 20px 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #111;
+      text-decoration: none;
+      display: block;
+    }
+    .sidebar-logo span { color: var(--orange); }
+
+    .sidebar-nav { padding: 8px 0; flex: 1; }
+
+    .nav-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #aaa;
+      font-weight: 600;
+      padding: 14px 20px 4px;
+      letter-spacing: .06em;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      color: #444;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 0;
+      transition: background .15s;
+      cursor: pointer;
+    }
+    .sidebar-link:hover { background: #f5f5f5; color: #111; }
+    .sidebar-link.active { background: var(--dark-bg); color: #fff; border-radius: 8px; margin: 0 10px; }
+    .sidebar-link .bi { font-size: 1rem; }
+
+    .unlock-box {
+      margin: 16px 14px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+    .unlock-box strong { display: block; font-size: 0.85rem; color: #111; margin-bottom: 4px; }
+
+    .btn-create {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 10px;
+      width: 100%;
+    }
+    .btn-create:hover { background: #d44d1e; color: #fff; }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid #eee;
+      font-size: 0.82rem;
+    }
+    .avatar {
+      width: 34px; height: 34px;
+      background: var(--dark-bg);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .avatar.sm { width: 28px; height: 28px; font-size: 0.65rem; }
+    .sidebar-user-name { font-weight: 600; }
+    .sidebar-user-role { color: #888; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-width);
+      right: 0;
+      height: 56px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 100;
+    }
+
+    .topbar-title h6 { font-size: 1rem; font-weight: 700; margin: 0; }
+    .topbar-title p { font-size: 0.75rem; color: #888; margin: 0; }
+
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+    .search-bar {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      outline: none;
+      width: 200px;
+      background: #fafafa;
+    }
+    .search-bar:focus { border-color: var(--orange); }
+
+    .icon-btn {
+      background: none; border: none;
+      font-size: 1.2rem; color: #555;
+      cursor: pointer; padding: 4px;
+      position: relative;
+    }
+    .notif-dot {
+      width: 8px; height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      position: absolute; top: 2px; right: 2px;
+    }
+
+    .user-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: #f5f5f5; border-radius: 20px;
+      padding: 4px 10px; font-size: 0.82rem;
+      cursor: pointer; font-weight: 600;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      margin-top: 56px;
+      padding: 28px;
+      flex: 1;
+    }
+
+    .page-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 2px; }
+    .page-subtitle { font-size: 0.82rem; color: #888; margin-bottom: 20px; }
+
+    /* ── TABS ── */
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    .tab-btn {
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: #444;
+      font-weight: 500;
+      transition: all .15s;
+    }
+    .tab-btn:hover { border-color: #bbb; }
+    .tab-btn.active {
+      background: var(--dark-bg);
+      color: #fff;
+      border-color: var(--dark-bg);
+    }
+
+    /* ── SERVICE CARDS GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    /* ── SERVICE CARD ── */
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap { position: relative; }
+    .card-img-wrap img {
+      width: 100%; height: 160px;
+      object-fit: cover; display: block;
+    }
+
+    .status-badge {
+      position: absolute; top: 10px; left: 10px;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .badge-active   { background: rgba(255,255,255,.95); color: #22a55b; }
+    .badge-pending  { background: rgba(255,255,255,.95); color: #e09400; }
+    .badge-rejected { background: rgba(255,255,255,.95); color: #e02020; }
+    .badge-draft    { background: rgba(255,255,255,.95); color: #666; }
+
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-active   { background: #22a55b; }
+    .dot-pending  { background: #e09400; }
+    .dot-rejected { background: #e02020; }
+    .dot-draft    { background: #999; }
+
+    .reject-reason {
+      background: rgba(220,30,30,.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      position: absolute; bottom: 0; left: 0; right: 0;
+    }
+
+    .card-body-inner { padding: 14px; flex: 1; }
+
+    .category-tag {
+      display: inline-block;
+      background: #f2f2f2;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; }
+    .card-desc  { font-size: 0.78rem; color: #666; margin-bottom: 10px; line-height: 1.4; }
+    .card-price { font-size: 0.95rem; font-weight: 700; }
+
+    .card-rating {
+      font-size: 0.78rem; color: #888;
+      display: inline-flex; align-items: center; gap: 3px;
+      margin-left: 8px;
+    }
+    .card-rating .bi-star-fill { color: #f5a623; font-size: 0.75rem; }
+
+    .card-actions {
+      display: flex; gap: 8px; padding: 10px 14px 14px;
+      align-items: center;
+    }
+
+    .btn-action {
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      transition: all .15s;
+    }
+    .btn-action:hover { background: #f5f5f5; }
+
+    .btn-edit    { color: #444; }
+    .btn-booking { background: var(--dark-bg); color: #fff; border-color: var(--dark-bg); }
+    .btn-booking:hover { background: #2a1f50; }
+    .btn-resubmit { color: var(--orange); border-color: var(--orange); }
+    .btn-resubmit:hover { background: var(--orange-light); }
+    .btn-publish  { color: #22a55b; border-color: #22a55b; }
+    .btn-publish:hover  { background: #edfff4; }
+    .btn-delete { background: none; border: none; color: #e02020; cursor: pointer; padding: 6px 8px; font-size: 1rem; }
+    .btn-delete:hover { color: #a00; }
+
+    .add-service-btn {
+      background: var(--dark-bg); color: #fff;
+      border: none; border-radius: 8px;
+      padding: 8px 18px; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .add-service-btn:hover { background: #2a1f50; }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed; bottom: 24px; right: 24px;
+      z-index: 9999; display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast-msg {
+      background: #222; color: #fff;
+      border-radius: 8px; padding: 10px 18px;
+      font-size: 0.82rem;
+      animation: fadeInUp .25s ease;
+      max-width: 280px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--dark-bg);
+      color: #ccc;
+      padding: 48px 40px 24px;
+      margin-left: var(--sidebar-width);
+    }
+    .footer-brand { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .footer-tagline { font-size: 0.85rem; color: #aaa; max-width: 260px; line-height: 1.5; }
+
+    .footer-email-row {
+      display: flex; gap: 10px; margin-top: 22px;
+    }
+    .footer-email-row input {
+      flex: 1; background: transparent;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 8px; color: #fff;
+      padding: 8px 14px; font-size: 0.82rem;
+      outline: none;
+    }
+    .footer-email-row input::placeholder { color: #aaa; }
+    .footer-email-row input:focus { border-color: var(--orange); }
+    .btn-subscribe {
+      background: var(--orange); color: #fff;
+      border: none; border-radius: 8px;
+      padding: 8px 18px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn-subscribe:hover { background: #d44d1e; }
+
+    .footer-links a {
+      display: block; color: #ccc;
+      text-decoration: none; font-size: 0.85rem;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px; padding: 8px 18px;
+    }
+    .footer-links a:hover { border-color: var(--orange); color: #fff; }
+
+    .footer-social { display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem; }
+    .footer-social a { color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .footer-social a:hover { color: #fff; }
+    .social-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+    .si-x    { background: #000; color: #fff; }
+    .si-fb   { background: #1877f2; color: #fff; }
+    .si-ig   { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+    .si-li   { background: #0a66c2; color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 32px; padding-top: 16px;
+      display: flex; gap: 24px; flex-wrap: wrap;
+      font-size: 0.78rem; color: #aaa;
+    }
+    .footer-bottom a { color: #aaa; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+
+    /* ── MOBILE HAMBURGER ── */
+    .hamburger {
+      display: none;
+      background: none; border: none;
+      font-size: 1.4rem; color: #333; cursor: pointer;
+      padding: 4px;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 199;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 991px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 767px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+
+      .topbar { left: 0; padding: 0 16px; }
+      .hamburger { display: block; }
+      .topbar-title h6 { font-size: 0.9rem; }
+      .search-bar { display: none; }
+
+      .main-content { margin-left: 0; padding: 16px; }
+      .site-footer { margin-left: 0; padding: 32px 20px 16px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .tab-btn { padding: 5px 12px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <a class="sidebar-logo" href="#">Evemantik</a>
+
+  <div class="sidebar-nav">
+    <a class="sidebar-link" href="#"><i class="bi bi-house"></i> Home</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-calendar-event"></i> Explore Events</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-shop"></i> Vendor Marketplace</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-ticket"></i> My Tickets</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-bookmark"></i> Saved Events</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-wallet2"></i> Wallet</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-chat"></i> Messages</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-bell"></i> Notification</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-person"></i> Profile</a>
+
+    <div class="nav-label">Vendor</div>
+    <a class="sidebar-link" href="#"><i class="bi bi-speedometer2"></i> Vendor Dashboard</a>
+    <a class="sidebar-link active" href="#"><i class="bi bi-grid"></i> My Services</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-plus-circle"></i> Add Services</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-calendar-check"></i> Vendor Bookings</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-clipboard"></i> Booking Request</a>
+    <a class="sidebar-link" href="#"><i class="bi bi-headset"></i> Contact & Support</a>
+  </div>
+
+  <div class="unlock-box">
+    <strong>Unlock Organizer</strong>
+    Create your first event to unlock organizer tools
+    <button class="btn-create" onclick="toast('Redirecting to Create Event...')">Create Event</button>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="avatar">OY</div>
+    <div>
+      <div class="sidebar-user-name">Ola Yinka</div>
+      <div class="sidebar-user-role">Organizer</div>
+    </div>
+  </div>
+</nav>
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="hamburger" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+    <div class="topbar-title">
+      <h6>My Services</h6>
+      <p>Manage your listed services</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <input class="search-bar" type="text" placeholder="Search events, people…"/>
+    <button class="icon-btn">
+      <i class="bi bi-bell"></i>
+      <span class="notif-dot"></span>
+    </button>
+    <div class="user-pill">
+      <div class="avatar sm">OY</div>
+      Ola <i class="bi bi-chevron-down" style="font-size:.7rem"></i>
+    </div>
+  </div>
+</header>
+
+<!-- Main -->
+<div class="app-wrapper">
+  <main class="main-content">
+    <div class="d-flex align-items-start justify-content-between mb-1">
+      <div>
+        <div class="page-title">My Services</div>
+        <div class="page-subtitle" id="serviceCount">5 services listed</div>
+      </div>
+      <button class="add-service-btn" onclick="toast('Opening Add Service form…')">
+        <i class="bi bi-plus"></i> Add Service
+      </button>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-tab="all" onclick="switchTab('all', this)">All (5)</button>
+      <button class="tab-btn" data-tab="active" onclick="switchTab('active', this)">Active (2)</button>
+      <button class="tab-btn" data-tab="pending" onclick="switchTab('pending', this)">Pending (1)</button>
+      <button class="tab-btn" data-tab="rejected" onclick="switchTab('rejected', this)">Rejected (1)</button>
+      <button class="tab-btn" data-tab="draft" onclick="switchTab('draft', this)">Draft (1)</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="services-grid" id="servicesGrid"></div>
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <div class="footer-brand">Evemantik</div>
+      <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+      <div class="footer-email-row">
+        <input type="email" placeholder="Your Email" id="footerEmail"/>
+        <button class="btn-subscribe" onclick="handleSubscribe()">Subscribe</button>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 offset-md-1">
+      <div class="footer-links">
+        <a href="#">Homepage</a>
+        <a href="#">About Us</a>
+        <a href="#">How it works</a>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="footer-social">
+        <a href="#"><span class="social-icon si-x"><i class="bi bi-twitter-x"></i></span> X (Twitter)</a>
+        <a href="#"><span class="social-icon si-fb"><i class="bi bi-facebook"></i></span> Facebook</a>
+        <a href="#"><span class="social-icon si-ig"><i class="bi bi-instagram"></i></span> Instagram</a>
+        <a href="#"><span class="social-icon si-li"><i class="bi bi-linkedin"></i></span> Linkedin</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>2026 Evemantik All right reserved</span>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms and Conditions</a>
+    <a href="#">Contact Support</a>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // ── DATA ──
+  const services = [
+    {
+      id: 1, status: 'active',
+      category: 'Sound & Lighting',
+      title: 'Full AV & Sound Production',
+      desc: 'Professional sound system, LED screens, lighting for up to 1,000 guests.',
+      price: '₦150,000+',
+      rating: 4.9, reviews: 24,
+      bookings: 24,
+      img: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600&q=80'
+    },
+    {
+      id: 2, status: 'active',
+      category: 'Photography & Video',
+      title: 'Event Photography & Video',
+      desc: 'Full-day coverage with edited photos within 48h and highlight reel.',
+      price: '₦80,000',
+      rating: 4.8, reviews: 41,
+      bookings: 41,
+      img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80'
+    },
+    {
+      id: 3, status: 'pending',
+      category: 'Catering',
+      title: 'Premium Catering (250 pax)',
+      desc: 'Corporate buffet with finger foods, drinks, and dedicated service staff.',
+      price: '₦200,000',
+      img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80'
+    },
+    {
+      id: 4, status: 'rejected',
+      category: 'Makeup & Beauty',
+      title: 'Makeup & Beauty (Bridal)',
+      desc: 'Bridal glam package including trial session, day-of makeup, and touch-ups.',
+      price: '₦45,000',
+      rejectReason: 'Portfolio images did not meet quality standards',
+      img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80'
+    },
+    {
+      id: 5, status: 'draft',
+      category: 'Decoration',
+      title: 'Event Decoration & Styling',
+      desc: 'Full venue decoration including floral arrangements, centrepieces, backdrops.',
+      price: '₦120,000',
+      img: 'https://images.unsplash.com/photo-1429514513361-8fa32282fd5f?w=600&q=80'
+    }
+  ];
+
+  let currentTab = 'all';
+
+  // ── RENDER ──
+  function renderCards(tab) {
+    const grid = document.getElementById('servicesGrid');
+    const filtered = tab === 'all' ? services : services.filter(s => s.status === tab);
+    grid.innerHTML = filtered.map(s => buildCard(s)).join('');
+  }
+
+  function buildCard(s) {
+    let badgeClass, dotClass, badgeLabel;
+    switch(s.status) {
+      case 'active':   badgeClass='badge-active';   dotClass='dot-active';   badgeLabel='Active';         break;
+      case 'pending':  badgeClass='badge-pending';  dotClass='dot-pending';  badgeLabel='Pending Review'; break;
+      case 'rejected': badgeClass='badge-rejected'; dotClass='dot-rejected'; badgeLabel='Rejected';       break;
+      case 'draft':    badgeClass='badge-draft';    dotClass='dot-draft';    badgeLabel='Draft';          break;
+    }
+
+    const rejectBanner = s.rejectReason
+      ? `<div class="reject-reason">Reason: ${s.rejectReason}</div>` : '';
+
+    const ratingHtml = s.rating
+      ? `<span class="card-rating"><i class="bi bi-star-fill"></i> ${s.rating} (${s.reviews})</span>` : '';
+
+    // Actions per status
+    let actions = '';
+    if (s.status === 'active') {
+      actions = `
+        <button class="btn-action btn-edit" onclick="toast('Opening editor for "${s.title}"…')"><i class="bi bi-pencil"></i> Edit</button>
+        <button class="btn-action btn-booking" onclick="toast('Viewing ${s.bookings} bookings for "${s.title}"…')"><i class="bi bi-calendar3"></i> Bookings (${s.bookings})</button>
+        <button class="btn-delete" title="Delete" onclick="deleteService(${s.id})"><i class="bi bi-trash3"></i></button>
+      `;
+    } else if (s.status === 'pending') {
+      actions = `
+        <button class="btn-action btn-edit" onclick="toast('Opening editor for "${s.title}"…')"><i class="bi bi-pencil"></i> Edit</button>
+        <button class="btn-delete" title="Delete" onclick="deleteService(${s.id})"><i class="bi bi-trash3"></i></button>
+      `;
+    } else if (s.status === 'rejected') {
+      actions = `
+        <button class="btn-action btn-edit" onclick="toast('Opening editor for "${s.title}"…')"><i class="bi bi-pencil"></i> Edit</button>
+        <button class="btn-action btn-resubmit" onclick="resubmitService(${s.id})">Resubmit</button>
+        <button class="btn-delete" title="Delete" onclick="deleteService(${s.id})"><i class="bi bi-trash3"></i></button>
+      `;
+    } else if (s.status === 'draft') {
+      actions = `
+        <button class="btn-action btn-edit" onclick="toast('Opening editor for "${s.title}"…')"><i class="bi bi-pencil"></i> Edit</button>
+        <button class="btn-action btn-publish" onclick="publishService(${s.id})"><i class="bi bi-eye"></i> Publish</button>
+        <button class="btn-delete" title="Delete" onclick="deleteService(${s.id})"><i class="bi bi-trash3"></i></button>
+      `;
+    }
+
+    return `
+      <div class="service-card" id="card-${s.id}">
+        <div class="card-img-wrap">
+          <img src="${s.img}" alt="${s.title}" loading="lazy"/>
+          <span class="status-badge ${badgeClass}">
+            <span class="status-dot ${dotClass}"></span>${badgeLabel}
+          </span>
+          ${rejectBanner}
+        </div>
+        <div class="card-body-inner">
+          <span class="category-tag">${s.category}</span>
+          <div class="card-title">${s.title}</div>
+          <div class="card-desc">${s.desc}</div>
+          <div>${s.price}${ratingHtml}</div>
+        </div>
+        <div class="card-actions">${actions}</div>
+      </div>
+    `;
+  }
+
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(tab);
+    updateCount(tab);
+  }
+
+  function updateCount(tab) {
+    const count = tab === 'all' ? services.length : services.filter(s => s.status === tab).length;
+    document.getElementById('serviceCount').textContent = `${count} service${count !== 1 ? 's' : ''} listed`;
+  }
+
+  // ── ACTIONS ──
+  function deleteService(id) {
+    const idx = services.findIndex(s => s.id === id);
+    if (idx === -1) return;
+    const name = services[idx].title;
+    services.splice(idx, 1);
+    updateTabCounts();
+    renderCards(currentTab);
+    updateCount(currentTab);
+    toast(`"${name}" deleted.`);
+  }
+
+  function resubmitService(id) {
+    const s = services.find(s => s.id === id);
+    if (!s) return;
+    s.status = 'pending';
+    s.rejectReason = null;
+    updateTabCounts();
+    renderCards(currentTab);
+    updateCount(currentTab);
+    toast(`"${s.title}" resubmitted for review.`);
+  }
+
+  function publishService(id) {
+    const s = services.find(s => s.id === id);
+    if (!s) return;
+    s.status = 'pending';
+    updateTabCounts();
+    renderCards(currentTab);
+    updateCount(currentTab);
+    toast(`"${s.title}" submitted for review.`);
+  }
+
+  function updateTabCounts() {
+    const tabs = ['all', 'active', 'pending', 'rejected', 'draft'];
+    tabs.forEach(tab => {
+      const count = tab === 'all' ? services.length : services.filter(s => s.status === tab).length;
+      const btn = document.querySelector(`[data-tab="${tab}"]`);
+      if (btn) {
+        const label = tab.charAt(0).toUpperCase() + tab.slice(1);
+        btn.textContent = tab === 'all' ? `All (${count})` : `${label} (${count})`;
+      }
+    });
+  }
+
+  // ── TOAST ──
+  function toast(msg) {
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast-msg';
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 2800);
+  }
+
+  // ── SUBSCRIBE ──
+  function handleSubscribe() {
+    const email = document.getElementById('footerEmail').value.trim();
+    if (!email || !email.includes('@')) { toast('Please enter a valid email address.'); return; }
+    toast(`Subscribed with ${email}!`);
+    document.getElementById('footerEmail').value = '';
+  }
+
+  // ── SIDEBAR MOBILE ──
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+
+  // ── INIT ──
+  renderCards('all');
+</script>
+</body>
+</html>

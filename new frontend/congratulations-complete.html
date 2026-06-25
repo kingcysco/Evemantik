@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations - Vendor Approved</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #1A0B2E;
+            --accent-purple: #2D0C4E;
+            --orange-pro: #FF8A00;
+            --green-success: #00A676;
+            --green-light: #F0FBF4;
+            --bg-gray: #F8F9FA;
+            --text-muted: #6C757D;
+            --border-color: #E9ECEF;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+        }
+
+        .extra-small {
+            font-size: 0.75rem;
+        }
+
+        .bg-purple { background-color: var(--accent-purple); }
+        .bg-orange { background-color: var(--orange-pro); }
+        .bg-success-light { background-color: var(--green-light); }
+
+        /* Sidebar Styling */
+        #sidebar {
+            background-color: #FFFFFF;
+            border-right: 1px solid var(--border-color);
+            z-index: 1000;
+            min-height: 100vh;
+        }
+
+        .sidebar .nav-link {
+            color: #333;
+            font-weight: 500;
+            padding: 0.6rem 0;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .sidebar .nav-link:hover {
+            color: var(--accent-purple);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: var(--primary-purple);
+            color: white !important;
+            border-radius: 8px;
+            padding-left: 15px;
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+
+        .sidebar .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        /* Vendor Promo Card */
+        .vendor-promo-card {
+            background-color: #F8FBF9;
+            border: 1px solid #E6F4EA;
+            border-radius: 12px;
+        }
+
+        .btn-green {
+            background-color: var(--green-success);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-green:hover {
+            background-color: #008f66;
+            color: white;
+        }
+
+        /* Benefits Card Styling */
+        .benefits-card {
+            background-color: var(--green-light);
+            border: 1px solid #E6F4EA;
+            border-radius: 16px;
+        }
+
+        .btn-purple {
+            background-color: var(--primary-purple);
+            color: white;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-purple:hover {
+            background-color: #000;
+            color: white;
+        }
+
+        .btn-light {
+            background-color: #F2F2F7;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* Avatar Styling */
+        .avatar-sm {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 767.98px) {
+            #sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            #sidebar.show {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid h-100 p-0">
+        <div class="row g-0 h-100">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3 h-100 d-flex flex-column">
+                    <div class="px-4 mb-4">
+                        <div class="logo-icon bg-purple text-white rounded p-2 d-inline-block">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section px-4 mb-3">
+                        <h6 class="text-uppercase text-muted small fw-bold">Main</h6>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-house-door me-2"></i> Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-search me-2"></i> Explore Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#"><i class="bi bi-shop me-2"></i> Vendor Marketplace</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-ticket-perforated me-2"></i> My Tickets</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bookmark me-2"></i> Saved Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-wallet2 me-2"></i> Wallet</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-chat-left-dots me-2"></i> Messages</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bell me-2"></i> Notifications</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-person me-2"></i> Profile</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section px-4 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <h6 class="text-uppercase text-muted small fw-bold mb-0">Organizer</h6>
+                            <span class="badge bg-orange ms-2">PRO</span>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-plus-lg me-2"></i> Create Event</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-calendar-event me-2"></i> My Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-pencil-square me-2"></i> Edit Event</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-people me-2"></i> Attendee List</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-ticket-detailed me-2"></i> Ticket Management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-bar-chart me-2"></i> Analytics</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="bi bi-megaphone me-2"></i> Promote Event</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 border-top mt-auto">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar bg-dark text-white rounded-circle me-2 d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.7rem;">TB</div>
+                            <div class="user-info">
+                                <p class="mb-0 text-muted extra-small">Organizer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top Header -->
+                <header class="d-flex justify-content-between align-items-center py-3 border-bottom mb-5">
+                    <div class="header-title">
+                        <h2 class="h4 mb-0 fw-bold">Become a Vendor</h2>
+                        <p class="text-muted small mb-0">Join the Evemantik vendor marketplace</p>
+                    </div>
+                    <div class="header-actions d-flex align-items-center">
+                        <div class="search-box me-3 d-none d-lg-block">
+                            <input type="text" class="form-control rounded-pill bg-light border-0 px-4" placeholder="Search events, people...">
+                        </div>
+                        <button class="btn btn-link text-dark position-relative me-2">
+                            <i class="bi bi-bell"></i>
+                            <span class="position-absolute top-25 start-75 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                        </button>
+                        <div class="d-flex align-items-center bg-light rounded-pill px-2 py-1">
+                            <div class="avatar-sm bg-purple text-white rounded-circle me-2">Th</div>
+                            <span class="small fw-bold me-2 d-none d-sm-inline">Thowo</span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </div>
+                        <button class="btn d-md-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar">
+                            <i class="bi bi-list fs-4"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="text-center py-5">
+                    <div class="congrats-icon-wrapper position-relative d-inline-block mb-4">
+                        <div class="bg-success-light rounded-circle d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                            <i class="bi bi-award text-success fs-1"></i>
+                        </div>
+                        <div class="position-absolute top-0 end-0 bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; border: 2px solid white;">
+                            <i class="bi bi-check-lg text-white small"></i>
+                        </div>
+                    </div>
+
+                    <h2 class="fw-bold mb-3">Congratulations! 🥳</h2>
+                    <p class="text-muted mb-5 mx-auto" style="max-width: 500px;">Your vendor application has been approved. You can now list your services and start receiving bookings.</p>
+
+                    <!-- Benefits Card -->
+                    <div class="benefits-card text-start p-4 mb-5 mx-auto" style="max-width: 600px;">
+                        <h6 class="fw-bold text-success mb-4">Your Vendor Benefits Are Now Active</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-check-circle text-success me-3"></i>
+                                <span class="small text-muted">List unlimited services</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-check-circle text-success me-3"></i>
+                                <span class="small text-muted">Receive booking requests from organizers</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-check-circle text-success me-3"></i>
+                                <span class="small text-muted">Secure payment protection</span>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <i class="bi bi-check-circle text-success me-3"></i>
+                                <span class="small text-muted">Verified vendor badge on your profile</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mx-auto" style="max-width: 600px;">
+                        <button class="btn btn-purple py-3 px-4 fw-bold flex-grow-1" id="addServiceBtn">Add Your First Service</button>
+                        <button class="btn btn-light py-3 px-4 fw-bold flex-grow-1 text-muted" id="dashboardBtn">Go to Dashboard</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const addServiceBtn = document.getElementById('addServiceBtn');
+            const dashboardBtn = document.getElementById('dashboardBtn');
+
+            if (addServiceBtn) {
+                addServiceBtn.addEventListener('click', function() {
+                    console.log('Navigating to Add Service page...');
+                    alert('Redirecting to the service creation wizard!');
+                });
+            }
+
+            if (dashboardBtn) {
+                dashboardBtn.addEventListener('click', function() {
+                    console.log('Navigating to Vendor Dashboard...');
+                    alert('Redirecting to your new Vendor Dashboard!');
+                });
+            }
+
+            // Mobile Sidebar Toggle Enhancement
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.querySelector('[data-bs-target="#sidebar"]');
+            
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    console.log('Sidebar toggle clicked');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

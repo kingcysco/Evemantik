@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attendee List Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="/styles/attendee-list.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+
+        <div class="menu-group">
+            <span class="menu-title">MAIN</span>
+
+            <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#"><i class="fa-solid fa-magnifying-glass"></i> Explore Events</a>
+            <a href="#"><i class="fa-solid fa-ticket"></i> My Tickets</a>
+            <a href="#"><i class="fa-regular fa-bookmark"></i> Saved Events</a>
+            <a href="#"><i class="fa-regular fa-message"></i> Messages</a>
+            <a href="#"><i class="fa-regular fa-user"></i> Profile</a>
+        </div>
+
+        <div class="menu-group">
+            <span class="menu-title">
+                ORGANIZER
+                <span class="pro">PRO</span>
+            </span>
+
+            <a href="#"><i class="fa-solid fa-plus"></i> Create Event</a>
+            <a href="#"><i class="fa-regular fa-calendar"></i> My Events</a>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-users"></i>
+                Attendee List
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-qrcode"></i>
+                Ticket Management
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-column"></i>
+                Analytics
+            </a>
+        </div>
+
+        <div class="organizer">
+            <div class="avatar">OY</div>
+
+            <div>
+                <small>Organizer</small>
+                <h4>Ola Yinka</h4>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <h1>Attendee List</h1>
+                <p>DevFest Lagos 2026 · 312 registered</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search events, people...">
+                </div>
+
+                <button class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar-sm">OY</div>
+                    Ola
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Stats -->
+        <section class="stats-grid">
+
+            <div class="card purple">
+                <h2>10</h2>
+                <p>Total Attendees</p>
+            </div>
+
+            <div class="card green">
+                <h2>5</h2>
+                <p>Checked In</p>
+            </div>
+
+            <div class="card blue">
+                <h2>4</h2>
+                <p>Registered</p>
+            </div>
+
+            <div class="card red">
+                <h2>1</h2>
+                <p>Cancelled</p>
+            </div>
+
+        </section>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+
+            <input
+                type="text"
+                placeholder="Search by name or email..."
+                class="table-search"
+            >
+
+            <select>
+                <option>All Statuses</option>
+                <option>Checked In</option>
+                <option>Registered</option>
+                <option>Cancelled</option>
+            </select>
+
+            <button class="export-btn">
+                <i class="fa-solid fa-download"></i>
+                Export CSV
+            </button>
+
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Ticket Type</th>
+                        <th>Status</th>
+                        <th>QR ID</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Chinonso Obi</td>
+                        <td>chinonso@gmail.com</td>
+                        <td><span class="badge">VIP</span></td>
+                        <td><span class="status checked">Checked In</span></td>
+                        <td>QR-DEVF-001</td>
+                        <td>Jul 15, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Amaka Nwosu</td>
+                        <td>amaka@yahoo.com</td>
+                        <td><span class="badge">General</span></td>
+                        <td><span class="status registered">Registered</span></td>
+                        <td>QR-DEVF-002</td>
+                        <td>Jul 10, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Emeka Okeke</td>
+                        <td>emeka.ok@outlook.com</td>
+                        <td><span class="badge">Early Bird</span></td>
+                        <td><span class="status cancelled">Checked In</span></td>
+                        <td>QR-DEVF-003</td>
+                        <td>Jun 28, 2026</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/javascript/attendee-list.js"></script>
+</body>
+</html>

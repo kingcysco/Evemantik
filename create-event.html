@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Event Published</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+<link rel="stylesheet" href="./create-event.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+
+        <div class="menu-section">
+
+            <span class="section-title">MAIN</span>
+
+            <ul>
+                <li><i class="fa-solid fa-house"></i> Home</li>
+                <li><i class="fa-solid fa-magnifying-glass"></i> Explore Events</li>
+                <li><i class="fa-solid fa-ticket"></i> My Tickets</li>
+                <li><i class="fa-regular fa-bookmark"></i> Saved Events</li>
+                <li><i class="fa-regular fa-message"></i> Messages</li>
+                <li><i class="fa-regular fa-user"></i> Profile</li>
+            </ul>
+
+        </div>
+
+        <div class="menu-section organizer">
+
+            <div class="organizer-title">
+                ORGANIZER
+                <span class="pro-badge">PRO</span>
+            </div>
+
+            <ul>
+
+                <li class="active">
+                    <i class="fa-solid fa-plus"></i>
+                    Create Event
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </li>
+
+                <li><i class="fa-regular fa-calendar"></i> <a href="http://127.0.0.1:5500/my-events.html#" target="_blank">My Events</a></li>
+                <li><i class="fa-solid fa-users"></i> Attendee List</li>
+                <li><i class="fa-solid fa-qrcode"></i> Ticket Management</li>
+                <li><i class="fa-solid fa-chart-column"></i> Analytics</li>
+
+            </ul>
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar">
+                AO
+            </div>
+
+            <div>
+                <div class="footer-name">Organizer</div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <h1>Create Event</h1>
+                <p>Set up and publish your event</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search events, people..." />
+                </div>
+
+                <button class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        AO
+                    </div>
+
+                    <span>Alex</span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Success Content -->
+        <section class="success-wrapper">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2>
+                Event Published!
+                🎉
+            </h2>
+
+            <p>
+                "madros fedfest" is now live. Share it and start receiving attendees.
+            </p>
+
+            <div class="actions">
+
+                <button class="primary-btn">
+                    View My Events
+                </button>
+
+                <button class="secondary-btn">
+                    Create Another
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/javascript/create-event.js"></script>
+
+</body>
+</html>

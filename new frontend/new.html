@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Evemantik</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Segoe UI',sans-serif; background:#fff; color:#1a1a1a; }
+  :root { --purple:#1e0a3c; --orange:#f97316; --grey:#6b7280; --border:#e5e7eb; }
+
+  /* ════════ LAYOUT ════════ */
+  .app { display:flex; min-height:100vh; }
+
+  /* ════════ SIDEBAR ════════ */
+  .sidebar {
+    width:240px; flex-shrink:0; background:#fff;
+    border-right:1px solid var(--border);
+    display:flex; flex-direction:column;
+    height:100vh; position:sticky; top:0; overflow-y:auto;
+  }
+
+  /* ── LOGO SLOT ── */
+  .logo-slot {
+    padding:18px 20px;
+    display:flex; align-items:center; gap:10px;
+    min-height:64px;
+  }
+  .logo-slot img {
+    max-height:36px; max-width:170px; object-fit:contain; display:block;
+  }
+  /* Placeholder shown when no logo image is set */
+  .logo-placeholder {
+    display:flex; align-items:center; gap:8px;
+    width:100%;
+    border:1.5px dashed #d1d5db;
+    border-radius:10px;
+    padding:8px 10px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+    color:#9ca3af;
+    font-size:0.78rem;
+    font-weight:700;
+  }
+  .logo-placeholder:hover { border-color:var(--purple); background:#faf9ff; color:var(--purple); }
+  .logo-placeholder i { font-size:1.1rem; }
+  #logoInput { display:none; }
+  /* Fallback text logo (shown if you skip uploading) */
+  .logo-text { font-weight:900; font-size:1.15rem; }
+  .logo-text .e1 { color:#1e0a3c; }
+  .logo-text .e2 { color:#f97316; }
+
+  .sidebar-section { padding:0 14px; }
+  .sidebar-label { font-size:.68rem; font-weight:800; color:#9ca3af; letter-spacing:1.5px; margin:14px 0 6px; text-transform:uppercase; }
+  .nav-item {
+    display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:10px;
+    color:#374151; font-size:.88rem; font-weight:500; text-decoration:none; margin-bottom:1px;
+    transition:background .15s,color .15s; cursor:pointer; border:none; background:none; width:100%; text-align:left;
+  }
+  .nav-item i { font-size:1rem; width:18px; text-align:center; color:#6b7280; }
+  .nav-item:hover { background:#f3f4f6; color:#1a1a1a; }
+  .nav-item:hover i { color:#1a1a1a; }
+  .nav-item.active { background:var(--purple); color:#fff; }
+  .nav-item.active i { color:#fff; }
+
+  .promo-box { background:#f3f4f6; border-radius:12px; padding:14px; margin:14px 14px 0; }
+  .promo-box.green-tint { background:#f0fdf4; }
+  .promo-box h6 { font-size:.85rem; font-weight:800; margin-bottom:4px; }
+  .promo-box.green-tint h6 { color:#15803d; }
+  .promo-box p { font-size:.78rem; color:#6b7280; margin-bottom:10px; }
+  .btn-promo-green { background:#16a34a; color:#fff; border:none; border-radius:8px; padding:7px 16px; font-size:.8rem; font-weight:700; width:100%; }
+  .btn-promo-green:hover { background:#15803d; color:#fff; }
+  .btn-promo-orange { background:var(--orange); color:#fff; border:none; border-radius:8px; padding:7px 16px; font-size:.8rem; font-weight:700; width:100%; }
+  .btn-promo-orange:hover { background:#ea580c; color:#fff; }
+
+  .sidebar-footer { margin-top:auto; padding:14px 20px; border-top:1px solid var(--border); display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .avatar-circle { width:34px; height:34px; border-radius:50%; background:var(--purple); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; flex-shrink:0; }
+  .sidebar-footer .uname { font-size:.85rem; font-weight:700; }
+  .sidebar-footer .urole { font-size:.76rem; color:#9ca3af; }
+
+  /* ════════ MAIN ════════ */
+  .main { flex:1; min-width:0; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+  .topbar h1 { font-size:1.3rem; font-weight:800; margin:0; }
+  .topbar .sub { font-size:.82rem; color:var(--grey); margin:0; }
+  .topbar-right { display:flex; align-items:center; gap:12px; }
+  .search-wrap { position:relative; }
+  .search-wrap input { background:#f3f4f6; border:none; border-radius:10px; padding:8px 14px 8px 36px; font-size:.83rem; width:200px; }
+  .search-wrap input:focus { outline:2px solid var(--purple); }
+  .search-wrap i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#9ca3af; }
+  .icon-btn { width:36px; height:36px; background:#f3f4f6; border:none; border-radius:10px; display:flex; align-items:center; justify-content:center; position:relative; cursor:pointer; font-size:.95rem; color:#374151; transition:background .15s; }
+  .icon-btn:hover { background:#e5e7eb; }
+  .icon-btn .dot { position:absolute; top:6px; right:6px; width:7px; height:7px; background:var(--orange); border-radius:50%; border:1.5px solid #fff; }
+  .user-chip { display:flex; align-items:center; gap:7px; background:#f3f4f6; border-radius:10px; padding:5px 10px; cursor:pointer; font-size:.83rem; font-weight:700; border:none; transition:background .15s; }
+  .user-chip:hover { background:#e5e7eb; }
+  .user-chip .avatar-circle { width:24px; height:24px; font-size:.6rem; }
+
+  .page { padding:24px 28px; }
+  .page.hidden { display:none; }
+
+  /* ── Toast ── */
+  .toast-msg { position:fixed; bottom:24px; right:24px; background:#1a1a1a; color:#fff; padding:12px 20px; border-radius:10px; font-size:.86rem; font-weight:600; display:flex; align-items:center; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,0.2); z-index:2000; opacity:0; transform:translateY(20px); transition:opacity .25s,transform .25s; pointer-events:none; max-width:calc(100% - 48px); }
+  .toast-msg.show { opacity:1; transform:translateY(0); }
+  .toast-msg i { color:#4ade80; }
+
+  .sidebar-toggle { display:none; background:none; border:none; font-size:1.4rem; color:#1a1a1a; }
+  .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:1099; }
+  .sidebar-overlay.show { display:block; }
+
+  /* ════════ HOME ════════ */
+  .hero-banner { position:relative; border-radius:16px; overflow:hidden; height:260px; margin-bottom:20px; }
+  .hero-slide { position:absolute; inset:0; }
+  .hero-slide img { width:100%; height:100%; object-fit:cover; filter:brightness(.6); }
+  .hero-slide::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%); }
+  .hero-content { position:absolute; bottom:18px; left:20px; right:20px; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; }
+  .trend-badge { display:inline-block; background:var(--orange); color:#fff; font-size:.72rem; font-weight:800; padding:3px 12px; border-radius:50px; margin-bottom:8px; }
+  .hero-title { color:#fff; font-size:1.4rem; font-weight:900; margin-bottom:4px; }
+  .hero-sub { color:rgba(255,255,255,.85); font-size:.85rem; }
+  .btn-get-ticket { background:var(--purple); color:#fff; border:none; border-radius:10px; padding:11px 22px; font-weight:700; font-size:.88rem; display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .btn-get-ticket:hover { background:#2e1359; color:#fff; }
+
+  .quick-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; }
+  .qa-card { background:#f3f4f6; border-radius:14px; padding:16px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:transform .15s, box-shadow .15s; border:none; text-align:left; }
+  .qa-card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.06); }
+  .qa-card.green { background:#f0fdf4; }
+  .qa-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+  .qa-card:nth-child(1) .qa-icon { background:var(--purple); color:#fff; }
+  .qa-card:nth-child(2) .qa-icon { background:var(--orange); color:#fff; }
+  .qa-card:nth-child(3) .qa-icon { background:#16a34a; color:#fff; }
+  .qa-title { font-weight:800; font-size:.95rem; }
+  .qa-sub { font-size:.78rem; color:var(--grey); }
+
+  .section-title-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .section-title-row h2 { font-size:1.15rem; font-weight:800; margin:0; display:flex; align-items:center; gap:8px; }
+  .see-all { font-size:.85rem; font-weight:700; color:#1a1a1a; text-decoration:none; display:flex; align-items:center; gap:5px; }
+  .see-all:hover { color:var(--purple); }
+
+  .event-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; margin-bottom:30px; }
+  .event-card { border:1px solid var(--border); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .2s,box-shadow .2s; background:#fff; }
+  .event-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,.08); }
+  .ev-img-wrap { position:relative; height:150px; }
+  .ev-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ev-cat-tag { position:absolute; top:10px; left:10px; font-size:.68rem; font-weight:800; padding:4px 10px; border-radius:50px; color:#fff; z-index:2; }
+  .cat-tech{background:#2563eb;} .cat-music{background:#9333ea;} .cat-business{background:#0891b2;} .cat-art{background:#db2777;} .cat-food{background:#ea580c;}
+  .ev-save-btn { position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.9); border:none; display:flex; align-items:center; justify-content:center; font-size:.85rem; color:#374151; z-index:2; cursor:pointer; }
+  .ev-save-btn.saved { color:var(--orange); }
+  .ev-price { position:absolute; bottom:10px; right:10px; background:var(--orange); color:#fff; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:6px; z-index:2; }
+  .ev-body { padding:14px 16px; }
+  .ev-title { font-weight:800; font-size:.95rem; margin-bottom:8px; }
+  .ev-meta { font-size:.78rem; color:var(--grey); display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+  .ev-desc { font-size:.8rem; color:var(--grey); line-height:1.55; margin-bottom:10px; }
+  .btn-get-ticket-sm { width:100%; background:var(--purple); color:#fff; border:none; border-radius:8px; padding:9px; font-size:.84rem; font-weight:700; }
+  .btn-get-ticket-sm:hover { background:#2e1359; color:#fff; }
+
+  /* Timeline */
+  .timeline-list { display:flex; flex-direction:column; gap:10px; }
+  .tl-item { display:flex; align-items:center; gap:14px; border:1px solid var(--border); border-radius:12px; padding:12px 14px; cursor:pointer; transition:background .15s; }
+  .tl-item:hover { background:#f9fafb; }
+  .tl-date { width:48px; height:48px; border-radius:10px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; }
+  .tl-date .dow { font-size:.6rem; text-transform:uppercase; }
+  .tl-date .day { font-size:1.05rem; line-height:1; }
+  .tl-date .mon { font-size:.6rem; text-transform:uppercase; }
+  .tl-title { font-weight:700; font-size:.88rem; }
+  .tl-time { font-size:.78rem; color:var(--grey); }
+  .tl-bar { width:4px; height:30px; border-radius:4px; margin-left:auto; }
+
+  /* ════════ EXPLORE ════════ */
+  .explore-search { position:relative; margin-bottom:16px; }
+  .explore-search input { width:100%; background:#f3f4f6; border:none; border-radius:12px; padding:13px 16px 13px 44px; font-size:.9rem; }
+  .explore-search input:focus { outline:2px solid var(--purple); }
+  .explore-search i.search-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#9ca3af; }
+  .filter-icon-btn { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:#fff; border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:.78rem; font-weight:700; color:#374151; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .cat-pills { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
+  .cat-pill { background:#f3f4f6; border:none; border-radius:50px; padding:8px 18px; font-size:.84rem; font-weight:700; color:#6b7280; cursor:pointer; transition:background .15s,color .15s; }
+  .cat-pill:hover { background:#e5e7eb; color:#1a1a1a; }
+  .cat-pill.active { background:var(--purple); color:#fff; }
+
+  /* ════════ EVENT DETAILS ════════ */
+  .hero-wrap-detail { position:relative; height:260px; border-radius:16px; overflow:hidden; margin-bottom:20px; }
+  .hero-wrap-detail img { width:100%; height:100%; object-fit:cover; filter:brightness(.65); display:block; }
+  .hero-wrap-detail::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,.1) 40%,rgba(0,0,0,.65) 100%); }
+  .hero-controls { position:absolute; top:14px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:center; z-index:2; }
+  .btn-back { background:rgba(0,0,0,.45); border:none; border-radius:50px; color:#fff; padding:7px 16px; font-size:.82rem; font-weight:700; display:flex; align-items:center; gap:7px; backdrop-filter:blur(6px); cursor:pointer; }
+  .btn-back:hover { background:rgba(0,0,0,.6); }
+  .hero-ctrl-right { display:flex; gap:8px; }
+  .ctrl-btn { width:36px; height:36px; border-radius:10px; background:rgba(0,0,0,.45); backdrop-filter:blur(6px); border:none; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer; }
+  .ctrl-btn:hover { background:rgba(0,0,0,.65); }
+  .ctrl-btn.saved { color:var(--orange); }
+  .hero-info { position:absolute; bottom:18px; left:20px; z-index:2; }
+  .cat-badge { display:inline-block; background:#7c3aed; color:#fff; font-size:.72rem; font-weight:800; padding:3px 12px; border-radius:50px; margin-bottom:8px; }
+  .detail-title { font-size:clamp(1.3rem,4vw,1.8rem); font-weight:900; color:#fff; margin-bottom:6px; }
+  .detail-rating { display:flex; align-items:center; gap:6px; color:#fff; font-size:.85rem; font-weight:600; }
+  .detail-rating i { color:#facc15; }
+
+  .content-grid { display:grid; grid-template-columns:1fr 320px; gap:24px; align-items:start; }
+  .info-panel { border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .info-row { display:flex; align-items:flex-start; gap:14px; padding:6px 0; }
+  .info-row + .info-row { border-top:1px solid #f3f4f6; margin-top:10px; padding-top:14px; }
+  .info-icon { width:40px; height:40px; background:#f3f4f6; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#6b7280; font-size:1rem; flex-shrink:0; }
+  .info-label { font-size:.88rem; font-weight:700; margin-bottom:2px; }
+  .info-sub { font-size:.82rem; color:var(--grey); }
+  .map-link { display:inline-flex; align-items:center; gap:5px; color:var(--purple); font-size:.82rem; font-weight:700; text-decoration:none; margin-top:4px; }
+  .map-link:hover { text-decoration:underline; }
+
+  .org-row { display:flex; align-items:center; gap:14px; }
+  .org-avatar { width:46px; height:46px; border-radius:12px; background:var(--purple); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.95rem; flex-shrink:0; }
+  .org-name { font-weight:800; font-size:.95rem; display:flex; align-items:center; gap:7px; }
+  .verified-badge { background:#dbeafe; color:#2563eb; font-size:.68rem; font-weight:800; padding:2px 8px; border-radius:4px; }
+  .org-followers { font-size:.8rem; color:var(--grey); margin-top:2px; }
+  .btn-follow { margin-left:auto; background:#f3f4f6; border:none; border-radius:10px; padding:8px 18px; font-size:.84rem; font-weight:700; color:#374151; cursor:pointer; flex-shrink:0; }
+  .btn-follow:hover { background:var(--purple); color:#fff; }
+  .btn-follow.following { background:var(--purple); color:#fff; }
+
+  .about-title { font-size:1rem; font-weight:800; margin-bottom:10px; }
+  .about-text { font-size:.88rem; color:#374151; line-height:1.75; }
+  .tags-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .tag-pill { background:#f3f4f6; color:#374151; font-size:.78rem; font-weight:600; padding:5px 13px; border-radius:50px; cursor:pointer; }
+  .tag-pill:hover { background:#e5e7eb; }
+
+  .ticket-panel { border:1px solid var(--border); border-radius:14px; padding:20px; position:sticky; top:20px; }
+  .ticket-panel-title { font-size:.95rem; font-weight:800; margin-bottom:14px; }
+  .ticket-option { border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; cursor:pointer; transition:border-color .15s,box-shadow .15s; }
+  .ticket-option:hover { border-color:#9333ea; }
+  .ticket-option.selected { border-color:var(--purple); box-shadow:0 0 0 3px rgba(30,10,60,.08); }
+  .ticket-option-top { display:flex; justify-content:space-between; align-items:flex-start; }
+  .ticket-name { font-size:.9rem; font-weight:800; }
+  .ticket-price { font-size:.9rem; font-weight:800; color:var(--purple); }
+  .ticket-remaining { font-size:.76rem; color:#6b7280; display:flex; align-items:center; gap:5px; margin-top:4px; }
+  .remaining-bar { height:3px; background:#e5e7eb; border-radius:2px; margin-top:8px; overflow:hidden; }
+  .remaining-fill { height:100%; background:var(--purple); border-radius:2px; }
+  .qty-row { display:flex; align-items:center; justify-content:space-between; background:#f9fafb; border-radius:10px; padding:8px 12px; margin-top:8px; }
+  .qty-label { font-size:.8rem; font-weight:700; color:#374151; }
+  .qty-ctrl { display:flex; align-items:center; gap:10px; }
+  .qty-btn { width:28px; height:28px; border-radius:8px; border:1.5px solid var(--border); background:#fff; font-size:1rem; font-weight:700; color:#374151; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .qty-btn:hover:not(:disabled) { border-color:var(--purple); color:var(--purple); background:#f3e8ff; }
+  .qty-val { font-size:.92rem; font-weight:800; min-width:18px; text-align:center; }
+  .btn-get-tickets { width:100%; background:var(--purple); color:#fff; border:none; border-radius:12px; padding:15px; font-size:.95rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; cursor:pointer; }
+  .btn-get-tickets:hover { background:#2e1359; }
+  .secure-note { text-align:center; font-size:.76rem; color:#9ca3af; margin-top:10px; display:flex; align-items:center; justify-content:center; gap:6px; }
+
+  /* checkout inline panel (no modal) */
+  .checkout-panel { display:none; border:2px solid var(--purple); border-radius:14px; padding:20px; margin-top:14px; background:#faf9ff; }
+  .checkout-panel.show { display:block; animation:slideDown .3s ease; }
+  @keyframes slideDown { from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);} }
+  .order-row { display:flex; justify-content:space-between; font-size:.86rem; padding:6px 0; border-bottom:1px solid #efeaf9; }
+  .order-row span:first-child { color:var(--grey); }
+  .order-row.total { font-weight:800; border-bottom:none; padding-top:10px; }
+  .form-label { font-size:.8rem; font-weight:700; margin-bottom:5px; margin-top:12px; display:block; }
+  .form-control { border-radius:10px; border:1.5px solid var(--border); padding:9px 12px; font-size:.85rem; width:100%; }
+  .form-control:focus { outline:none; border-color:var(--purple); box-shadow:0 0 0 3px rgba(30,10,60,.08); }
+  .checkout-actions { display:flex; gap:10px; margin-top:16px; }
+  .btn-cancel-co { flex:1; background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:10px; font-weight:700; color:#374151; cursor:pointer; }
+  .btn-cancel-co:hover { background:#f3f4f6; }
+  .btn-confirm-co { flex:1.5; background:var(--purple); color:#fff; border:none; border-radius:10px; padding:10px; font-weight:700; cursor:pointer; }
+  .btn-confirm-co:hover { background:#2e1359; }
+
+  /* ════════ NOTIFICATIONS ════════ */
+  .notif-head-row { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+  .notif-head-row h2 { font-size:1.2rem; font-weight:800; margin:0 0 4px; }
+  .notif-sub { font-size:.85rem; color:var(--grey); }
+  .btn-mark-read { background:#f3f4f6; border:none; border-radius:50px; padding:8px 16px; font-size:.82rem; font-weight:700; color:#374151; display:flex; align-items:center; gap:6px; cursor:pointer; }
+  .btn-mark-read:hover { background:#e5e7eb; }
+  .notif-filter-pills { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:20px; }
+  .notif-pill { background:#f3f4f6; border:none; border-radius:50px; padding:7px 16px; font-size:.82rem; font-weight:700; color:#6b7280; cursor:pointer; }
+  .notif-pill:hover { background:#e5e7eb; color:#1a1a1a; }
+  .notif-pill.active { background:#7c3aed; color:#fff; }
+
+  .notif-card { display:flex; gap:14px; border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:12px; cursor:pointer; position:relative; transition:background .15s; }
+  .notif-card:hover { background:#fafafa; }
+  .notif-card.unread.tickets { background:#f3e8ff; border-color:#e9d5ff; }
+  .notif-card.unread.reminders { background:#fef9c3; border-color:#fef08a; }
+  .notif-card.unread.vendor { background:#f0fdf4; border-color:#bbf7d0; }
+  .notif-icon { width:38px; height:38px; border-radius:10px; background:#f3f4f6; display:flex; align-items:center; justify-content:center; font-size:1rem; color:#6b7280; flex-shrink:0; }
+  .notif-title { font-weight:800; font-size:.92rem; margin-bottom:4px; }
+  .notif-text { font-size:.84rem; color:#4b5563; line-height:1.55; }
+  .notif-time { font-size:.76rem; color:#9ca3af; margin-top:6px; }
+  .unread-dot { position:absolute; top:16px; right:16px; width:8px; height:8px; border-radius:50%; }
+  .unread-dot.tickets { background:#9333ea; }
+  .unread-dot.reminders { background:#f59e0b; }
+  .unread-dot.vendor { background:#16a34a; }
+  .empty-notif { text-align:center; padding:60px 20px; color:var(--grey); }
+  .empty-notif i { font-size:2.6rem; color:#d1d5db; margin-bottom:12px; display:block; }
+
+  /* ════════ PROFILE ════════ */
+  .profile-banner { background:linear-gradient(135deg,#1e0a3c,#7c3aed); border-radius:16px; padding:24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:20px; color:#fff; position:relative; }
+  .profile-avatar-wrap { position:relative; flex-shrink:0; }
+  .profile-avatar { width:74px; height:74px; border-radius:14px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.5rem; }
+  .avatar-cam-btn { position:absolute; bottom:-4px; right:-4px; width:26px; height:26px; border-radius:50%; background:#fff; color:#1a1a1a; border:none; display:flex; align-items:center; justify-content:center; font-size:.7rem; cursor:pointer; }
+  .profile-name { font-size:1.3rem; font-weight:900; }
+  .profile-email { font-size:.85rem; opacity:.85; margin-bottom:8px; }
+  .profile-tags span { background:rgba(255,255,255,.18); font-size:.74rem; font-weight:700; padding:4px 12px; border-radius:50px; margin-right:6px; }
+  .btn-edit-profile { margin-left:auto; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:10px; padding:9px 18px; font-size:.84rem; font-weight:700; cursor:pointer; }
+  .btn-edit-profile:hover { background:rgba(255,255,255,.25); }
+
+  .stats-grid-profile { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:20px; }
+  .stat-card-p { border-radius:14px; padding:18px; display:flex; align-items:center; gap:14px; }
+  .stat-card-p.purple { background:#f3e8ff; }
+  .stat-card-p.blue { background:#dbeafe; }
+  .stat-card-p.green { background:#dcfce7; }
+  .stat-icon-p { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#fff; flex-shrink:0; }
+  .stat-card-p.purple .stat-icon-p { background:#9333ea; }
+  .stat-card-p.blue .stat-icon-p { background:#2563eb; }
+  .stat-card-p.green .stat-icon-p { background:#16a34a; }
+  .stat-num-p { font-size:1.5rem; font-weight:900; line-height:1; }
+  .stat-lbl-p { font-size:.8rem; color:#4b5563; font-weight:600; }
+
+  .role-switch-panel, .interests-panel, .settings-panel { border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .role-switch-panel h6, .interests-panel h6 { font-weight:800; font-size:.95rem; margin-bottom:14px; }
+  .role-btns { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .role-btn { background:#f3f4f6; border:none; border-radius:10px; padding:11px; font-weight:700; font-size:.85rem; color:#374151; cursor:pointer; transition:background .15s,color .15s; }
+  .role-btn:hover { background:#e5e7eb; }
+  .role-btn.active { background:var(--purple); color:#fff; }
+  .role-hint { font-size:.78rem; color:#9ca3af; margin-top:12px; }
+
+  .interest-pill { display:inline-block; background:#f3f4f6; color:#374151; font-size:.82rem; font-weight:700; padding:7px 16px; border-radius:50px; margin:4px 5px 0 0; cursor:pointer; transition:background .15s,color .15s; border:none; }
+  .interest-pill.selected { background:var(--purple); color:#fff; }
+  .interest-pill:hover:not(.selected) { background:#e5e7eb; }
+
+  .settings-row { display:flex; align-items:center; gap:14px; padding:14px 0; cursor:pointer; }
+  .settings-row + .settings-row { border-top:1px solid #f3f4f6; }
+  .settings-row:hover .set-title { color:var(--purple); }
+  .set-icon { width:40px; height:40px; background:#f3f4f6; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#6b7280; font-size:1rem; flex-shrink:0; }
+  .set-title { font-weight:700; font-size:.9rem; transition:color .15s; }
+  .set-sub { font-size:.8rem; color:var(--grey); }
+  .settings-row i.bi-chevron-right { margin-left:auto; color:#9ca3af; }
+
+  /* ════════ FOOTER ════════ */
+  footer.site-footer { background:var(--purple); color:#fff; padding:48px 28px 24px; margin-top:10px; }
+  footer.site-footer h3 { font-weight:900; margin-bottom:14px; }
+  footer.site-footer p { font-size:.88rem; color:rgba(255,255,255,.75); line-height:1.7; }
+  .newsletter-row { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .newsletter-row input { background:transparent; border:1.5px solid rgba(255,255,255,.4); border-radius:8px; padding:11px 16px; color:#fff; font-size:.86rem; flex:1; min-width:180px; }
+  .newsletter-row input::placeholder { color:rgba(255,255,255,.6); }
+  .newsletter-row input:focus { outline:none; border-color:#fff; }
+  .btn-subscribe { background:var(--orange); color:#fff; border:none; border-radius:8px; padding:11px 22px; font-weight:700; font-size:.86rem; white-space:nowrap; }
+  .btn-subscribe:hover { background:#ea580c; color:#fff; }
+  .footer-link-btn { display:block; width:100%; background:transparent; border:1.5px solid rgba(255,255,255,.35); color:#fff; border-radius:8px; padding:11px; font-weight:700; font-size:.85rem; margin-bottom:10px; text-align:center; text-decoration:none; }
+  .footer-link-btn:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .social-row a { color:#fff; text-decoration:none; display:flex; align-items:center; gap:10px; font-weight:600; font-size:.88rem; margin-bottom:14px; }
+  .social-row a:hover { color:var(--orange); }
+  .social-row i { font-size:1.1rem; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.15); margin-top:30px; padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:.82rem; color:rgba(255,255,255,.7); }
+  .footer-bottom a { color:rgba(255,255,255,.7); text-decoration:none; margin-left:18px; }
+  .footer-bottom a:hover { color:#fff; }
+
+  /* ════════ MY TICKETS PAGE ════════ */
+  .section-count-badge {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--purple); color:#fff;
+    font-size:.74rem; font-weight:800; margin-left:6px;
+  }
+  .section-count-badge.grey { background:#9ca3af; }
+
+  .ticket-card-mt {
+    border:1px solid var(--border); border-radius:14px; padding:18px;
+    display:flex; gap:16px; justify-content:space-between;
+    border-left:5px solid var(--accent);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .ticket-card-mt:hover { box-shadow:0 10px 26px rgba(0,0,0,.06); transform:translateY(-2px); }
+  .ticket-card-mt.purple { --accent:#6d28d9; }
+  .ticket-card-mt.orange { --accent:#f97316; }
+  .tmt-left { flex:1; min-width:0; }
+  .tmt-badge {
+    display:inline-block; font-size:.7rem; font-weight:800;
+    padding:3px 10px; border-radius:50px; margin-bottom:8px;
+  }
+  .ticket-card-mt.purple .tmt-badge { background:#f3e8ff; color:#9333ea; }
+  .ticket-card-mt.orange .tmt-badge { background:#ffedd5; color:#ea580c; }
+  .tmt-title { font-size:1.02rem; font-weight:800; margin-bottom:6px; }
+  .tmt-meta { font-size:.8rem; color:var(--grey); display:flex; align-items:center; gap:6px; margin-bottom:3px; }
+  .tmt-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #f3f4f6; padding-top:12px; margin-top:12px; }
+  .tmt-id { font-size:.78rem; color:var(--grey); }
+  .tmt-actions { display:flex; gap:8px; }
+  .btn-mt-download { background:#f3f4f6; color:#374151; border:none; border-radius:8px; padding:8px 14px; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+  .btn-mt-download:hover { background:#e5e7eb; }
+  .btn-mt-view { background:var(--purple); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+  .btn-mt-view:hover { background:#2e1359; color:#fff; }
+
+  .qr-mini {
+    width:64px; height:64px; border:1px solid var(--border); border-radius:10px; flex-shrink:0;
+    display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); gap:2px; padding:6px;
+  }
+  .qr-mini span { border-radius:50%; }
+  .qr-mini.purple span { background:#7c3aed; }
+  .qr-mini.green span { background:#16a34a; }
+  .qr-mini.grey span { background:#d1d5db; }
+  .qr-mini span:nth-child(3n) { opacity:.95; } .qr-mini span:nth-child(5n) { opacity:.5; } .qr-mini span:nth-child(7n) { opacity:.2; } .qr-mini span:nth-child(2n+1) { opacity:.8; }
+
+  .past-tickets-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .past-ticket-card { background:#f9fafb; border-radius:14px; padding:16px; display:flex; align-items:center; gap:16px; cursor:pointer; transition:background .15s; }
+  .past-ticket-card:hover { background:#f3f4f6; }
+  .pt-title { font-weight:800; font-size:.94rem; margin-bottom:3px; }
+  .pt-date { font-size:.8rem; color:var(--grey); margin-bottom:8px; }
+  .pt-badge { display:inline-block; background:#e5e7eb; color:#4b5563; font-size:.7rem; font-weight:800; padding:3px 10px; border-radius:50px; }
+
+  /* ════════ PURCHASE TICKETS FLOW ════════ */
+  .purchase-head-row { display:flex; align-items:center; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .btn-back-pill { background:#f3f4f6; border:none; border-radius:50px; padding:8px 16px; font-size:.84rem; font-weight:700; color:#374151; display:flex; align-items:center; gap:6px; cursor:pointer; flex-shrink:0; }
+  .btn-back-pill:hover { background:#e5e7eb; }
+  .purchase-title { font-size:1.05rem; font-weight:800; }
+  .purchase-sub { font-size:.8rem; color:var(--grey); }
+  .step-dots { display:flex; gap:6px; margin-left:auto; }
+  .step-dot { width:18px; height:4px; border-radius:4px; background:#e5e7eb; transition:background .2s, width .2s; }
+  .step-dot.active { background:var(--purple); width:26px; }
+  .step-dot.done { background:#16a34a; }
+
+  .step-heading { font-size:1.1rem; font-weight:800; margin-bottom:16px; }
+
+  /* Step 1: ticket options reused styling */
+  .purchase-ticket-opt {
+    border:1.5px solid var(--border); border-radius:12px; padding:16px 18px;
+    margin-bottom:10px; cursor:pointer; transition:border-color .15s, box-shadow .15s;
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+  }
+  .purchase-ticket-opt:hover { border-color:#9333ea; }
+  .purchase-ticket-opt.selected { border-color:var(--purple); box-shadow:0 0 0 3px rgba(30,10,60,.08); background:#faf9ff; }
+  .pto-name { font-weight:800; font-size:.95rem; margin-bottom:3px; }
+  .pto-remaining { font-size:.8rem; color:var(--grey); }
+  .pto-remaining.low { color:#dc2626; }
+  .pto-price { font-weight:800; font-size:1rem; flex-shrink:0; }
+
+  .qty-row-purchase { display:flex; align-items:center; justify-content:space-between; margin:20px 0 16px; }
+  .qty-row-purchase .qty-label { font-weight:800; font-size:.92rem; }
+  .qty-ctrl { display:flex; align-items:center; gap:14px; }
+  .qty-btn { width:34px; height:34px; border-radius:8px; border:1.5px solid var(--border); background:#f9fafb; font-size:1.1rem; font-weight:700; color:#374151; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .qty-btn:hover { border-color:var(--purple); color:var(--purple); background:#f3e8ff; }
+  .qty-val { font-size:1rem; font-weight:800; min-width:18px; text-align:center; }
+
+  .subtotal-row { display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin-bottom:20px; font-weight:700; }
+  .subtotal-row span:first-child { color:var(--grey); font-weight:600; font-size:.9rem; }
+  .subtotal-row span:last-child { font-size:1.05rem; font-weight:800; }
+
+  .btn-purchase-primary { width:100%; background:var(--purple); color:#fff; border:none; border-radius:12px; padding:15px; font-size:.95rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; transition:background .2s, transform .2s; }
+  .btn-purchase-primary:hover { background:#2e1359; transform:translateY(-1px); color:#fff; }
+
+  /* Step 2: order summary */
+  .order-summary-panel { border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .order-event-card { display:flex; gap:14px; align-items:center; background:#f9fafb; border-radius:12px; padding:14px; margin-bottom:16px; }
+  .order-event-card img { width:54px; height:54px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+  .os-event-title { font-weight:800; font-size:.92rem; }
+  .os-event-meta { font-size:.78rem; color:var(--grey); }
+  .os-line-row { display:flex; justify-content:space-between; align-items:center; font-size:.88rem; padding:10px 0; border-bottom:1px solid #f3f4f6; }
+  .os-line-row span:first-child { color:var(--grey); }
+  .os-line-row.total { font-weight:800; border-bottom:none; padding-top:14px; font-size:1.05rem; }
+  .os-line-row.total span { color:#1a1a1a; }
+  .os-line-title { font-weight:700; color:#1a1a1a; font-size:.9rem; }
+  .os-line-sub { font-size:.78rem; color:var(--grey); }
+  .os-line-amount { font-weight:800; font-size:.92rem; }
+
+  /* Step 3: payment */
+  .payment-panel { border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .pay-option { border:1.5px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:14px; margin-bottom:10px; cursor:pointer; transition:border-color .15s, background .15s; }
+  .pay-option:hover { border-color:#9333ea; }
+  .pay-option.selected { border-color:var(--purple); background:#faf9ff; }
+  .pay-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+  .pay-icon.blue { background:#dbeafe; color:#2563eb; }
+  .pay-icon.teal { background:#cffafe; color:#0891b2; }
+  .pay-icon.purple { background:#f3e8ff; color:#9333ea; }
+  .pay-name { font-weight:800; font-size:.9rem; }
+  .pay-sub { font-size:.78rem; color:var(--grey); }
+  .pay-radio { width:20px; height:20px; border-radius:50%; border:2px solid #d1d5db; margin-left:auto; flex-shrink:0; position:relative; }
+  .pay-option.selected .pay-radio { border-color:var(--purple); }
+  .pay-option.selected .pay-radio::after { content:''; position:absolute; inset:3px; border-radius:50%; background:var(--purple); }
+
+  .transfer-box { background:#f9fafb; border-radius:12px; padding:16px; margin-top:16px; }
+  .transfer-box.hidden { display:none; }
+  .tb-title { font-weight:800; font-size:.88rem; margin-bottom:10px; }
+  .tb-row { display:flex; justify-content:space-between; font-size:.85rem; color:#4b5563; padding:4px 0; }
+  .tb-row strong { color:#1a1a1a; }
+
+  .secure-row { display:flex; justify-content:space-between; align-items:center; font-size:.82rem; color:var(--grey); margin-bottom:16px; flex-wrap:wrap; gap:8px; }
+  .secure-amount { font-size:1.1rem; font-weight:800; color:#1a1a1a; }
+
+  /* Step 4: processing + success */
+  .processing-state, .success-state { text-align:center; padding:50px 20px; max-width:480px; margin:0 auto; }
+  .processing-state.hidden, .success-state.hidden { display:none; }
+  .spinner-ring {
+    width:56px; height:56px; border-radius:50%;
+    border:4px solid #e5e7eb; border-top-color:#1a1a1a;
+    margin:0 auto; animation:spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .progress-track { height:5px; background:#e5e7eb; border-radius:4px; margin-top:20px; overflow:hidden; }
+  .progress-fill { height:100%; width:0%; background:#1a1a1a; border-radius:4px; transition:width 2s linear; }
+
+  .success-icon {
+    width:64px; height:64px; border-radius:50%; background:#dcfce7; color:#16a34a;
+    display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto;
+  }
+  .receipt-panel { border:1px solid var(--border); border-radius:14px; padding:18px; margin:22px 0; text-align:left; }
+  .receipt-row { display:flex; justify-content:space-between; font-size:.86rem; padding:8px 0; border-bottom:1px solid #f3f4f6; }
+  .receipt-row:last-child { border-bottom:none; }
+  .receipt-row span { color:var(--grey); }
+  .receipt-row strong { color:#1a1a1a; }
+
+  /* ════════ TICKET QR PAGE ════════ */
+  .ticket-qr-card { border:1.5px dashed var(--border); border-radius:16px; padding:28px; max-width:600px; margin:0 auto 20px; }
+  .tq-head { display:flex; align-items:center; gap:14px; margin-bottom:30px; }
+  .tq-head img { width:54px; height:54px; border-radius:10px; object-fit:cover; }
+  .tq-title { font-weight:800; font-size:1rem; }
+  .tq-date { font-size:.82rem; color:var(--grey); }
+  .tq-qr-wrap { text-align:center; padding:20px 0 26px; }
+  .qr-square {
+    width:160px; height:160px; margin:0 auto 14px; background:#1a1a1a; border-radius:14px;
+    display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr); gap:4px; padding:16px;
+  }
+  .qr-square span { background:#fff; border-radius:3px; }
+  .qr-square span:nth-child(3n) { opacity:.95; } .qr-square span:nth-child(5n) { opacity:.55; } .qr-square span:nth-child(7n) { opacity:.15; } .qr-square span:nth-child(2n+1) { opacity:.8; }
+  .tq-id-label { font-size:.72rem; font-weight:800; letter-spacing:2px; color:#9ca3af; text-transform:uppercase; }
+  .tq-id-val { font-size:1rem; font-weight:800; font-family:'Courier New',monospace; margin-top:4px; }
+  .tq-footer-row { display:flex; justify-content:space-between; border-top:1px dashed var(--border); padding-top:18px; flex-wrap:wrap; gap:14px; }
+  .tq-flabel { font-size:.74rem; color:var(--grey); margin-bottom:3px; }
+  .tq-fval { font-weight:800; font-size:.9rem; }
+
+  .tq-btn-row { display:flex; gap:14px; max-width:600px; flex-wrap:wrap; }
+  .btn-tq-download { flex:1; min-width:160px; background:var(--orange); color:#fff; border:none; border-radius:10px; padding:14px; font-weight:800; font-size:.92rem; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-tq-download:hover { background:#ea580c; color:#fff; }
+  .btn-tq-mytickets { flex:1; min-width:160px; background:#1a1a1a; color:#fff; border:none; border-radius:10px; padding:14px; font-weight:800; font-size:.92rem; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-tq-mytickets:hover { background:#000; color:#fff; }
+
+  /* ════════ RESPONSIVE ════════ */
+  @media (max-width:1099.98px) {
+    .content-grid { grid-template-columns:1fr; }
+    .ticket-panel { position:static; }
+  }
+  @media (max-width:991.98px) {
+    .sidebar { position:fixed; left:-260px; top:0; height:100vh; z-index:1100; transition:left .25s; box-shadow:10px 0 40px rgba(0,0,0,.15); }
+    .sidebar.open { left:0; }
+    .sidebar-toggle { display:block; }
+    .search-wrap input { width:150px; }
+    .quick-actions { grid-template-columns:1fr 1fr; }
+    .stats-grid-profile { grid-template-columns:1fr 1fr; }
+    .role-btns { grid-template-columns:1fr; }
+  }
+  @media (max-width:575.98px) {
+    .search-wrap { display:none; }
+    .topbar { padding:12px 14px; }
+    .page { padding:16px 14px; }
+    .quick-actions { grid-template-columns:1fr; }
+    .hero-banner, .hero-wrap-detail { height:220px; }
+    .hero-content { flex-direction:column; align-items:flex-start; }
+    .stats-grid-profile { grid-template-columns:1fr; }
+    .profile-banner { flex-direction:column; align-items:flex-start; }
+    .btn-edit-profile { margin-left:0; }
+    footer.site-footer { padding:36px 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- ── LOGO SLOT: click to upload your logo image ── -->
+    <div class="logo-slot">
+      <label class="logo-placeholder" id="logoPlaceholder" for="logoInput">
+        <i class="bi bi-image"></i> Click to add logo
+      </label>
+      <img id="logoImg" src="" alt="Logo" style="display:none;"/>
+      <input type="file" id="logoInput" accept="image/*"/>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <button class="nav-item active" data-page="home"><i class="bi bi-house"></i>Home</button>
+      <button class="nav-item" data-page="explore"><i class="bi bi-search"></i>Explore Events</button>
+      <button class="nav-item" data-page="tickets"><i class="bi bi-ticket-perforated"></i>My Tickets</button>
+      <button class="nav-item" data-page="saved"><i class="bi bi-bookmark"></i>Saved Events</button>
+      <button class="nav-item" data-page="notifications"><i class="bi bi-bell"></i>Notification</button>
+      <button class="nav-item" data-page="profile"><i class="bi bi-person"></i>Profile</button>
+      <button class="nav-item" data-page="support"><i class="bi bi-headset"></i>Contact &amp; Support</button>
+    </div>
+
+    <div class="promo-box">
+      <h6 style="color:#15803d;">Become a Vendor</h6>
+      <p>List your services and get booked by organizers</p>
+      <button class="btn-promo-green" onclick="toast('Redirecting to vendor signup...')">Get Started</button>
+    </div>
+
+    <div class="promo-box" style="margin-bottom:16px;">
+      <h6>Unlock Organizer</h6>
+      <p>Create your first event to unlock organizer tools</p>
+      <button class="btn-promo-orange" onclick="toast('Opening event creation form...')">Create Event</button>
+    </div>
+
+    <div class="sidebar-footer" data-page="profile">
+      <div class="avatar-circle" id="sideAvatar">ZY</div>
+      <div>
+        <div class="uname" id="sideName">Zheey</div>
+        <div class="urole" id="sideRole">Attendee</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="main">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="sidebar-toggle" id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div>
+          <h1 id="topTitle">Home</h1>
+          <p class="sub" id="topSub">Welcome back, <span id="topUserName ">Zheey</span> 👋</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <i class="bi bi-search"></i>
+          <input type="text" id="globalSearch" placeholder="Search events, people..."/>
+        </div>
+        <button class="icon-btn" onclick="goPage('notifications')"><i class="bi bi-bell"></i><span class="dot" id="bellDot"></span></button>
+        <button class="user-chip" onclick="goPage('profile')">
+          <div class="avatar-circle" id="chipAvatar">ZY</div>
+          <span id="chipName">Zheey</span> <i class="bi bi-chevron-down" style="font-size:.65rem"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: HOME
+    ════════════════════════════════════════ -->
+    <div class="page" id="page-home">
+
+      <!-- Hero banner (static, single event) -->
+      <div class="hero-banner" id="heroBanner">
+        <div class="hero-slide active">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&auto=format&fit=crop"/>
+        </div>
+        <div class="hero-content">
+          <div>
+            <span class="trend-badge">Trending</span>
+            <div class="hero-title">Afrobeats Summer Festival 2026</div>
+            <div class="hero-sub">Jul 12, 2026 · Eko Convention Centre, Lagos</div>
+          </div>
+          <button class="btn-get-ticket" onclick="openEvent('afrobeats')">Get Ticket <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="quick-actions">
+        <button class="qa-card" onclick="toast('Opening event creation form...')">
+          <div class="qa-icon"><i class="bi bi-plus-lg"></i></div>
+          <div><div class="qa-title">Create Event</div><div class="qa-sub">Host your own</div></div>
+        </button>
+        <button class="qa-card" onclick="goPage('explore')">
+          <div class="qa-icon"><i class="bi bi-search"></i></div>
+          <div><div class="qa-title">Explore Event</div><div class="qa-sub">Find something new</div></div>
+        </button>
+        <button class="qa-card green" onclick="toast('Redirecting to vendor signup...')">
+          <div class="qa-icon"><i class="bi bi-shop"></i></div>
+          <div><div class="qa-title">Become a Vendor</div><div class="qa-sub">Offer your services</div></div>
+        </button>
+      </div>
+
+      <!-- Recommended -->
+      <div class="section-title-row">
+        <h2><i class="bi bi-star-fill" style="color:#f59e0b;font-size:1rem;"></i> Recommended For You</h2>
+        <a class="see-all" href="javascript:void(0)" onclick="goPage('explore')">See all <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="event-grid" id="recommendedGrid"></div>
+
+      <!-- Trending + Timeline -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="section-title-row">
+            <h2><i class="bi bi-graph-up-arrow" style="color:#16a34a;font-size:1rem;"></i> Trending Near You</h2>
+          </div>
+          <div class="event-grid" id="trendingGrid" style="margin-bottom:0;"></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="section-title-row">
+            <h2><i class="bi bi-clock-history" style="font-size:1rem;"></i> Upcoming Timeline</h2>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: EXPLORE EVENTS
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-explore">
+      <div class="explore-search">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" id="exploreSearch" placeholder="Search events by name, location, or category..."/>
+        <button class="filter-icon-btn" onclick="toast('Filter panel coming soon')"><i class="bi bi-sliders"></i> Filters</button>
+      </div>
+
+      <div class="cat-pills" id="catPills">
+        <button class="cat-pill active" data-cat="All">All</button>
+        <button class="cat-pill" data-cat="Music">Music</button>
+        <button class="cat-pill" data-cat="Tech">Tech</button>
+        <button class="cat-pill" data-cat="Business">Business</button>
+        <button class="cat-pill" data-cat="Art">Art</button>
+        <button class="cat-pill" data-cat="Food">Food</button>
+      </div>
+
+      <div class="section-title-row">
+        <h2><i class="bi bi-star-fill" style="color:#f59e0b;font-size:1rem;"></i> Recommended For You</h2>
+        <a class="see-all" href="javascript:void(0)">See all <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="event-grid" id="exploreGrid"></div>
+      <div class="empty-notif" id="exploreEmpty" style="display:none;">
+        <i class="bi bi-calendar-x"></i><h4 style="font-weight:800;color:#374151;">No events found</h4>
+        <p>Try a different search term or category.</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: EVENT DETAILS
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-details">
+      <div class="hero-wrap-detail">
+        <img id="detailImg" src="" alt=""/>
+        <div class="hero-controls">
+          <button class="btn-back" onclick="goPage(lastListPage || 'home')"><i class="bi bi-arrow-left"></i> Back</button>
+          <div class="hero-ctrl-right">
+            <button class="ctrl-btn" id="detailSaveBtn" onclick="toggleDetailSave()"><i class="bi bi-bookmark"></i></button>
+            <button class="ctrl-btn" onclick="shareEvent()"><i class="bi bi-share"></i></button>
+          </div>
+        </div>
+        <div class="hero-info">
+          <span class="cat-badge" id="detailCat">Music</span>
+          <div class="detail-title" id="detailTitle">Event Title</div>
+          <div class="detail-rating"><i class="bi bi-star-fill"></i><span id="detailRating">4.9</span><span style="color:rgba(255,255,255,.7)" id="detailReviews">(238 reviews)</span></div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <div class="info-panel">
+            <div class="info-row">
+              <div class="info-icon"><i class="bi bi-calendar3"></i></div>
+              <div><div class="info-label" id="detailDate">Date</div><div class="info-sub" id="detailTime">Time</div></div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div class="info-label" id="detailVenue">Venue</div>
+                <div class="info-sub" id="detailAddress">Address</div>
+                <a class="map-link" href="https://maps.google.com" target="_blank" rel="noopener">View on map <i class="bi bi-chevron-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <div style="font-size:.78rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Organizer</div>
+            <div class="org-row">
+              <div class="org-avatar" id="orgAvatar">FH</div>
+              <div>
+                <div class="org-name"><span id="orgName">Festival HQ Africa</span><span class="verified-badge">VERIFIED</span></div>
+                <div class="org-followers" id="orgFollowers">12.4k followers</div>
+              </div>
+              <button class="btn-follow" id="followBtn" onclick="toggleFollow()">Follow</button>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <div class="about-title">About this Event</div>
+            <div class="about-text" id="detailAbout">About text...</div>
+            <div class="tags-row" id="detailTags"></div>
+          </div>
+        </div>
+
+        <div class="ticket-panel">
+          <div class="ticket-panel-title">Select Tickets</div>
+          <div id="ticketOptions"></div>
+
+          <button class="btn-get-tickets" id="getTicketsBtn" onclick="openCheckout()">
+            <i class="bi bi-ticket-perforated"></i><span id="ticketBtnLabel">Get Tickets</span>
+          </button>
+          <div class="secure-note"><i class="bi bi-shield-check" style="color:#16a34a;"></i> Secure checkout · Instant ticket delivery</div>
+
+          <!-- Inline checkout (no modal) -->
+          <div class="checkout-panel" id="checkoutPanel">
+            <h6 style="font-weight:800;margin-bottom:14px;">Complete Your Order</h6>
+            <div class="order-row"><span>Ticket Type</span><span id="sumType">-</span></div>
+            <div class="order-row"><span>Quantity</span><span id="sumQty">-</span></div>
+            <div class="order-row"><span>Price per Ticket</span><span id="sumUnit">-</span></div>
+            <div class="order-row"><span>Service Fee (5%)</span><span id="sumFee">-</span></div>
+            <div class="order-row total"><span>Total</span><span id="sumTotal">-</span></div>
+
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="coName" placeholder="Your full name"/>
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="coEmail" placeholder="ticket@email.com"/>
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" id="coPhone" placeholder="+234 800 000 0000"/>
+
+            <div class="checkout-actions">
+              <button class="btn-cancel-co" onclick="closeCheckout()">Cancel</button>
+              <button class="btn-confirm-co" onclick="confirmOrder()">Pay Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: MY TICKETS
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-tickets">
+
+      <div class="section-title-row"><h2>Upcoming <span class="section-count-badge" id="upcomingCountBadge">3</span></h2></div>
+      <div class="event-grid" id="upcomingTicketsGrid" style="margin-bottom:30px;"></div>
+
+      <div class="section-title-row"><h2>Past Tickets <span class="section-count-badge grey" id="pastCountBadge">2</span></h2></div>
+      <div class="past-tickets-grid" id="pastTicketsGrid"></div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: PURCHASE TICKETS (multi-step flow)
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-purchase">
+
+      <div class="purchase-head-row">
+        <button class="btn-back-pill" onclick="purchaseBack()"><i class="bi bi-arrow-left"></i> Back</button>
+        <div>
+          <div class="purchase-title">Purchase Tickets</div>
+          <div class="purchase-sub" id="purchaseEventName">Afrobeats Summer Festival 2026</div>
+        </div>
+        <div class="step-dots" id="stepDots">
+          <span class="step-dot active" data-s="1"></span>
+          <span class="step-dot" data-s="2"></span>
+          <span class="step-dot" data-s="3"></span>
+          <span class="step-dot" data-s="4"></span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Choose Ticket Type -->
+      <div class="purchase-step" id="step-1">
+        <h3 class="step-heading">Choose Ticket Type</h3>
+        <div id="purchaseTicketOptions"></div>
+
+        <div class="qty-row-purchase">
+          <span class="qty-label">Quantity</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="purchaseChangeQty(-1)">−</button>
+            <span class="qty-val" id="purchaseQtyVal">1</span>
+            <button class="qty-btn" onclick="purchaseChangeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="subtotal-row">
+          <span>Subtotal (<span id="subtotalQtyLabel">1 ticket</span>)</span>
+          <span id="subtotalAmount">₦15,000</span>
+        </div>
+
+        <button class="btn-purchase-primary" onclick="goToStep(2)">Continue <i class="bi bi-arrow-right"></i></button>
+      </div>
+
+      <!-- STEP 2: Order Summary -->
+      <div class="purchase-step hidden" id="step-2">
+        <div class="order-summary-panel">
+          <h6 style="font-weight:800;margin-bottom:14px;">Order Summary</h6>
+          <div class="order-event-card">
+            <img id="osEventImg" src="" alt=""/>
+            <div>
+              <div class="os-event-title" id="osEventTitle">Event</div>
+              <div class="os-event-meta" id="osEventDate">Date</div>
+              <div class="os-event-meta" id="osEventVenue">Venue</div>
+            </div>
+          </div>
+
+          <div class="os-line-row">
+            <div>
+              <div class="os-line-title" id="osTicketName">General Admission</div>
+              <div class="os-line-sub" id="osTicketQty">1 × ₦15,000</div>
+            </div>
+            <div class="os-line-amount" id="osLineAmount">₦15,000</div>
+          </div>
+          <div class="os-line-row">
+            <span>Service Fee (5%)</span>
+            <span id="osFeeAmount">₦750</span>
+          </div>
+          <div class="os-line-row total">
+            <span>Total</span>
+            <span id="osTotalAmount">₦15,750</span>
+          </div>
+        </div>
+
+        <button class="btn-purchase-primary" onclick="goToStep(3)">Choose Payment Method <i class="bi bi-arrow-right"></i></button>
+      </div>
+
+      <!-- STEP 3: Payment Method -->
+      <div class="purchase-step hidden" id="step-3">
+        <div class="payment-panel">
+          <h6 style="font-weight:800;margin-bottom:14px;">Payment Method</h6>
+
+          <div class="pay-option selected" data-method="card" onclick="selectPayMethod('card')">
+            <div class="pay-icon blue"><i class="bi bi-credit-card"></i></div>
+            <div><div class="pay-name">Debit / Credit Card</div><div class="pay-sub">Visa, Mastercard, Verve</div></div>
+            <div class="pay-radio"></div>
+          </div>
+
+          <div class="pay-option" data-method="bank" onclick="selectPayMethod('bank')">
+            <div class="pay-icon teal"><i class="bi bi-bank"></i></div>
+            <div><div class="pay-name">Bank Transfer</div><div class="pay-sub">Pay via USSD or bank app</div></div>
+            <div class="pay-radio"></div>
+          </div>
+
+          <div class="pay-option" data-method="wallet" onclick="selectPayMethod('wallet')">
+            <div class="pay-icon purple"><i class="bi bi-wallet2"></i></div>
+            <div><div class="pay-name">Evemantik Wallet</div><div class="pay-sub">Balance: ₦85,000</div></div>
+            <div class="pay-radio"></div>
+          </div>
+
+          <!-- Card fields (shown for card method) -->
+          <div id="cardFields" style="margin-top:18px;">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-control" id="cardNumber" placeholder="4532 •••• •••• 1234"/>
+            <div class="row g-3" style="margin-top:2px;">
+              <div class="col-6">
+                <label class="form-label">Expiry</label>
+                <input type="text" class="form-control" id="cardExpiry" placeholder="12/28"/>
+              </div>
+              <div class="col-6">
+                <label class="form-label">CVV</label>
+                <input type="text" class="form-control" id="cardCvv" placeholder="•••"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank transfer details (shown for bank method) -->
+          <div class="transfer-box hidden" id="transferBox">
+            <div class="tb-title">Transfer to:</div>
+            <div class="tb-row"><span>Bank:</span><strong>GTBank</strong></div>
+            <div class="tb-row"><span>Account:</span><strong>0123456789</strong></div>
+            <div class="tb-row"><span>Name:</span><strong>Evemantik Payments Ltd</strong></div>
+            <div class="tb-row"><span>Amount:</span><strong id="transferAmount">₦47,250</strong></div>
+          </div>
+        </div>
+
+        <div class="secure-row">
+          <span><i class="bi bi-shield-check" style="color:#16a34a;"></i> Secured by 256-bit SSL encryption</span>
+          <span class="secure-amount" id="secureAmount">₦15,750</span>
+        </div>
+
+        <button class="btn-purchase-primary" id="payNowBtn" onclick="goToStep(4)">Pay <span id="payNowAmount">₦15,750</span> <i class="bi bi-arrow-right"></i></button>
+      </div>
+
+      <!-- STEP 4: Processing → Success (sequential within same step container) -->
+      <div class="purchase-step hidden" id="step-4">
+
+        <!-- Processing state -->
+        <div class="processing-state" id="processingState">
+          <div class="spinner-ring"></div>
+          <h4 style="font-weight:800;margin:18px 0 4px;">Processing Payment…</h4>
+          <p style="color:#9ca3af;font-size:.86rem;">Please do not close this window</p>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <!-- Success state -->
+        <div class="success-state hidden" id="successState">
+          <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+          <h3 style="font-weight:900;margin:16px 0 4px;">Payment Successful!</h3>
+          <p style="color:#9ca3af;font-size:.92rem;" id="successAmountLine">₦15,750 charged to your card.</p>
+
+          <div class="receipt-panel">
+            <div class="receipt-row"><span>Transaction ID</span><strong id="rxTxnId">TXN-2026-000000</strong></div>
+            <div class="receipt-row"><span>Event</span><strong id="rxEvent">Event</strong></div>
+            <div class="receipt-row"><span>Tickets</span><strong id="rxTickets">1 × General</strong></div>
+            <div class="receipt-row"><span>Amount Paid</span><strong id="rxAmount">₦15,750</strong></div>
+          </div>
+
+          <button class="btn-purchase-primary" onclick="viewMyTicket()">View My Ticket <i class="bi bi-ticket-perforated"></i></button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: TICKET QR VIEW
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-ticketqr">
+
+      <div class="purchase-head-row">
+        <button class="btn-back-pill" onclick="goPage('tickets')"><i class="bi bi-arrow-left"></i> Back</button>
+        <div>
+          <div class="purchase-title">Purchase Tickets</div>
+          <div class="purchase-sub">Secure your spot at this event</div>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="ticket-qr-card">
+        <div class="tq-head">
+          <img id="tqImg" src="" alt=""/>
+          <div>
+            <div class="tq-title" id="tqTitle">Event</div>
+            <div class="tq-date" id="tqDate">Date</div>
+          </div>
+        </div>
+
+        <div class="tq-qr-wrap">
+          <div class="qr-square" id="tqQr"></div>
+          <div class="tq-id-label">TICKET ID</div>
+          <div class="tq-id-val" id="tqIdVal">EVT-2026-000000</div>
+        </div>
+
+        <div class="tq-footer-row">
+          <div><div class="tq-flabel">Attendee</div><div class="tq-fval" id="tqAttendee">-</div></div>
+          <div><div class="tq-flabel">Ticket Type</div><div class="tq-fval" id="tqType">-</div></div>
+          <div><div class="tq-flabel">Qty</div><div class="tq-fval" id="tqQty">1×</div></div>
+        </div>
+      </div>
+
+      <div class="tq-btn-row">
+        <button class="btn-tq-download" onclick="downloadTicketQr()"><i class="bi bi-download"></i> Download</button>
+        <button class="btn-tq-mytickets" onclick="goPage('tickets')"><i class="bi bi-ticket-perforated"></i> My Tickets</button>
+      </div>
+
+    </div>
+
+
+    <!-- ════════════════════════════════════════
+         PAGE: SAVED EVENTS
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-saved">
+      <div class="section-title-row"><h2>Saved Events</h2></div>
+      <div class="event-grid" id="savedGrid"></div>
+      <div class="empty-notif" id="savedEmpty">
+        <i class="bi bi-bookmark"></i><h4 style="font-weight:800;color:#374151;">No saved events yet</h4>
+        <p>Tap the bookmark icon on any event to save it here.</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: NOTIFICATIONS
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-notifications">
+      <div class="notif-head-row">
+        <div>
+          <h2>Notifications</h2>
+          <p class="notif-sub"><span id="unreadCount">3</span> unread notifications</p>
+        </div>
+        <button class="btn-mark-read" onclick="markAllRead()"><i class="bi bi-check2-all"></i> Mark all read</button>
+      </div>
+
+      <div class="notif-filter-pills" id="notifPills">
+        <button class="notif-pill active" data-cat="all">All</button>
+        <button class="notif-pill" data-cat="tickets">Tickets</button>
+        <button class="notif-pill" data-cat="reminders">Reminders</button>
+        <button class="notif-pill" data-cat="vendor">Vendor</button>
+        <button class="notif-pill" data-cat="bookings">Bookings</button>
+        <button class="notif-pill" data-cat="promotions">Promotions</button>
+      </div>
+
+      <div id="notifList"></div>
+      <div class="empty-notif" id="notifEmpty" style="display:none;">
+        <i class="bi bi-bell-slash"></i><h4 style="font-weight:800;color:#374151;">No notifications</h4>
+        <p>You're all caught up in this category.</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: PROFILE
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-profile">
+      <div class="profile-banner">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profAvatarBig">AO</div>
+          <button class="avatar-cam-btn" onclick="document.getElementById('profPicInput').click()"><i class="bi bi-camera"></i></button>
+          <input type="file" id="profPicInput" accept="image/*" style="display:none;"/>
+        </div>
+        <div>
+          <div class="profile-name" id="profName">Adetunji Oladeji</div>
+          <div class="profile-email" id="profEmail">adetunjioladeji@gmail.com</div>
+          <div class="profile-tags"><span id="profRoleTag">Attendee</span><span>Lagos, Nigeria</span></div>
+        </div>
+        <button class="btn-edit-profile" onclick="toggleEditProfile()" id="editProfileBtn"><i class="bi bi-pencil"></i> Edit Profile</button>
+      </div>
+
+      <!-- Inline edit panel (no modal) -->
+      <div class="info-panel" id="editProfilePanel" style="display:none;">
+        <h6 style="font-weight:800;margin-bottom:14px;">Edit Profile</h6>
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="editNameInput"/>
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" id="editEmailInput"/>
+        <div class="checkout-actions">
+          <button class="btn-cancel-co" onclick="toggleEditProfile()">Cancel</button>
+          <button class="btn-confirm-co" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="stats-grid-profile">
+        <div class="stat-card-p purple"><div class="stat-icon-p"><i class="bi bi-calendar-check"></i></div><div><div class="stat-num-p">24</div><div class="stat-lbl-p">Events Attended</div></div></div>
+        <div class="stat-card-p blue"><div class="stat-icon-p"><i class="bi bi-star-fill"></i></div><div><div class="stat-num-p">10</div><div class="stat-lbl-p">Events Created</div></div></div>
+        <div class="stat-card-p green"><div class="stat-icon-p"><i class="bi bi-shop"></i></div><div><div class="stat-num-p" id="vendorStatusNum">None</div><div class="stat-lbl-p">Vendor Status</div></div></div>
+      </div>
+
+      <div class="role-switch-panel">
+        <h6>Switch Role (Demo)</h6>
+        <div class="role-btns">
+          <button class="role-btn active" data-role="Attendee">Attendee</button>
+          <button class="role-btn" data-role="Organizer">Organizer</button>
+          <button class="role-btn" data-role="Vendor">Vendor</button>
+        </div>
+        <div class="role-hint">Switch to see how the sidebar unlocks for each role.</div>
+      </div>
+
+      <div class="interests-panel">
+        <h6>Your Interests</h6>
+        <div id="interestPills">
+          <button class="interest-pill selected" data-i="Music">Music</button>
+          <button class="interest-pill selected" data-i="Tech">Tech</button>
+          <button class="interest-pill selected" data-i="Business">Business</button>
+          <button class="interest-pill" data-i="Art">Art</button>
+          <button class="interest-pill" data-i="Food">Food</button>
+          <button class="interest-pill" data-i="Travel">Travel</button>
+          <button class="interest-pill" data-i="Photography">Photography</button>
+          <button class="interest-pill" data-i="Fitness">Fitness</button>
+          <button class="interest-pill" data-i="Film">Film</button>
+        </div>
+      </div>
+
+      <div class="settings-panel">
+        <div class="settings-row" onclick="toast('Opening notification settings...')">
+          <div class="set-icon"><i class="bi bi-bell"></i></div>
+          <div><div class="set-title">Notifications</div><div class="set-sub">Manage your alerts</div></div>
+          <i class="bi bi-chevron-right"></i>
+        </div>
+        <div class="settings-row" onclick="toast('Opening privacy & security settings...')">
+          <div class="set-icon"><i class="bi bi-shield-lock"></i></div>
+          <div><div class="set-title">Privacy &amp; Security</div><div class="set-sub">Password, 2FA, privacy</div></div>
+          <button class="bi bi-chevron-right">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+        <div class="settings-row" onclick="toast('Opening payment methods...')">
+          <div class="set-icon"><i class="bi bi-credit-card"></i></div>
+          <div><div class="set-title">Payment Methods</div><div class="set-sub">Cards and billing</div></div>
+          <i class="bi bi-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         PAGE: SUPPORT (simple placeholder)
+    ════════════════════════════════════════ -->
+    <div class="page hidden" id="page-support">
+      <div class="info-panel" style="max-width:560px;">
+        <h6 style="font-weight:800;margin-bottom:10px;">Contact &amp; Support</h6>
+        <p style="font-size:.88rem;color:#4b5563;line-height:1.7;">Need help? Reach us at <strong>support@evemantik.com</strong> or use the form below.</p>
+        <label class="form-label">Your Message</label>
+        <textarea class="form-control" rows="4" id="supportMsg" placeholder="How can we help?"></textarea>
+        <div class="checkout-actions">
+          <button class="btn-confirm-co" style="flex:1;" onclick="sendSupport()">Send Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         FOOTER (shared across pages)
+    ════════════════════════════════════════ -->
+    <footer class="site-footer">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h3>Evemantik</h3>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <div class="newsletter-row">
+            <input type="email" id="newsletterEmail" placeholder="Your Email"/>
+            <button class="btn-subscribe" onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <a class="footer-link-btn" href="javascript:void(0)" onclick="goPage('home')">Homepage</a>
+          <a class="footer-link-btn" href="javascript:void(0)" onclick="toast('About Us page coming soon')">About Us</a>
+          <a class="footer-link-btn" href="javascript:void(0)" onclick="toast('How it works page coming soon')">How it works</a>
+        </div>
+        <div class="col-lg-3 offset-lg-2 social-row">
+          <a href="#"><i class="bi bi-twitter-x"></i> X (Twitter)</a>
+          <a href="#"><i class="bi bi-facebook"></i> Facebook</a>
+          <a href="#"><i class="bi bi-instagram"></i> Instagram</a>
+          <a href="#"><i class="bi bi-linkedin"></i> Linkedin</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>2026 Evemantik All right reserved</div>
+        <div>
+          <a href="javascript:void(0)">Privacy Policy</a>
+          <a href="javascript:void(0)">Terms and Conditions</a>
+          <a href="javascript:void(0)" onclick="goPage('support')">Contact Support</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-msg" id="toast"><i class="bi bi-check-circle-fill"></i><span id="toastText">Done</span></div>
+
+<script>
+/* ════════════════════════════════════════════════
+   DATA
+════════════════════════════════════════════════ */
+const events = {
+  afrobeats: {
+    id:'afrobeats', cat:'Music', catClass:'cat-music',
+    title:'Afrobeats Summer Festival 2026', price:15000, priceLabel:'₦15,000',
+    img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900&auto=format&fit=crop',
+    date:'Jul 12, 2026', time:'6:00 PM – 11:00 PM WAT', fullDate:'Saturday, July 12, 2026',
+    venue:'Eko Convention Centre, Lagos', address:'Eko Hotel & Suites, Adetokunbo Ademola St, Victoria Island, Lagos',
+    rating:'4.9', reviews:'238', org:'Festival HQ Africa', orgInit:'FH', followers:'12.4k',
+    about:"The biggest Afrobeats festival of the summer is back! Join us for a night of electrifying music, culture, and unforgettable performances featuring top artists from across Africa and the diaspora. This year's lineup includes headliners Burna Boy, Wizkid, and Davido, with support acts from rising stars across the continent.",
+    tags:['#Afrobeats','#Live Music','#Festival','#Culture'],
+    tickets:[
+      {name:'General Admission', price:15000, remaining:284, max:500},
+      {name:'VIP Access', price:45000, remaining:42, max:100},
+      {name:'VVIP Table (10 persons)', price:250000, remaining:8, max:20}
+    ]
+  },
+  devfest: {
+    id:'devfest', cat:'Tech', catClass:'cat-tech',
+    title:'DevFest Lagos, 2026', price:8000, priceLabel:'₦8,000',
+    img:'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&auto=format&fit=crop',
+    date:'Jul 4, 2026', time:'9:00 AM – 6:00 PM WAT', fullDate:'Saturday, July 4, 2026',
+    venue:'Google Office, VI', address:'Google Office, Victoria Island, Lagos',
+    rating:'4.8', reviews:'164', org:'DevFest Africa', orgInit:'DA', followers:'8.1k',
+    about:'A day of tech talks, workshops, and networking for techies of all levels regardless of courses. Expect deep-dive sessions on AI, web development, and cloud computing from industry leaders.',
+    tags:['#Tech','#Workshops','#Networking'],
+    tickets:[
+      {name:'General Admission', price:8000, remaining:120, max:300},
+      {name:'VIP Access', price:20000, remaining:18, max:50}
+    ]
+  },
+  africabiz: {
+    id:'africabiz', cat:'Business', catClass:'cat-business',
+    title:'Africa Business Forum', price:8000, priceLabel:'₦8,000',
+    img:'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop',
+    date:'Sep 15, 2026', time:'10:00 AM – 4:00 PM WAT', fullDate:'Tuesday, September 15, 2026',
+    venue:'Civic Centre, VI', address:'Civic Centre, Victoria Island, Lagos',
+    rating:'4.7', reviews:'92', org:'Africa Biz Network', orgInit:'AB', followers:'5.6k',
+    about:"Connect with Africa's leading entrepreneurs, investors, policymakers and business owners at this premier networking forum.",
+    tags:['#Business','#Networking','#Investment'],
+    tickets:[{name:'General Admission', price:8000, remaining:60, max:200}]
+  },
+  fashionweek: {
+    id:'fashionweek', cat:'Art', catClass:'cat-art',
+    title:'Lagos Fashion Week', price:5000, priceLabel:'₦5,000',
+    img:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&auto=format&fit=crop',
+    date:'Oct 4, 2026', time:'2:00 PM – 9:00 PM WAT', fullDate:'Sunday, October 4, 2026',
+    venue:'Eko Hotel & Suites', address:'Eko Hotel & Suites, Victoria Island, Lagos',
+    rating:'4.6', reviews:'77', org:'Lagos Fashion Co.', orgInit:'LF', followers:'9.3k',
+    about:"Celebrate Africa's fashion scene with runway shows and designer showcases featuring the continent's best emerging and established talent.",
+    tags:['#Fashion','#Runway','#Design'],
+    tickets:[{name:'General Admission', price:5000, remaining:140, max:300}]
+  },
+  streetfood: {
+    id:'streetfood', cat:'Food', catClass:'cat-food',
+    title:'Street Food & Culture Night', price:5000, priceLabel:'₦5,000',
+    img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop',
+    date:'Jun 28, 2026', time:'4:00 PM – 11:00 PM WAT', fullDate:'Sunday, June 28, 2026',
+    venue:'Freedom Park, Lagos Island', address:'Freedom Park, Lagos Island',
+    rating:'4.5', reviews:'55', org:'Naija Food Fest', orgInit:'NF', followers:'4.2k',
+    about:"Celebrate Lagos's vibrant street food scene with local vendors, live cooking demos, and cultural performances.",
+    tags:['#Food','#Culture','#Festival'],
+    tickets:[{name:'General Admission', price:5000, remaining:90, max:200}]
+  },
+  burnaboy: {
+    id:'burnaboy', cat:'Music', catClass:'cat-music',
+    title:'Burna Boy Live Experience', price:5000, priceLabel:'₦5,000',
+    img:'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&auto=format&fit=crop',
+    date:'Jun 28, 2026', time:'5:00 PM – 12:00 AM WAT', fullDate:'Sunday, June 28, 2026',
+    venue:'Teslim Balogun Stadium', address:'Teslim Balogun Stadium, Surulere, Lagos',
+    rating:'4.9', reviews:'412', org:'Festival HQ Africa', orgInit:'FH', followers:'12.4k',
+    about:"An unforgettable live experience from one of Africa's biggest and most talented stars. Doors open at 5 PM.",
+    tags:['#Afrobeats','#LiveMusic','#Concert'],
+    tickets:[
+      {name:'General Admission', price:5000, remaining:300, max:1000},
+      {name:'VIP', price:25000, remaining:50, max:100}
+    ]
+  },
+  entrepreneurship: {
+    id:'entrepreneurship', cat:'Business', catClass:'cat-business',
+    title:'Entrepreneurship Bootcamp', price:30000, priceLabel:'₦30,000',
+    img:'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop',
+    date:'Jul 5, 2026', time:'9:00 AM – 5:00 PM WAT', fullDate:'Sunday, July 5, 2026',
+    venue:'Co-creation Hub, Yaba', address:'Co-Creation Hub, Yaba, Lagos',
+    rating:'4.7', reviews:'31', org:'CcHub', orgInit:'CC', followers:'3.1k',
+    about:'An intensive one-day bootcamp covering business fundamentals, fundraising, and growth strategy for early-stage founders.',
+    tags:['#Business','#Startup','#Bootcamp'],
+    tickets:[{name:'General Admission', price:30000, remaining:25, max:60}]
+  },
+  osuntech: {
+    id:'osuntech', cat:'Tech', catClass:'cat-tech',
+    title:'Osun Tech 2026', price:5000, priceLabel:'₦5,000',
+    img:'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&auto=format&fit=crop',
+    date:'Oct 4, 2026', time:'9:00 AM – 5:00 PM WAT', fullDate:'Sunday, October 4, 2026',
+    venue:'Eko Hotel & Suites', address:'Eko Hotel & Suites, Victoria Island, Lagos',
+    rating:'4.6', reviews:'48', org:'OsunTech Hub', orgInit:'OT', followers:'2.8k',
+    about:'A community tech conference bringing together developers, designers, and product thinkers from across Osun State and beyond.',
+    tags:['#Tech','#Community','#Innovation'],
+    tickets:[{name:'General Admission', price:5000, remaining:200, max:400}]
+  }
+};
+
+let savedIds = new Set();
+let lastListPage = 'home';
+let currentEventId = null;
+let selectedTicketIdx = 0;
+let ticketQtys = {};
+
+/* ════════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════════ */
+function toast(msg, icon='bi-check-circle-fill', color='#4ade80') {
+  const t = document.getElementById('toast');
+  const i = t.querySelector('i');
+  i.className = 'bi ' + icon; i.style.color = color;
+  document.getElementById('toastText').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ════════════════════════════════════════════════
+   LOGO UPLOAD
+════════════════════════════════════════════════ */
+document.getElementById('logoInput').addEventListener('change', function(){
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('logoImg');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('logoPlaceholder').style.display = 'none';
+    toast('Logo updated');
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ════════════════════════════════════════════════
+   NAVIGATION / ROUTING
+════════════════════════════════════════════════ */
+const pageMeta = {
+  home: {title:'Home', sub:'home'},
+  explore: {title:'Explore Events', sub:"Discover what's happening near you"},
+  details: {title:'Event Details', sub:'Full event information and ticketing'},
+  tickets: {title:'My Tickets', sub:'Your event tickets & QR codes'},
+  saved: {title:'Saved Events', sub:'Events you bookmarked for later'},
+  notifications: {title:'Notifications', sub:'Stay Up to Date'},
+  profile: {title:'Profile', sub:'Manage your account'},
+  support: {title:'Contact & Support', sub:"We're here to help"}
+};
+
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById('page-' + name);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-item[data-page]').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === name);
+  });
+
+  const meta = pageMeta[name];
+  if (meta) {
+    document.getElementById('topTitle').textContent = meta.title;
+    if (name === 'home') {
+      document.getElementById('topSub').innerHTML = `Welcome back, <span id="topUserName">${currentUser.name.split(' ')[0]}</span> 👋`;
+    } else {
+      document.getElementById('topSub').textContent = meta.sub;
+    }
+  }
+
+  if (['home','explore'].includes(name)) lastListPage = name;
+
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+
+  if (name === 'explore') renderExplore();
+  if (name === 'saved') renderSaved();
+  if (name === 'tickets') renderTickets();
+}
+
+document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
+  btn.addEventListener('click', () => goPage(btn.dataset.page));
+});
+document.querySelector('.sidebar-footer').addEventListener('click', () => goPage('profile'));
+
+/* Mobile sidebar toggle */
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('show');
+});
+document.getElementById('sidebarOverlay').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+});
+
+/* ════════════════════════════════════════════════
+   EVENT CARD BUILDER
+════════════════════════════════════════════════ */
+function eventCard(ev) {
+  const saved = savedIds.has(ev.id);
+  return `
+    <div class="event-card" onclick="openEvent('${ev.id}')">
+      <div class="ev-img-wrap">
+        <span class="ev-cat-tag ${ev.catClass}">${ev.cat}</span>
+        <button class="ev-save-btn ${saved?'saved':''}" onclick="event.stopPropagation(); toggleSave('${ev.id}')">
+          <i class="bi ${saved?'bi-bookmark-fill':'bi-bookmark'}"></i>
+        </button>
+        <img src="${ev.img}" alt="${ev.title}"/>
+        <span class="ev-price">${ev.priceLabel}</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-title">${ev.title}</div>
+        <div class="ev-meta"><i class="bi bi-calendar3"></i> ${ev.date}</div>
+        <div class="ev-meta"><i class="bi bi-geo-alt"></i> ${ev.venue}</div>
+        <button class="btn-get-ticket-sm" style="margin-top:10px;" onclick="event.stopPropagation(); openEvent('${ev.id}')">Get Ticket</button>
+      </div>
+    </div>`;
+}
+
+function toggleSave(id) {
+  if (savedIds.has(id)) { savedIds.delete(id); toast('Removed from saved events'); }
+  else { savedIds.add(id); toast('Event saved'); }
+  renderHome(); renderExplore(); renderSaved();
+  if (currentEventId === id) updateDetailSaveBtn();
+}
+
+/* ════════════════════════════════════════════════
+   HOME PAGE RENDER
+════════════════════════════════════════════════ */
+function renderHome() {
+  const all = Object.values(events);
+  document.getElementById('recommendedGrid').innerHTML = all.slice(0,3).map(eventCard).join('');
+  document.getElementById('trendingGrid').innerHTML = all.slice(3,6).map(eventCard).join('');
+
+  const timeline = [
+    {dow:'Sat',day:'21',mon:'Jun',title:'Naija Art Weekend',time:'10:00 AM',color:'#1e0a3c'},
+    {dow:'Sat',day:'28',mon:'Jun',title:'Street Food Market',time:'4:00 PM',color:'#16a34a'},
+    {dow:'Sun',day:'5',mon:'Jul',title:'Entrepreneurship Bootcamp',time:'9:00 AM',color:'#2563eb'},
+    {dow:'Sat',day:'12',mon:'Jul',title:'Afrobeats Summer Festival',time:'6:00 PM',color:'#f97316'},
+    {dow:'Sat',day:'19',mon:'Jul',title:'DevFest Lagos 2026',time:'8:00 AM',color:'#0891b2'}
+  ];
+  document.getElementById('timelineList').innerHTML = timeline.map(t => `
+    <div class="tl-item">
+      <div class="tl-date" style="background:${t.color}1a;color:${t.color};">
+        <span class="dow">${t.dow}</span><span class="day">${t.day}</span><span class="mon">${t.mon}</span>
+      </div>
+      <div><div class="tl-title">${t.title}</div><div class="tl-time">${t.time}</div></div>
+      <div class="tl-bar" style="background:${t.color};"></div>
+    </div>`).join('');
+}
+
+/* ════════════════════════════════════════════════
+   EXPLORE PAGE
+════════════════════════════════════════════════ */
+let activeCat = 'All';
+document.querySelectorAll('.cat-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.cat-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    activeCat = p.dataset.cat;
+    renderExplore();
+  });
+});
+document.getElementById('exploreSearch').addEventListener('input', renderExplore);
+
+function renderExplore() {
+  const query = document.getElementById('exploreSearch').value.trim().toLowerCase();
+  const filtered = Object.values(events).filter(ev => {
+    const matchesCat = activeCat === 'All' || ev.cat === activeCat;
+    const matchesSearch = ev.title.toLowerCase().includes(query) || ev.venue.toLowerCase().includes(query);
+    return matchesCat && matchesSearch;
+  });
+  document.getElementById('exploreGrid').innerHTML = filtered.map(eventCard).join('');
+  document.getElementById('exploreGrid').style.display = filtered.length ? 'grid' : 'none';
+  document.getElementById('exploreEmpty').style.display = filtered.length ? 'none' : 'block';
+}
+
+/* ════════════════════════════════════════════════
+   SAVED PAGE
+════════════════════════════════════════════════ */
+function renderSaved() {
+  const list = Array.from(savedIds).map(id => events[id]).filter(Boolean);
+  document.getElementById('savedGrid').innerHTML = list.map(eventCard).join('');
+  document.getElementById('savedGrid').style.display = list.length ? 'grid' : 'none';
+  document.getElementById('savedEmpty').style.display = list.length ? 'none' : 'block';
+}
+
+/* ════════════════════════════════════════════════
+   MY TICKETS PAGE (events user has "bought")
+════════════════════════════════════════════════ */
+let purchasedIds = new Set();
+function renderTickets() {
+  const list = Array.from(purchasedIds).map(id => events[id]).filter(Boolean);
+  if (!list.length) {
+    document.getElementById('ticketsGrid').innerHTML = `
+      <div class="empty-notif" style="grid-column:1/-1;">
+        <i class="bi bi-ticket-perforated"></i>
+        <h4 style="font-weight:800;color:#374151;">No tickets yet</h4>
+        <p>Tickets you purchase will appear here.</p>
+      </div>`;
+  } else {
+    document.getElementById('ticketsGrid').innerHTML = list.map(eventCard).join('');
+  }
+}
+
+/* ════════════════════════════════════════════════
+   EVENT DETAILS PAGE
+════════════════════════════════════════════════ */
+function openEvent(id) {
+  const ev = events[id];
+  if (!ev) return;
+  currentEventId = id;
+  selectedTicketIdx = 0;
+  ticketQtys = {};
+
+  document.getElementById('detailImg').src = ev.img;
+  document.getElementById('detailCat').textContent = ev.cat;
+  document.getElementById('detailTitle').textContent = ev.title;
+  document.getElementById('detailRating').textContent = ev.rating;
+  document.getElementById('detailReviews').textContent = `(${ev.reviews} reviews)`;
+  document.getElementById('detailDate').textContent = ev.fullDate;
+  document.getElementById('detailTime').textContent = ev.time;
+  document.getElementById('detailVenue').textContent = ev.venue;
+  document.getElementById('detailAddress').textContent = ev.address;
+  document.getElementById('orgAvatar').textContent = ev.orgInit;
+  document.getElementById('orgName').textContent = ev.org;
+  document.getElementById('orgFollowers').textContent = ev.followers + ' followers';
+  document.getElementById('detailAbout').textContent = ev.about;
+  document.getElementById('detailTags').innerHTML = ev.tags.map(t=>`<span class="tag-pill">${t}</span>`).join('');
+
+  document.getElementById('ticketOptions').innerHTML = ev.tickets.map((t,i) => `
+    <div class="ticket-option ${i===0?'selected':''}" data-idx="${i}" onclick="selectTicket(${i})">
+      <div class="ticket-option-top">
+        <span class="ticket-name">${t.name}</span>
+        <span class="ticket-price">₦${t.price.toLocaleString()}</span>
+      </div>
+      <div class="ticket-remaining"><i class="bi bi-people"></i> ${t.remaining} remaining</div>
+      <div class="remaining-bar"><div class="remaining-fill" style="width:${(t.remaining/t.max*100)}%"></div></div>
+      <div class="qty-row">
+        <span class="qty-label">Qty</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="event.stopPropagation(); changeQty(${i},-1)">−</button>
+          <span class="qty-val" id="qty-${i}">1</span>
+          <button class="qty-btn" onclick="event.stopPropagation(); changeQty(${i},1)">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  ev.tickets.forEach((t,i) => ticketQtys[i] = 1);
+  updateDetailSaveBtn();
+  closeCheckout();
+  updateTicketBtn();
+  goPage('details');
+}
+
+function selectTicket(i) {
+  selectedTicketIdx = i;
+  document.querySelectorAll('.ticket-option').forEach(o => o.classList.toggle('selected', parseInt(o.dataset.idx)===i));
+  updateTicketBtn();
+}
+function changeQty(i, delta) {
+  const ev = events[currentEventId];
+  const max = Math.min(ev.tickets[i].remaining, 10);
+  let q = (ticketQtys[i]||1) + delta;
+  q = Math.max(1, Math.min(q, max));
+  ticketQtys[i] = q;
+  document.getElementById('qty-'+i).textContent = q;
+  if (i === selectedTicketIdx) updateTicketBtn();
+}
+function updateTicketBtn() {
+  const ev = events[currentEventId];
+  const t = ev.tickets[selectedTicketIdx];
+  const qty = ticketQtys[selectedTicketIdx] || 1;
+  document.getElementById('ticketBtnLabel').textContent = `Get Tickets · ₦${(t.price*qty).toLocaleString()}`;
+}
+
+function updateDetailSaveBtn() {
+  const btn = document.getElementById('detailSaveBtn');
+  const saved = savedIds.has(currentEventId);
+  btn.classList.toggle('saved', saved);
+  btn.querySelector('i').className = saved ? 'bi bi-bookmark-fill' : 'bi bi-bookmark';
+}
+function toggleDetailSave() { toggleSave(currentEventId); }
+
+function shareEvent() {
+  const ev = events[currentEventId];
+  const data = {title:ev.title, text:'Check out this event!', url:window.location.href};
+  if (navigator.share) navigator.share(data).catch(()=>{});
+  else { navigator.clipboard?.writeText(data.url); toast('Event link copied to clipboard'); }
+}
+
+let followingOrg = {};
+function toggleFollow() {
+  const ev = events[currentEventId];
+  followingOrg[ev.org] = !followingOrg[ev.org];
+  const btn = document.getElementById('followBtn');
+  const following = followingOrg[ev.org];
+  btn.textContent = following ? 'Following' : 'Follow';
+  btn.classList.toggle('following', following);
+  toast(following ? `Now following ${ev.org}` : `Unfollowed ${ev.org}`);
+}
+
+/* ── Inline checkout (no modal) ── */
+function openCheckout() {
+  const ev = events[currentEventId];
+  const t = ev.tickets[selectedTicketIdx];
+  const qty = ticketQtys[selectedTicketIdx] || 1;
+  const subtotal = t.price * qty;
+  const fee = Math.round(subtotal*0.05);
+  const total = subtotal + fee;
+
+  document.getElementById('sumType').textContent = t.name;
+  document.getElementById('sumQty').textContent = qty;
+  document.getElementById('sumUnit').textContent = '₦'+t.price.toLocaleString();
+  document.getElementById('sumFee').textContent = '₦'+fee.toLocaleString();
+  document.getElementById('sumTotal').textContent = '₦'+total.toLocaleString();
+
+  document.getElementById('coName').value='';
+  document.getElementById('coEmail').value='';
+  document.getElementById('coPhone').value='';
+
+  document.getElementById('checkoutPanel').classList.add('show');
+  document.getElementById('checkoutPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function closeCheckout() {
+  document.getElementById('checkoutPanel').classList.remove('show');
+}
+function confirmOrder() {
+  const name = document.getElementById('coName').value.trim();
+  const email = document.getElementById('coEmail').value.trim();
+  const phone = document.getElementById('coPhone').value.trim();
+  if (!name||!email||!phone) { toast('Please fill in all fields','bi-exclamation-circle','#f97316'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { toast('Please enter a valid email','bi-exclamation-circle','#f97316'); return; }
+
+  purchasedIds.add(currentEventId);
+  const ev = events[currentEventId];
+  const t = ev.tickets[selectedTicketIdx];
+  const qty = ticketQtys[selectedTicketIdx] || 1;
+  t.remaining -= qty;
+
+  closeCheckout();
+  toast(`🎉 Ticket booked for ${name}! Check your email.`);
+  openEvent(currentEventId); // refresh ticket display
+}
+
+/* ════════════════════════════════════════════════
+   NOTIFICATIONS PAGE
+════════════════════════════════════════════════ */
+let notifications = [
+  {id:1, cat:'tickets', icon:'bi-ticket-perforated', title:'Ticket Confirmed', text:'Your ticket for Afrobeats Summer Festival 2026 has been confirmed. Check your email for the QR code.', time:'2 min ago', unread:true},
+  {id:2, cat:'reminders', icon:'bi-bell', title:'Event Tomorrow!', text:"Don't forget — Naija Art Weekend starts tomorrow at 10:00 AM at Nike Art Gallery, Lekki.", time:'1 hr ago', unread:true},
+  {id:3, cat:'vendor', icon:'bi-shop', title:'Vendor Application Approved', text:'Congratulations! Your vendor application for Bright Lens Photography has been approved. You can now list services.', time:'3 hrs ago', unread:true},
+  {id:4, cat:'bookings', icon:'bi-calendar-event', title:'Booking Request Received', text:'You have a new booking request from Kemi Adeyemi for Event Photography & Video on Jun 28.', time:'5 hrs ago', unread:false},
+  {id:5, cat:'promotions', icon:'bi-tag', title:'Early Bird Discount!', text:'Lagos Tech Summit 2026 — Get 20% off tickets for the next 24 hours. Use code EARLYBIRD.', time:'Yesterday', unread:false},
+  {id:6, cat:'tickets', icon:'bi-check-circle', title:'Registration Successful', text:'You are registered for the Entrepreneurship Bootcamp on Jul 5. Your free ticket is ready.', time:'Yesterday', unread:false},
+  {id:7, cat:'reminders', icon:'bi-bell', title:'Event This Weekend', text:'Burna Boy Live Experience is this Saturday at Teslim Balogun Stadium. Doors open at 5 PM.', time:'2 days ago', unread:false},
+  {id:8, cat:'bookings', icon:'bi-calendar-event', title:'Booking Confirmed by Vendor', text:'Bright Lens Photography has confirmed your booking request for the DevFest Lagos 2026 event.', time:'3 days ago', unread:false},
+  {id:9, cat:'promotions', icon:'bi-tag', title:'New Events Near You', text:'5 new events added this week in Lagos. Check out the latest on Explore.', time:'3 days ago', unread:false},
+  {id:10, cat:'vendor', icon:'bi-shop', title:'Service Review Received', text:'Emeka Chukwu gave your Event Photography & Video service a 5-star review!', time:'5 days ago', unread:false}
+];
+let activeNotifCat = 'all';
+
+function renderNotifications() {
+  const filtered = activeNotifCat==='all' ? notifications : notifications.filter(n=>n.cat===activeNotifCat);
+  const list = document.getElementById('notifList');
+  if (!filtered.length) {
+    list.innerHTML = '';
+    document.getElementById('notifEmpty').style.display = 'block';
+  } else {
+    document.getElementById('notifEmpty').style.display = 'none';
+    list.innerHTML = filtered.map(n => `
+      <div class="notif-card ${n.unread?'unread '+n.cat:''}" onclick="markRead(${n.id})">
+        <div class="notif-icon"><i class="bi ${n.icon}"></i></div>
+        <div style="flex:1;">
+          <div class="notif-title">${n.title}</div>
+          <div class="notif-text">${n.text}</div>
+          <div class="notif-time">${n.time}</div>
+        </div>
+        ${n.unread ? `<span class="unread-dot ${n.cat}"></span>` : ''}
+      </div>`).join('');
+  }
+  const unread = notifications.filter(n=>n.unread).length;
+  document.getElementById('unreadCount').textContent = unread;
+  document.getElementById('bellDot').style.display = unread ? 'block' : 'none';
+}
+
+document.querySelectorAll('.notif-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.notif-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    activeNotifCat = p.dataset.cat;
+    renderNotifications();
+  });
+});
+
+function markRead(id) {
+  const n = notifications.find(x=>x.id===id);
+  if (n && n.unread) { n.unread = false; renderNotifications(); }
+}
+function markAllRead() {
+  notifications.forEach(n=>n.unread=false);
+  renderNotifications();
+  toast('All notifications marked as read');
+}
+
+/* ════════════════════════════════════════════════
+   PROFILE PAGE
+════════════════════════════════════════════════ */
+let currentUser = { name:'Adetunji Oladeji', email:'adetunjioladeji@gmail.com', role:'Attendee', initials:'AO' };
+
+function syncUserDisplay() {
+  document.getElementById('profName').textContent = currentUser.name;
+  document.getElementById('profEmail').textContent = currentUser.email;
+  document.getElementById('profRoleTag').textContent = currentUser.role;
+  document.getElementById('profAvatarBig').textContent = currentUser.initials;
+  document.getElementById('sideName').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('sideRole').textContent = currentUser.role;
+  document.getElementById('sideAvatar').textContent = currentUser.initials;
+  document.getElementById('chipName').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('chipAvatar').textContent = currentUser.initials;
+}
+syncUserDisplay();
+
+function toggleEditProfile() {
+  const panel = document.getElementById('editProfilePanel');
+  const show = panel.style.display === 'none';
+  panel.style.display = show ? 'block' : 'none';
+  if (show) {
+    document.getElementById('editNameInput').value = currentUser.name;
+    document.getElementById('editEmailInput').value = currentUser.email;
+  }
+}
+function saveProfile() {
+  const name = document.getElementById('editNameInput').value.trim();
+  const email = document.getElementById('editEmailInput').value.trim();
+  if (!name || !email) { toast('Please fill in both fields','bi-exclamation-circle','#f97316'); return; }
+  currentUser.name = name;
+  currentUser.email = email;
+  currentUser.initials = name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
+  syncUserDisplay();
+  toggleEditProfile();
+  toast('Profile updated successfully');
+}
+
+document.getElementById('profPicInput').addEventListener('change', function(){
+  toast('Profile photo updated');
+});
+
+document.querySelectorAll('.role-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentUser.role = btn.dataset.role;
+    syncUserDisplay();
+    toast(`Switched to ${btn.dataset.role} role — sidebar updated`);
+
+    /* Show/hide organizer & vendor sidebar sections as a demo */
+    document.getElementById('vendorStatusNum').textContent = btn.dataset.role === 'Vendor' ? 'Active' : 'None';
+  });
+});
+
+document.querySelectorAll('.interest-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    p.classList.toggle('selected');
+  });
+});
+
+/* ════════════════════════════════════════════════
+   SUPPORT PAGE
+════════════════════════════════════════════════ */
+function sendSupport() {
+  const msg = document.getElementById('supportMsg').value.trim();
+  if (!msg) { toast('Please enter a message','bi-exclamation-circle','#f97316'); return; }
+  document.getElementById('supportMsg').value = '';
+  toast("Message sent! We'll get back to you within 24 hours.");
+}
+
+/* ════════════════════════════════════════════════
+   NEWSLETTER
+════════════════════════════════════════════════ */
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail').value.trim();
+  if (!email || !/\S+@\S+\.\S+/.test(email)) { toast('Please enter a valid email','bi-exclamation-circle','#f97316'); return; }
+  document.getElementById('newsletterEmail').value = '';
+  toast('Subscribed! Welcome to Evemantik 🎉');
+}
+
+/* ════════════════════════════════════════════════
+   GLOBAL SEARCH (top bar) → jumps to Explore
+════════════════════════════════════════════════ */
+document.getElementById('globalSearch').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.trim();
+    goPage('explore');
+    document.getElementById('exploreSearch').value = q;
+    renderExplore();
+  }
+});
+
+/* ════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════ */
+renderHome();
+renderNotifications();
+goPage('home');
+</script>
+</body>
+</html>

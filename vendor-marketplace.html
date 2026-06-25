@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vendor Marketplace · Evemantik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root{
+    --primary:#1a0033;
+    --primary-2:#2a0a4a;
+    --accent:#ff5a1f;
+    --accent-hover:#e64a10;
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --muted:#f4f4f6;
+    --muted-2:#fafafa;
+    --border:#ececef;
+    --text:#0f0f12;
+    --text-2:#5b5b66;
+    --text-3:#8a8a95;
+    --radius:14px;
+    --radius-sm:10px;
+    --radius-pill:999px;
+    --shadow-sm:0 1px 2px rgba(15,15,18,.04);
+    --shadow:0 6px 20px rgba(15,15,18,.06);
+    --sidebar-w:260px;
+    --footer-bg:#1a0033;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--muted-2);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  img{display:block;max-width:100%}
+
+  /* Layout */
+  .app{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh}
+
+  /* Sidebar */
+  .sidebar{background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden}
+  .brand{display:flex;align-items:center;gap:8px;padding:18px 20px;border-bottom:1px solid var(--border)}
+  .brand-logo{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .brand-logo .e{color:var(--accent)}
+  .brand-logo .rest{color:var(--text)}
+  .nav{flex:1;overflow-y:auto;padding:10px 12px}
+  .nav::-webkit-scrollbar{width:6px}
+  .nav::-webkit-scrollbar-thumb{background:#e6e6ea;border-radius:6px}
+  .nav-group-label{font-size:12px;font-weight:600;color:var(--text-3);text-transform:none;padding:14px 12px 6px;letter-spacing:.2px}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:var(--radius-sm);color:var(--text-2);font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,color .15s;width:100%;text-align:left;position:relative}
+  .nav-item:hover{background:var(--muted);color:var(--text)}
+  .nav-item svg{width:18px;height:18px;flex-shrink:0}
+  .nav-item.active{background:var(--primary);color:#fff;font-weight:600}
+  .nav-item.active .chev{margin-left:auto;opacity:.9}
+  .nav-item .chev{margin-left:auto;opacity:0;transition:opacity .15s}
+  .nav-item.active .chev{opacity:1}
+
+  .promo{margin:14px 12px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+  .promo h4{margin:0 0 6px;font-size:14px;font-weight:700}
+  .promo p{margin:0 0 12px;font-size:12.5px;color:var(--text-2);line-height:1.4}
+  .btn-accent{background:var(--accent);color:#fff;padding:11px 16px;border-radius:var(--radius-pill);font-weight:600;font-size:13.5px;width:100%;transition:background .15s}
+  .btn-accent:hover{background:var(--accent-hover)}
+
+  .user{display:flex;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid var(--border)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex-shrink:0}
+  .user-meta{line-height:1.2}
+  .user-meta .name{font-size:13.5px;font-weight:600}
+  .user-meta .role{font-size:12px;color:var(--text-3)}
+
+  /* Main */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{display:flex;align-items:center;gap:16px;padding:20px 28px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+  .page-title{flex:1;min-width:0}
+  .page-title h1{margin:0;font-size:20px;font-weight:700}
+  .page-title p{margin:2px 0 0;font-size:13px;color:var(--text-2)}
+  .top-search{display:flex;align-items:center;gap:8px;background:var(--muted);border-radius:var(--radius-pill);padding:9px 14px;width:260px}
+  .top-search input{border:none;background:transparent;outline:none;font-size:13px;width:100%;color:var(--text)}
+  .top-search svg{width:15px;height:15px;color:var(--text-3)}
+  .icon-btn{position:relative;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--border)}
+  .icon-btn svg{width:18px;height:18px;color:var(--text-2)}
+  .icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;background:#e11d48;border-radius:50%}
+  .user-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);font-size:13px;font-weight:600}
+  .user-chip .avatar{width:28px;height:28px;font-size:11px}
+  .user-chip svg{width:14px;height:14px;color:var(--text-2)}
+  .hamburger{display:none;width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--border);align-items:center;justify-content:center}
+  .hamburger svg{width:20px;height:20px}
+
+  /* Content */
+  .content{padding:24px 28px 40px;flex:1}
+  .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  .search-wrap{flex:1;position:relative}
+  .search-wrap input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,0,51,.08)}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-3)}
+  .filter-btn{width:48px;height:48px;border:1px solid var(--border);background:#fff;border-radius:var(--radius);display:inline-flex;align-items:center;justify-content:center}
+  .filter-btn svg{width:18px;height:18px;color:var(--text-2)}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{padding:8px 16px;background:var(--muted);border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--text-2);transition:all .15s;border:1px solid transparent}
+  .chip:hover{background:#eaeaee;color:var(--text)}
+  .chip.active{background:var(--primary);color:#fff}
+
+  .results-count{font-size:13px;color:var(--text-2);margin-bottom:14px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eee}
+  .card-media img{width:100%;height:100%;object-fit:cover}
+  .rating{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;padding:4px 9px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+  .rating svg{width:13px;height:13px;color:#fbbf24;fill:#fbbf24}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+  .card-head{display:flex;align-items:center;gap:10px}
+  .card-head .avatar{width:32px;height:32px;font-size:11px;border-radius:8px}
+  .card-head .name{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+  .verified{color:#3b82f6}
+  .verified svg{width:14px;height:14px}
+  .tag{display:inline-block;background:var(--muted);font-size:11.5px;padding:3px 9px;border-radius:6px;color:var(--text-2);font-weight:500;margin-top:2px}
+  .desc{font-size:13px;color:var(--text-2);line-height:1.45;margin:2px 0 0}
+  .loc{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-3)}
+  .loc svg{width:14px;height:14px}
+  .price-row{margin-top:4px}
+  .price{font-size:17px;font-weight:700;color:var(--text)}
+  .reviews{font-size:12px;color:var(--text-3);margin-top:2px}
+  .card-actions{display:flex;gap:8px;margin-top:10px}
+  .icon-square{width:44px;height:44px;border:1px solid var(--border);background:#fff;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;color:var(--text-2);transition:background .15s}
+  .icon-square:hover{background:var(--muted)}
+  .icon-square svg{width:18px;height:18px}
+  .btn-primary{flex:1;background:var(--primary);color:#fff;padding:12px 16px;border-radius:var(--radius-pill);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s}
+  .btn-primary:hover{background:var(--primary-2)}
+  .btn-primary svg{width:15px;height:15px}
+
+  /* Footer */
+  .footer{background:var(--footer-bg);color:#fff;padding:48px 28px;margin-top:auto}
+  .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1280px;margin:0 auto}
+  .footer-brand h3{margin:0 0 14px;font-size:22px;font-weight:700}
+  .footer-brand p{margin:0 0 24px;font-size:14px;color:#cfc6dd;line-height:1.6;max-width:380px}
+  .subscribe{display:flex;gap:10px;max-width:480px}
+  .subscribe input{flex:1;padding:13px 16px;border-radius:var(--radius);border:1.5px solid var(--accent);background:transparent;color:#fff;font-size:14px;outline:none}
+  .subscribe input::placeholder{color:#cfc6dd}
+  .subscribe button{background:var(--accent);color:#fff;padding:13px 22px;border-radius:var(--radius);font-weight:600;font-size:14px;transition:background .15s}
+  .subscribe button:hover{background:var(--accent-hover)}
+  .footer-links{display:flex;flex-direction:column;gap:12px}
+  .footer-links button{border:1.5px solid var(--accent);padding:12px 20px;border-radius:var(--radius);color:#fff;font-weight:600;font-size:14px;text-align:center;transition:background .15s}
+  .footer-links button:hover{background:rgba(255,90,31,.15)}
+  .socials{display:flex;flex-direction:column;gap:14px}
+  .social{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
+  .social-ic{width:30px;height:30px;border-radius:6px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center}
+  .social-ic svg{width:16px;height:16px;color:#fff}
+
+  /* Drawer + toast */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.25s;z-index:40}
+  .overlay.show{opacity:1;visibility:visible}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:11px 18px;border-radius:var(--radius-pill);font-size:13px;font-weight:500;opacity:0;transition:.25s;z-index:100;pointer-events:none;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Mobile */
+  @media (max-width:960px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:fixed;top:0;left:0;width:280px;z-index:50;transform:translateX(-100%);transition:transform .25s ease}
+    .sidebar.open{transform:translateX(0)}
+    .hamburger{display:inline-flex}
+    .top-search{display:none}
+    .page-title h1{font-size:17px}
+    .page-title p{font-size:12px}
+    .footer-inner{grid-template-columns:1fr;gap:32px}
+    .content{padding:18px 16px 32px}
+    .topbar{padding:14px 16px}
+  }
+  @media (max-width:560px){
+    .subscribe{flex-direction:column}
+    .cards{grid-template-columns:1fr}
+    .icon-btn{display:none}
+    .user-chip .label{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-logo"><span class="e">E</span><span class="rest">vemantik</span></span>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-title="Home"><i data-lucide="home"></i> Home</button>
+      <button class="nav-item" data-title="Explore Events"><i data-lucide="search"></i> Explore Events</button>
+      <button class="nav-item active" data-title="Vendor Marketplace" data-sub="Find trusted service providers for your event"><i data-lucide="store"></i> Vendor Marketplace <i data-lucide="chevron-right" class="chev"></i></button>
+      <button class="nav-item" data-title="My Tickets"><i data-lucide="ticket"></i> My Tickets</button>
+      <button class="nav-item" data-title="Saved Events"><i data-lucide="bookmark"></i> Saved Events</button>
+      <button class="nav-item" data-title="Wallet"><i data-lucide="wallet"></i> Wallet</button>
+      <button class="nav-item" data-title="Messages"><i data-lucide="message-square"></i> Messages</button>
+      <button class="nav-item" data-title="Notification"><i data-lucide="bell"></i> Notification</button>
+      <button class="nav-item" data-title="Profile"><i data-lucide="user"></i> Profile</button>
+
+      <div class="nav-group-label">Vendor</div>
+      <button class="nav-item" data-title="Vendor Dashboard"><i data-lucide="layout-dashboard"></i> Vendor Dashboard</button>
+      <button class="nav-item" data-title="My Services"><i data-lucide="package"></i> My Services</button>
+      <button class="nav-item" data-title="Add Services"><i data-lucide="plus"></i> Add Services</button>
+      <button class="nav-item" data-title="Vendor Bookings"><i data-lucide="book-open"></i> Vendor Bookings</button>
+      <button class="nav-item" data-title="Booking Request"><i data-lucide="file-text"></i> Booking Request</button>
+      <button class="nav-item" data-title="Contact & Support"><i data-lucide="headphones"></i> Contact &amp; Support</button>
+
+      <div class="promo">
+        <h4>Unlock Organizer</h4>
+        <p>Create your first event to unlock organizer tools</p>
+        <button class="btn-accent" id="createEventBtn">Create Event</button>
+      </div>
+    </nav>
+    <div class="user">
+      <div class="avatar">AO</div>
+      <div class="user-meta">
+        <div class="name">Adekunle Ola</div>
+        <div class="role">Vendor</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">
+        <h1 id="pageTitle">Vendor Marketplace</h1>
+        <p id="pageSub">Find trusted service providers for your event</p>
+      </div>
+      <div class="top-search">
+        <i data-lucide="search"></i>
+        <input type="text" placeholder="Search events, people..." />
+      </div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot"></span></button>
+      <button class="user-chip"><span class="avatar">OM</span><span class="label">Olusola</span><i data-lucide="chevron-down"></i></button>
+    </header>
+
+    <section class="content">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="vendorSearch" placeholder="Search vendors by name or category..." />
+        </div>
+        <button class="filter-btn" id="filterBtn" aria-label="Filters"><i data-lucide="sliders-horizontal"></i></button>
+      </div>
+
+      <div class="chips" id="chips">
+        <button class="chip" data-cat="all">All (8)</button>
+        <button class="chip" data-cat="Catering">Catering</button>
+        <button class="chip" data-cat="Photography">Photography</button>
+        <button class="chip active" data-cat="Decoration">Decoration</button>
+        <button class="chip" data-cat="Makeup">Makeup</button>
+        <button class="chip" data-cat="Sound & Lighting">Sound &amp; Lighting</button>
+        <button class="chip" data-cat="Security">Security</button>
+        <button class="chip" data-cat="MC/Host">MC/Host</button>
+      </div>
+
+      <div class="results-count" id="resultsCount">Showing 1 vendor in Decoration</div>
+
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Evemantik</h3>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <form class="subscribe" id="subscribeForm">
+            <input type="email" placeholder="Your Email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-links">
+          <button data-link="Homepage">Homepage</button>
+          <button data-link="About Us">About Us</button>
+          <button data-link="How it works">How it works</button>
+        </div>
+        <div class="socials">
+          <a class="social" href="#" data-soc="X (Twitter)"><span class="social-ic"><i data-lucide="x"></i></span> X (Twitter)</a>
+          <a class="social" href="#" data-soc="Facebook"><span class="social-ic"><i data-lucide="facebook"></i></span> Facebook</a>
+          <a class="social" href="#" data-soc="Instagram"><span class="social-ic"><i data-lucide="instagram"></i></span> Instagram</a>
+          <a class="social" href="#" data-soc="LinkedIn"><span class="social-ic"><i data-lucide="linkedin"></i></span> LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // Vendor data
+  const VENDORS = [
+    {name:"Decor by Adunola", cat:"Decoration", desc:"Full venue decoration including floral arrangements, centrepieces, arches, and thematic concepts.", loc:"Surulere, Lagos", price:"₦120,000", reviews:32, rating:4.6, img:"https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=80"},
+    {name:"Chef Tola Catering", cat:"Catering", desc:"Premium continental and Nigerian cuisine for events of all sizes with professional servers.", loc:"Lekki, Lagos", price:"₦250,000", reviews:48, rating:4.8, img:"https://images.unsplash.com/photo-1555244162-803834f70033?w=800&q=80"},
+    {name:"Lens by Kola", cat:"Photography", desc:"Cinematic event photography and same-day highlight reels with a 4-person crew.", loc:"Ikeja, Lagos", price:"₦180,000", reviews:65, rating:4.9, img:"https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80"},
+    {name:"Glam by Tiwa", cat:"Makeup", desc:"Bridal and event makeup, gele tying, and professional touch-ups throughout the day.", loc:"Victoria Island, Lagos", price:"₦95,000", reviews:54, rating:4.7, img:"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80"},
+    {name:"BoomBox Sounds", cat:"Sound & Lighting", desc:"State-of-the-art sound systems, intelligent lighting, LED walls, and DJ services.", loc:"Yaba, Lagos", price:"₦220,000", reviews:41, rating:4.5, img:"https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=80"},
+    {name:"Shield Pro Security", cat:"Security", desc:"Licensed bouncers, crowd control, and VIP protection for events large and small.", loc:"Ajah, Lagos", price:"₦80,000", reviews:22, rating:4.4, img:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80"},
+    {name:"MC Buzzy", cat:"MC/Host", desc:"Bilingual master of ceremonies known for high-energy hosting and seamless event flow.", loc:"Ikoyi, Lagos", price:"₦150,000", reviews:38, rating:4.8, img:"https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80"},
+    {name:"Royal Decor House", cat:"Decoration", desc:"Luxury draping, backdrops, and themed installations for weddings and galas.", loc:"Magodo, Lagos", price:"₦200,000", reviews:29, rating:4.7, img:"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80"}
+  ];
+
+  const cardsEl = document.getElementById('cards');
+  const countEl = document.getElementById('resultsCount');
+  const chipsEl = document.getElementById('chips');
+  const searchEl = document.getElementById('vendorSearch');
+  let currentCat = 'Decoration';
+  let currentQ = '';
+
+  function render(){
+    const q = currentQ.toLowerCase();
+    const list = VENDORS.filter(v => (currentCat==='all'||v.cat===currentCat) && (!q||v.name.toLowerCase().includes(q)||v.cat.toLowerCase().includes(q)));
+    countEl.textContent = `Showing ${list.length} vendor${list.length===1?'':'s'}${currentCat==='all'?'':' in '+currentCat}`;
+    cardsEl.innerHTML = list.map(v=>`
+      <article class="card">
+        <div class="card-media">
+          <img src="${v.img}" alt="${v.name}" loading="lazy"/>
+          <span class="rating"><i data-lucide="star"></i>${v.rating}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="avatar">${v.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+            <div>
+              <div class="name">${v.name} <span class="verified"><i data-lucide="badge-check"></i></span></div>
+              <span class="tag">${v.cat}</span>
+            </div>
+          </div>
+          <p class="desc">${v.desc}</p>
+          <div class="loc"><i data-lucide="map-pin"></i>${v.loc}</div>
+          <div class="price-row">
+            <div class="price">${v.price}</div>
+            <div class="reviews">${v.reviews} reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="icon-square" data-msg="${v.name}" aria-label="Message"><i data-lucide="message-circle"></i></button>
+            <button class="btn-primary" data-view="${v.name}">View Service <i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+      </article>
+    `).join('') || `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-3)">No vendors found</div>`;
+    lucide.createIcons();
+  }
+
+  // Toast
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'),1800);
+  }
+
+  // Chips
+  chipsEl.addEventListener('click', e=>{
+    const b = e.target.closest('.chip');
+    if(!b) return;
+    chipsEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    currentCat = b.dataset.cat;
+    render();
+  });
+
+  searchEl.addEventListener('input', e=>{ currentQ = e.target.value; render(); });
+
+  // Card actions (delegate)
+  cardsEl.addEventListener('click', e=>{
+    const v = e.target.closest('[data-view]');
+    const m = e.target.closest('[data-msg]');
+    if(v) showToast(`Opening ${v.dataset.view}`);
+    if(m) showToast(`Messaging ${m.dataset.msg}`);
+  });
+
+  // Sidebar nav
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const hamburger = document.getElementById('hamburger');
+  const pageTitle = document.getElementById('pageTitle');
+  const pageSub = document.getElementById('pageSub');
+
+  function closeSidebar(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  hamburger.addEventListener('click', ()=>{ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSidebar(); });
+
+  document.getElementById('nav').addEventListener('click', e=>{
+    const b = e.target.closest('.nav-item');
+    if(!b) return;
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    b.classList.add('active');
+    pageTitle.textContent = b.dataset.title;
+    pageSub.textContent = b.dataset.sub || '';
+    showToast(b.dataset.title);
+    if(window.innerWidth<=960) closeSidebar();
+    lucide.createIcons();
+  });
+
+  document.getElementById('createEventBtn').addEventListener('click', ()=>showToast('Create Event clicked'));
+  document.getElementById('filterBtn').addEventListener('click', ()=>showToast('Filters opened'));
+
+  // Footer
+  document.getElementById('subscribeForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const email = e.target.querySelector('input').value;
+    showToast(`Subscribed: ${email}`);
+    e.target.reset();
+  });
+  document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',()=>showToast(b.dataset.link)));
+  document.querySelectorAll('[data-soc]').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();showToast(s.dataset.soc);}));
+
+  // Init
+  render();
+  lucide.createIcons();
+</script>
+</body>
+</html>

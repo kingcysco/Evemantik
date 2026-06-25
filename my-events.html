@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Events Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="/styles/my-events.css">
+
+<script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Mobile Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+        <i data-feather="menu"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            ⚡
+        </div>
+
+        <hr>
+
+        <div class="menu-section">
+            <p class="menu-title">MAIN</p>
+
+            <a href="./new.html"><i class="fa-solid fa-house" data-feather="home"></i> Home</a>
+            <a href=""><i class="fa-solid fa-magnifying-glass" data-feather="search"></i> Explore Events</a>
+            <a href="view-mytickets"><i class="fa-solid fa-ticket" data-feather="ticket"></i> My Tickets</a>
+            <a href="http://127.0.0.1:5500/saved-events.html" target="_blank"><i class="fa-regular fa-bookmark" data-feather="bookmark"></i> Saved Events</a>
+            <a href="#"><i class="fa-regular fa-message" data-feather="message-square"></i> Messages</a>
+            <a href="#"><i class="fa-solid fa-user" data-feather="user"></i> Profile</a>
+        </div>
+
+        <div class="menu-section">
+            <div class="organizer-header">
+                ORGANIZER
+                <span>PRO</span>
+            </div>
+
+            <a href="#">
+                <i class="fa-solid fa-plus" data-feather="plus"></i>
+                Create Event
+            </a>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-calendar" data-feather="calendar"></i>
+                My Events
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-user-group" data-feather="users"></i>
+                Attendee List
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-qrcode" data-feather="grid"></i>
+                Ticket Management
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-column" data-feather="bar-chart-2"></i>
+                Analytics
+            </a>
+        </div>
+
+        <div class="user-card">
+            <div class="avatar">OY</div>
+
+            <div>
+                <small>Organizer</small>
+                <h4>Ola Yinka</h4>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>My Events</h1>
+                <p>Manage events you're organising</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <i data-feather="search"></i>
+                    <input type="text" placeholder="Search events, people...">
+                </div>
+
+                <button class="notification">
+                    <i class="fa-regular fa-bell" data-feather="bell"></i>
+                </button>
+
+                <div class="profile-pill">
+                    <div class="avatar-sm">OY</div>
+                    Ola
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Filters -->
+        <div class="filters">
+
+            <button class="filter active">
+                All Events <span>4</span>
+            </button>
+
+            <button class="filter">
+                Active <span>2</span>
+            </button>
+
+            <button class="filter">
+                Ended <span>2</span>
+            </button>
+
+            <button class="new-event">
+                + New Event
+            </button>
+
+        </div>
+
+        <!-- Cards -->
+        <section class="events-grid">
+
+            <!-- Card -->
+            <div class="event-card">
+
+                <img src="/img/Image (DevFest Lagos 2026).png" alt="">
+
+                <div class="tags">
+                    <span class="tech">Tech</span>
+                    <span class="active-tag">Active</span>
+                </div>
+
+                <div class="price">₦1.56M</div>
+
+                <div class="event-body">
+
+                    <h3>DevFest Lagos 2026</h3>
+
+                    <p>📅 Jul 19, 2026</p>
+                    <p>📍 Google Office, VI</p>
+
+                    <div class="attendance">
+                        <span>312 / 500</span>
+                    </div>
+
+                    <div class="progress">
+                        <div style="width:62%"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button><i class="fa-solid fa-chart-column"></i> Analytics</button>
+                        <button class="primary"><i class="fa-solid fa-user-group"></i> Attendees</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+            <div class="event-card">
+
+                <img src="/img/Image (Naija Entrepreneurs Night).png" alt="">
+
+                <div class="tags">
+                    <span class="business">Business</span>
+                    <span class="active-tag">Active</span>
+                </div>
+
+                <div class="price">₦712k</div>
+
+                <div class="event-body">
+
+                    <h3>Naija Entrepreneurs Night</h3>
+
+                    <p>📅 Jun 28, 2026</p>
+                    <p>📍 Ikoyi, Lagos</p>
+
+                    <div class="attendance">
+                        <span>89 / 150</span>
+                    </div>
+
+                    <div class="progress">
+                        <div style="width:59%"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button><i class="fa-solid fa-chart-column"></i> Analytics</button>
+                        <button class="primary"><i class="fa-solid fa-user-group"></i> Attendees</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+            <div class="event-card">
+
+                <img src="/img/Image (Code & Coffee Meetup).png" alt="">
+
+                <div class="tags">
+                    <span class="tech">Tech</span>
+                    <span class="ended">Ended</span>
+                </div>
+
+                <div class="price">Free</div>
+
+                <div class="event-body">
+
+                    <h3>Code & Coffee Meetup</h3>
+
+                    <p>📅 Jun 14, 2026</p>
+                    <p>📍 Yaba, Lagos</p>
+
+                    <div class="attendance">
+                        <span>45 / 60</span>
+                    </div>
+
+                    <div class="progress">
+                        <div style="width:75%"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button><i class="fa-solid fa-chart-column"></i> Analytics</button>
+                        <button class="primary"><i class="fa-solid fa-user-group"></i> Attendees</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+            <div class="event-card">
+
+                <img src="/img/UX Design Sprint.png" alt="">
+
+                <div class="tags">
+                    <span class="tech">Tech</span>
+                    <span class="ended">Ended</span>
+                </div>
+
+                <div class="price">₦190k</div>
+
+                <div class="event-body">
+
+                    <h3>UI/UX Design Sprint</h3>
+
+                    <p>📅 May 30, 2026</p>
+                    <p>📍 Epic Tower</p>
+
+                    <div class="attendance">
+                        <span>38 / 40</span>
+                    </div>
+
+                    <div class="progress">
+                        <div style="width:95%"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button><i class="fa-solid fa-chart-column"></i> Analytics</button>
+                        <button class="primary"><i class="fa-solid fa-user-group"></i> Attendees</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/javascript/my-events.js"></script>
+
+</body>
+</html>

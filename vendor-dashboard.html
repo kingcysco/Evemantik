@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evemantik – Vendor Dashboard</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy:#160a2e;
+  --orange:#f15a24;
+  --green:#1f9d55;
+  --text-dark:#1a1a1a;
+  --text-muted:#6b7280;
+  --border-color:#e5e7eb;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:#fff;
+  color:var(--text-dark);
+}
+a{text-decoration:none;}
+
+/* ---------- LAYOUT ---------- */
+.app-shell{display:flex;min-height:100vh;}
+.sidebar{
+  width:235px;flex-shrink:0;
+  border-right:1px solid var(--border-color);
+  display:flex;flex-direction:column;
+  padding:20px 16px;background:#fff;
+}
+.main-area{flex:1;min-width:0;display:flex;flex-direction:column;}
+
+/* ---------- SIDEBAR ---------- */
+.brand{font-size:1.45rem;font-weight:800;margin-bottom:24px;padding-left:4px;}
+.brand .e-letter{color:var(--navy);}
+.brand .rest{color:var(--orange);}
+.nav-label{font-size:.72rem;font-weight:700;color:var(--text-muted);margin:18px 4px 8px;}
+.nav-link-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:10px;color:#374151;
+  font-size:.92rem;font-weight:500;margin-bottom:2px;cursor:pointer;
+  border:none;background:none;width:100%;text-align:left;
+}
+.nav-link-item i{width:18px;text-align:center;color:#6b7280;font-size:.95rem;}
+.nav-link-item:hover{background:#f3f4f6;}
+.nav-link-item.active{background:var(--navy);color:#fff;}
+.nav-link-item.active i{color:#fff;}
+
+.org-card{background:#f9fafb;border-radius:14px;padding:16px;margin-top:18px;}
+.org-card .title{color:#111827;font-weight:700;font-size:.9rem;margin-bottom:6px;}
+.org-card .desc{font-size:.82rem;color:var(--text-muted);margin-bottom:12px;line-height:1.35;}
+.btn-create-event{
+  background:var(--orange);color:#fff;border:none;border-radius:30px;
+  padding:8px 18px;font-size:.85rem;font-weight:600;width:100%;
+}
+.btn-create-event:hover{background:#d9491a;color:#fff;}
+
+.sidebar-footer{
+  margin-top:auto;display:flex;align-items:center;gap:10px;
+  padding-top:16px;border-top:1px solid var(--border-color);
+}
+.avatar-circle{
+  width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;
+}
+.sidebar-footer .name{font-size:.85rem;font-weight:700;line-height:1.2;}
+.sidebar-footer .role{font-size:.75rem;color:var(--text-muted);}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;border-bottom:1px solid var(--border-color);gap:16px;flex-wrap:wrap;
+}
+.topbar h1{font-size:1.4rem;font-weight:700;margin:0;}
+.topbar .subtitle{font-size:.85rem;color:var(--text-muted);margin:0;}
+.topbar-right{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.search-box{position:relative;}
+.search-box input{
+  border-radius:30px;border:1px solid var(--border-color);
+  padding:8px 16px 8px 38px;font-size:.85rem;width:230px;background:#f9fafb;
+}
+.search-box i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.85rem;}
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--border-color);background:#fff;
+  display:flex;align-items:center;justify-content:center;color:#374151;flex-shrink:0;
+}
+.icon-btn .dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--orange);}
+.user-chip{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;cursor:pointer;}
+.user-chip .avatar-circle{width:32px;height:32px;font-size:.72rem;}
+
+.content-pad{padding:28px 32px;flex:1;}
+
+/* ---------- TABS ---------- */
+.tabs-row{
+  display:flex;gap:6px;background:#f3f4f6;border-radius:10px;
+  padding:4px;width:fit-content;margin-bottom:26px;flex-wrap:wrap;
+}
+.tab-btn{
+  border:none;background:transparent;color:#6b7280;
+  font-size:.88rem;font-weight:700;padding:8px 18px;border-radius:8px;cursor:pointer;
+}
+.tab-btn.active{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+/* ---------- STAT CARDS ---------- */
+.stat-card{
+  border:1px solid var(--border-color);border-radius:14px;padding:20px;height:100%;
+}
+.stat-icon{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1rem;
+}
+.stat-icon.box{background:#f3eefc;color:#7c4dff;}
+.stat-icon.users{background:#e8f0fe;color:#3b82f6;}
+.stat-icon.dollar{background:#e6f7ee;color:var(--green);}
+.stat-icon.star{background:#fdeee8;color:var(--orange);}
+.stat-value{font-size:1.5rem;font-weight:800;margin-bottom:2px;}
+.stat-label{font-size:.82rem;color:var(--text-muted);}
+
+/* ---------- RECENT BOOKING REQUESTS (Dashboard tab) ---------- */
+.section-card{border:1px solid var(--border-color);border-radius:14px;padding:24px;margin-top:24px;}
+.section-card h5{font-weight:700;font-size:1.1rem;margin-bottom:18px;}
+.booking-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f3f4f6;border-radius:10px;padding:14px 18px;margin-bottom:10px;flex-wrap:wrap;gap:10px;
+}
+.booking-row .b-name{font-weight:700;font-size:.95rem;}
+.booking-row .b-meta{font-size:.82rem;color:var(--text-muted);}
+.booking-row .b-right{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.booking-row .b-amount{font-weight:700;font-size:.92rem;}
+.status-pill{font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:30px;display:inline-flex;align-items:center;gap:5px;}
+.status-pill.confirmed{background:#e6f7ee;color:var(--green);}
+.status-pill.pending{background:#fef3da;color:#b8860b;}
+.status-pill.completed{background:#e6f7ee;color:var(--green);}
+.status-pill.declined{background:#fde8e8;color:#dc2626;}
+
+/* ---------- MY SERVICES ---------- */
+.services-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:14px;}
+.services-head h5{font-weight:700;font-size:1.05rem;margin:0;}
+.services-head p{font-size:.85rem;color:var(--text-muted);margin:0;}
+.btn-add-service{
+  background:#111827;color:#fff;border:none;border-radius:8px;
+  padding:9px 16px;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px;
+}
+.btn-add-service:hover{background:#000;color:#fff;}
+
+.svc-filter-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+.svc-pill{
+  border:none;background:#f3f4f6;color:#374151;font-size:.84rem;font-weight:600;
+  padding:7px 16px;border-radius:30px;cursor:pointer;
+}
+.svc-pill.active{background:#111827;color:#fff;}
+
+.service-card{border:1px solid var(--border-color);border-radius:16px;overflow:hidden;margin-bottom:24px;background:#fff;height:100%;}
+.service-banner{position:relative;height:160px;background-size:cover;background-position:center;}
+.svc-status-badge{
+  position:absolute;top:10px;left:10px;font-size:.74rem;font-weight:700;
+  padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:5px;
+}
+.svc-status-badge.pending{background:#fef3da;color:#b8860b;}
+.svc-status-badge.rejected{background:#fde2e2;color:#dc2626;}
+.svc-status-badge.draft{background:#e5e7eb;color:#374151;}
+.rejected-reason{
+  position:absolute;bottom:0;left:0;right:0;
+  background:#dc2626;color:#fff;font-size:.72rem;padding:6px 10px;
+}
+.service-body{padding:16px;}
+.service-cat-tag{
+  display:inline-block;background:#f3f4f6;color:#374151;font-size:.74rem;font-weight:600;
+  padding:4px 12px;border-radius:30px;margin-bottom:10px;
+}
+.service-title{font-size:1rem;font-weight:700;margin-bottom:6px;}
+.service-desc{font-size:.84rem;color:var(--text-muted);line-height:1.4;margin-bottom:12px;min-height:58px;}
+.service-meta-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.service-price{font-weight:700;font-size:.95rem;}
+.service-rating{font-size:.84rem;color:#374151;display:flex;align-items:center;gap:4px;}
+.service-rating i{color:#f59e0b;}
+.service-actions{display:flex;gap:8px;}
+.btn-edit-svc{
+  flex:1;background:var(--orange);color:#fff;border:none;border-radius:8px;
+  padding:9px;font-size:.85rem;font-weight:700;
+}
+.btn-edit-svc:hover{background:#d9491a;color:#fff;}
+.btn-secondary-svc{
+  flex:1;background:#111827;color:#fff;border:none;border-radius:8px;
+  padding:9px;font-size:.85rem;font-weight:700;
+}
+.btn-secondary-svc:hover{background:#000;color:#fff;}
+.btn-delete-svc{
+  flex:0 0 42px;background:#fde8e8;color:#dc2626;border:none;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.btn-delete-svc:hover{background:#fbd5d5;}
+.btn-delete-svc:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ---------- BOOKING REQUEST TAB ---------- */
+.event-group-label{font-weight:700;font-size:1rem;margin:24px 0 14px;}
+.br-card{
+  border:1px solid var(--border-color);border-radius:14px;padding:18px 22px;margin-bottom:14px;
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;
+}
+.br-left .br-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.br-left .br-title{font-weight:700;font-size:.98rem;}
+.br-left .br-by{font-size:.84rem;color:var(--text-muted);margin-bottom:2px;}
+.br-left .br-date{font-size:.82rem;color:var(--text-muted);}
+.br-right{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.br-amount{font-weight:700;font-size:1rem;}
+.br-id{font-size:.78rem;color:var(--text-muted);}
+.br-actions{display:flex;gap:8px;}
+.btn-accept{background:#e6f7ee;color:var(--green);border:none;border-radius:8px;padding:7px 16px;font-size:.84rem;font-weight:700;}
+.btn-accept:hover{background:#d2f0e0;}
+.btn-decline{background:#fde8e8;color:#dc2626;border:none;border-radius:8px;padding:7px 16px;font-size:.84rem;font-weight:700;}
+.btn-decline:hover{background:#fbd5d5;}
+
+/* ---------- FOOTER ---------- */
+.site-footer{background:var(--navy);color:#fff;padding:48px 32px 28px;margin-top:auto;}
+.site-footer .brand{color:#fff;}
+.site-footer .brand .e-letter{color:#fff;}
+.site-footer p.tagline{color:#cbd5e1;font-size:.9rem;max-width:340px;line-height:1.5;}
+.footer-input{background:transparent;border:1px solid #4b3a66;color:#fff;border-radius:8px;padding:10px 14px;font-size:.85rem;}
+.footer-input::placeholder{color:#9b8fb0;}
+.btn-subscribe{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-weight:700;font-size:.88rem;}
+.btn-subscribe:hover{background:#d9491a;color:#fff;}
+.footer-link-btn{display:block;border:1px solid #4b3a66;border-radius:10px;padding:10px 16px;color:#fff;font-weight:700;font-size:.92rem;margin-bottom:12px;text-align:center;}
+.footer-link-btn:hover{background:rgba(255,255,255,.06);color:#fff;}
+.footer-social{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff;font-weight:700;font-size:.95rem;}
+.footer-social i{font-size:1.1rem;}
+.footer-bottom{border-top:1px solid #3a2c52;margin-top:28px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;font-weight:700;}
+.footer-bottom a{color:#fff;}
+
+/* ---------- MOBILE ---------- */
+.mobile-topbar{display:none;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border-color);}
+.mobile-topbar .brand{margin:0;font-size:1.2rem;}
+.mobile-toggle-btn{border:1px solid var(--border-color);background:#fff;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;}
+
+@media (max-width:991px){
+  .mobile-topbar{display:flex;}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;z-index:1050;
+    transform:translateX(-100%);transition:transform .25s ease;
+    width:260px;box-shadow:0 0 30px rgba(0,0,0,.15);overflow-y:auto;
+  }
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1040;display:none;}
+  .sidebar-backdrop.show{display:block;}
+  .topbar{display:none;}
+  .content-pad{padding:20px 16px;}
+  .search-box input{width:100%;}
+  .br-card{flex-direction:column;}
+  .br-right{align-items:flex-start;text-align:left;}
+}
+@media (max-width:575px){
+  .booking-row{flex-direction:column;align-items:flex-start;}
+  .booking-row .b-right{width:100%;justify-content:space-between;}
+  .service-actions{flex-wrap:wrap;}
+  .btn-edit-svc,.btn-secondary-svc{flex:1 1 45%;}
+}
+
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="e-letter">E</span>vemantik</div>
+
+    <button class="nav-link-item" data-action="none"><i class="fa-solid fa-house"></i> Home</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-solid fa-magnifying-glass"></i> Explore Events</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-solid fa-store"></i> Vendor Marketplace</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-regular fa-rectangle-list"></i> My Tickets</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-regular fa-bookmark"></i> Saved Events</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-solid fa-wallet"></i> Wallet</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-regular fa-comment"></i> Messages</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-regular fa-bell"></i> Notification</button>
+    <button class="nav-link-item" id="navProfile" data-action="none"><i class="fa-regular fa-user"></i> Profile</button>
+
+    <div class="nav-label">Vendor</div>
+    <button class="nav-link-item active" id="navDashboard"><i class="fa-solid fa-shop"></i> Vendor Dashboard</button>
+    <button class="nav-link-item" id="navMyServices"><i class="fa-solid fa-cube"></i> My Services</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-solid fa-plus"></i> Add Services</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-solid fa-book-open"></i> Vendor Bookings</button>
+    <button class="nav-link-item" id="navBookingRequest"><i class="fa-regular fa-clipboard"></i> Booking Request</button>
+    <button class="nav-link-item" data-action="none"><i class="fa-regular fa-circle-question"></i> Contact &amp; Support</button>
+
+    <div class="org-card">
+      <div class="title">Unlock Organizer</div>
+      <div class="desc">Create your first event to unlock organizer tools</div>
+      <button class="btn-create-event" id="btnCreateEvent">Create Event</button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="avatar-circle">AO</div>
+      <div>
+        <div class="name">Alex Okonkwo</div>
+        <div class="role">Organizer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN AREA ============ -->
+  <div class="main-area">
+
+    <div class="mobile-topbar">
+      <button class="mobile-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand"><span class="e-letter">E</span>vemantik</div>
+      <div class="avatar-circle">AO</div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Vendor Dashboard</h1>
+        <p class="subtitle">Manage your services and bookings</p>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box d-none d-md-block">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search events, people...">
+        </div>
+        <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar-circle">AO</div>
+          Alex <i class="fa-solid fa-chevron-down" style="font-size:.7rem;"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-pad">
+
+      <div class="tabs-row" id="tabsRow">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="services">My Services</button>
+        <button class="tab-btn" data-tab="bookings">Booking request</button>
+      </div>
+
+      <!-- ===================== DASHBOARD TAB ===================== -->
+      <div class="tab-pane active" id="pane-dashboard">
+
+        <div class="row g-3 mb-2">
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon box"><i class="fa-solid fa-cube"></i></div>
+              <div class="stat-value" id="statActiveServices">3</div>
+              <div class="stat-label">Active Services</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon users"><i class="fa-solid fa-user-group"></i></div>
+              <div class="stat-value" id="statTotalBookings">82</div>
+              <div class="stat-label">Total Bookings</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon dollar"><i class="fa-solid fa-dollar-sign"></i></div>
+              <div class="stat-value">₦510k</div>
+              <div class="stat-label">Revenue (Jun)</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon star"><i class="fa-solid fa-star"></i></div>
+              <div class="stat-value">4.8</div>
+              <div class="stat-label">Avg. Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h5>Recent Booking Requests</h5>
+          <div id="recentBookingsList"></div>
+        </div>
+
+      </div>
+
+      <!-- ===================== MY SERVICES TAB ===================== -->
+      <div class="tab-pane" id="pane-services">
+
+        <div class="services-head">
+          <div>
+            <h5>My Services</h5>
+            <p id="servicesCountLabel">5 services listed</p>
+          </div>
+          <button class="btn-add-service" id="btnAddService"><i class="fa-solid fa-plus"></i> Add Service</button>
+        </div>
+
+        <div class="svc-filter-pills" id="svcFilterPills">
+          <button class="svc-pill active" data-filter="all">All <span id="cntAll">(5)</span></button>
+          <button class="svc-pill" data-filter="Active">Active <span id="cntActive">(2)</span></button>
+          <button class="svc-pill" data-filter="Pending Review">Pending <span id="cntPending">(1)</span></button>
+          <button class="svc-pill" data-filter="Rejected">Rejected <span id="cntRejected">(1)</span></button>
+          <button class="svc-pill" data-filter="Draft">Draft <span id="cntDraft">(1)</span></button>
+        </div>
+
+        <div class="row" id="servicesGrid"></div>
+
+      </div>
+
+      <!-- ===================== BOOKING REQUEST TAB ===================== -->
+      <div class="tab-pane" id="pane-bookings">
+
+        <div class="row g-3 mb-2">
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon box"><i class="fa-solid fa-cube"></i></div>
+              <div class="stat-value">3</div>
+              <div class="stat-label">Active Services</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon users"><i class="fa-solid fa-user-group"></i></div>
+              <div class="stat-value">82</div>
+              <div class="stat-label">Total Bookings</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon dollar"><i class="fa-solid fa-dollar-sign"></i></div>
+              <div class="stat-value">₦510k</div>
+              <div class="stat-label">Revenue (Jun)</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon star"><i class="fa-solid fa-star"></i></div>
+              <div class="stat-value">4.8</div>
+              <div class="stat-label">Avg. Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-group-label">Afrobeats Summer Festival</div>
+        <div id="bookingRequestsList"></div>
+
+      </div>
+
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="row gy-4">
+        <div class="col-12 col-lg-4">
+          <div class="brand"><span class="e-letter">E</span>vemantik</div>
+          <p class="tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <div class="d-flex gap-2 mt-3 flex-wrap">
+            <input type="email" class="footer-input flex-grow-1" placeholder="Your Email" id="newsletterEmail" style="min-width:160px;">
+            <button class="btn-subscribe" id="btnSubscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-3 offset-lg-2">
+          <a href="#" class="footer-link-btn">Homepage</a>
+          <a href="#" class="footer-link-btn">About Us</a>
+          <a href="#" class="footer-link-btn">How it works</a>
+        </div>
+        <div class="col-6 col-md-3 col-lg-3">
+          <div class="footer-social"><i class="fa-brands fa-x-twitter"></i> X (Twitter)</div>
+          <div class="footer-social"><i class="fa-brands fa-facebook"></i> Facebook</div>
+          <div class="footer-social"><i class="fa-brands fa-instagram"></i> Instagram</div>
+          <div class="footer-social"><i class="fa-brands fa-linkedin"></i> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>2026 Evemantik All right reserved</div>
+        <div class="d-flex gap-4 flex-wrap">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms and Conditions</a>
+          <a href="#">Contact Support</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===================== DATA ===================== */
+const services = [
+  {
+    id:1, category:"AV & Sound", title:"Full AV & Sound Production",
+    desc:"Professional sound system, LED screens, lighting for up to 1,000 guests.",
+    price:"₦150,000+", rating:4.9, reviews:24, status:"Active", bookingsCount:24,
+    banner:"https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    id:2, category:"AV & Sound", title:"Event Photography & Video",
+    desc:"Full day Coverage with edited photos within 48hrs and highlight reel",
+    price:"₦80,000", rating:4.9, reviews:41, status:"Active", bookingsCount:20,
+    banner:"https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    id:3, category:"Catering", title:"Premium Catering (250 pax)",
+    desc:"Corporate buffet with foods, drinks, and dedicated service staff.",
+    price:"₦200,000", rating:4.8, reviews:41, status:"Pending Review", bookingsCount:0,
+    banner:"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    id:4, category:"Makeup & Beauty", title:"Makeup & Beauty (Bridal)",
+    desc:"Bridal glam package including trial session, day-of makeup, and touch-ups.",
+    price:"₦45,000", rating:null, reviews:0, status:"Rejected", bookingsCount:0,
+    reason:"Reason: Portfolio images did not meet quality standards",
+    banner:"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    id:5, category:"Decoration", title:"Event Decoration & Styling",
+    desc:"Full venue decoration including floral arrangements, centrepieces, backdrops.",
+    price:"₦120,000", rating:null, reviews:0, status:"Draft", bookingsCount:0,
+    banner:"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1200&auto=format&fit=crop"
+  }
+];
+
+const bookingRequests = [
+  {id:"BK-001", event:"Afrobeats Summer Festival", by:"Festival HQ", service:"Full AV & Sound Production", date:"Jul 12, 2026", amount:150000, status:"Confirmed"},
+  {id:"BK-002", event:"Naija Entrepreneurs Night", by:"Kemi Adeyemi", service:"Event Photography & Video", date:"Jul 28, 2026", amount:80000, status:"Pending"},
+  {id:"BK-003", event:"DevFest Lagos", by:"DevFest Team", service:"Full AV & Sound Production", date:"Jul 28, 2026", amount:180000, status:"Pending"},
+  {id:"BK-004", event:"Code & Cofee Meetup", by:"Alex Okonkwo", service:"Event Photography & Video", date:"Jun 14, 2026", amount:80000, status:"Completed"}
+];
+
+let svcFilter = "all";
+
+/* ===================== HELPERS ===================== */
+function fmtMoney(n){ return "₦" + n.toLocaleString(); }
+
+function statusPillHTML(status){
+  const map = {
+    Confirmed:{cls:"confirmed", icon:"fa-circle-check"},
+    Pending:{cls:"pending", icon:"fa-clock"},
+    Completed:{cls:"completed", icon:"fa-circle-check"},
+    Declined:{cls:"declined", icon:"fa-circle-xmark"}
+  };
+  const m = map[status] || map.Pending;
+  return `<span class="status-pill ${m.cls}"><i class="fa-solid ${m.icon}"></i> ${status}</span>`;
+}
+
+/* ===================== RENDER: DASHBOARD RECENT BOOKINGS ===================== */
+function renderRecentBookings(){
+  const wrap = document.getElementById('recentBookingsList');
+  wrap.innerHTML = "";
+  const recent = bookingRequests.slice(0,3);
+  recent.forEach(b=>{
+    const row = document.createElement('div');
+    row.className = "booking-row";
+    row.innerHTML = `
+      <div>
+        <div class="b-name">${b.event}</div>
+        <div class="b-meta">${b.service} · ${b.date}</div>
+      </div>
+      <div class="b-right">
+        <div class="b-amount">${fmtMoney(b.amount)}</div>
+        ${statusPillHTML(b.status)}
+      </div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+/* ===================== RENDER: MY SERVICES ===================== */
+function updateServiceCounts(){
+  document.getElementById('cntAll').textContent = `(${services.length})`;
+  document.getElementById('cntActive').textContent = `(${services.filter(s=>s.status==="Active").length})`;
+  document.getElementById('cntPending').textContent = `(${services.filter(s=>s.status==="Pending Review").length})`;
+  document.getElementById('cntRejected').textContent = `(${services.filter(s=>s.status==="Rejected").length})`;
+  document.getElementById('cntDraft').textContent = `(${services.filter(s=>s.status==="Draft").length})`;
+  document.getElementById('servicesCountLabel').textContent = `${services.length} services listed`;
+}
+
+function renderServices(){
+  updateServiceCounts();
+  const grid = document.getElementById('servicesGrid');
+  grid.innerHTML = "";
+  const filtered = services.filter(s => svcFilter === "all" || s.status === svcFilter);
+
+  filtered.forEach(s=>{
+    const col = document.createElement('div');
+    col.className = "col-12 col-md-6 col-lg-4";
+
+    let badge = "";
+    if(s.status === "Pending Review") badge = `<span class="svc-status-badge pending"><i class="fa-regular fa-clock"></i> Pending Review</span>`;
+    else if(s.status === "Rejected") badge = `<span class="svc-status-badge rejected"><i class="fa-regular fa-circle-xmark"></i> Rejected</span>`;
+    else if(s.status === "Draft") badge = `<span class="svc-status-badge draft"><i class="fa-solid fa-pen"></i> Draft</span>`;
+
+    let rejectedReason = s.status === "Rejected" ? `<div class="rejected-reason">${s.reason}</div>` : "";
+
+    let ratingHTML = s.rating ? `<span class="service-rating"><i class="fa-solid fa-star"></i> ${s.rating} (${s.reviews})</span>` : `<span></span>`;
+
+    let actionsHTML = "";
+    if(s.status === "Active"){
+      actionsHTML = `
+        <button class="btn-edit-svc" data-edit="${s.id}">Edit</button>
+        <button class="btn-secondary-svc" data-bookings="${s.id}">Bookings (${s.bookingsCount})</button>
+      `;
+    } else if(s.status === "Pending Review"){
+      actionsHTML = `
+        <button class="btn-edit-svc" data-edit="${s.id}">Edit</button>
+        <button class="btn-delete-svc" data-delete="${s.id}"><i class="fa-regular fa-trash-can"></i></button>
+      `;
+    } else if(s.status === "Rejected"){
+      actionsHTML = `
+        <button class="btn-edit-svc" data-edit="${s.id}">Edit</button>
+        <button class="btn-secondary-svc" data-resubmit="${s.id}">Resubmit</button>
+      `;
+    } else if(s.status === "Draft"){
+      actionsHTML = `
+        <button class="btn-edit-svc" data-edit="${s.id}">Edit</button>
+        <button class="btn-secondary-svc" data-publish="${s.id}">Publish</button>
+        <button class="btn-delete-svc" data-delete="${s.id}"><i class="fa-regular fa-trash-can"></i></button>
+      `;
+    }
+
+    col.innerHTML = `
+      <div class="service-card">
+        <div class="service-banner" style="background-image:url('${s.banner}')">
+          ${badge}
+          ${rejectedReason}
+        </div>
+        <div class="service-body">
+          <span class="service-cat-tag">${s.category}</span>
+          <div class="service-title">${s.title}</div>
+          <div class="service-desc">${s.desc}</div>
+          <div class="service-meta-row">
+            <span class="service-price">${s.price}</span>
+            ${ratingHTML}
+          </div>
+          <div class="service-actions">${actionsHTML}</div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(col);
+  });
+}
+
+document.getElementById('svcFilterPills').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.svc-pill');
+  if(!btn) return;
+  document.querySelectorAll('.svc-pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  svcFilter = btn.dataset.filter;
+  renderServices();
+});
+
+document.getElementById('servicesGrid').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit]');
+  const bookingsBtn = e.target.closest('[data-bookings]');
+  const resubmitBtn = e.target.closest('[data-resubmit]');
+  const publishBtn = e.target.closest('[data-publish]');
+  const deleteBtn = e.target.closest('[data-delete]');
+
+  if(editBtn){ alert("Opening service editor…"); }
+  else if(bookingsBtn){ alert("Opening bookings for this service…"); }
+  else if(resubmitBtn){
+    const s = services.find(x=>x.id===parseInt(resubmitBtn.dataset.resubmit));
+    if(s){ s.status = "Pending Review"; delete s.reason; renderServices(); }
+  }
+  else if(publishBtn){
+    const s = services.find(x=>x.id===parseInt(publishBtn.dataset.publish));
+    if(s){ s.status = "Pending Review"; renderServices(); }
+  }
+  else if(deleteBtn){
+    if(confirm("Delete this service listing?")){
+      const id = parseInt(deleteBtn.dataset.delete);
+      const idx = services.findIndex(x=>x.id===id);
+      if(idx > -1){ services.splice(idx,1); renderServices(); }
+    }
+  }
+});
+
+document.getElementById('btnAddService').addEventListener('click', ()=>{
+  alert("Redirecting to Add Service…");
+});
+
+/* ===================== RENDER: BOOKING REQUESTS TAB ===================== */
+function renderBookingRequests(){
+  const wrap = document.getElementById('bookingRequestsList');
+  wrap.innerHTML = "";
+  bookingRequests.forEach(b=>{
+    const card = document.createElement('div');
+    card.className = "br-card";
+
+    let actionsHTML = "";
+    if(b.status === "Pending"){
+      actionsHTML = `
+        <div class="br-actions">
+          <button class="btn-accept" data-accept="${b.id}">Accept</button>
+          <button class="btn-decline" data-decline="${b.id}">Decline</button>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="br-left">
+        <div class="br-title-row">
+          <span class="br-title">${b.event}</span>
+          ${statusPillHTML(b.status)}
+        </div>
+        <div class="br-by">by ${b.by} · ${b.service}</div>
+        <div class="br-date">${b.date}</div>
+      </div>
+      <div class="br-right">
+        <div class="br-amount">${fmtMoney(b.amount)}</div>
+        <div class="br-id">${b.id}</div>
+        ${actionsHTML}
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+document.getElementById('bookingRequestsList').addEventListener('click', (e)=>{
+  const acceptBtn = e.target.closest('[data-accept]');
+  const declineBtn = e.target.closest('[data-decline]');
+  if(acceptBtn){
+    const b = bookingRequests.find(x=>x.id===acceptBtn.dataset.accept);
+    if(b){ b.status = "Confirmed"; renderBookingRequests(); renderRecentBookings(); }
+  } else if(declineBtn){
+    const b = bookingRequests.find(x=>x.id===declineBtn.dataset.decline);
+    if(b){ b.status = "Declined"; renderBookingRequests(); renderRecentBookings(); }
+  }
+});
+
+/* ===================== TAB SWITCHING ===================== */
+document.getElementById('tabsRow').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.tab-btn');
+  if(!btn) return;
+  switchTab(btn.dataset.tab);
+});
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`pane-${tab}`).classList.add('active');
+
+  document.querySelectorAll('#navDashboard, #navMyServices, #navBookingRequest').forEach(n=>n.classList.remove('active'));
+  if(tab === "dashboard") document.getElementById('navDashboard').classList.add('active');
+  if(tab === "services") document.getElementById('navMyServices').classList.add('active');
+  if(tab === "bookings") document.getElementById('navBookingRequest').classList.add('active');
+
+  closeSidebar();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('navDashboard').addEventListener('click', ()=> switchTab('dashboard'));
+document.getElementById('navMyServices').addEventListener('click', ()=> switchTab('services'));
+document.getElementById('navBookingRequest').addEventListener('click', ()=> switchTab('bookings'));
+
+document.getElementById('btnCreateEvent').addEventListener('click', ()=>{
+  alert("Redirecting to Create Event…");
+});
+
+/* ===================== SIDEBAR (mobile) ===================== */
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('sidebarBackdrop');
+function openSidebar(){ sidebar.classList.add('open'); backdrop.classList.add('show'); }
+function closeSidebar(){ sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
+document.getElementById('sidebarToggle').addEventListener('click', openSidebar);
+backdrop.addEventListener('click', closeSidebar);
+
+/* ===================== NEWSLETTER ===================== */
+document.getElementById('btnSubscribe').addEventListener('click', ()=>{
+  const email = document.getElementById('newsletterEmail').value.trim();
+  if(!email){ alert("Please enter your email."); return; }
+  alert("Subscribed with " + email);
+  document.getElementById('newsletterEmail').value = "";
+});
+
+/* ===================== INIT ===================== */
+renderRecentBookings();
+renderServices();
+renderBookingRequests();
+</script>
+</body>
+</html>

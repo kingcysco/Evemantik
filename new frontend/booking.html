@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Service – Booking Review</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --sidebar-width: 260px;
+      --bg: #f5f5f7;
+      --sidebar-bg: #ffffff;
+      --card-bg: #ffffff;
+      --text-primary: #1a1a2e;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --accent: #1e1b4b;
+      --accent-hover: #312e81;
+      --badge-organizer: #7c3aed;
+      --badge-vendor: #0891b2;
+      --active-nav: #1e1b4b;
+      --active-nav-text: #ffffff;
+      --border: #e5e7eb;
+      --warning-bg: #fff7ed;
+      --warning-border: #fed7aa;
+      --warning-text: #92400e;
+      --warning-accent: #ea580c;
+      --progress-fill: #1e1b4b;
+      --row-hover: #f9fafb;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 1px 4px rgba(0,0,0,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 200;
+      transition: transform .28s cubic-bezier(.4,0,.2,1);
+    }
+
+    .sidebar-logo {
+      padding: 18px 20px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 34px; height: 34px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 17px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 14px 20px 4px;
+    }
+
+    .badge-pill {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+    .badge-pro  { background: var(--badge-organizer); color: #fff; }
+    .badge-biz  { background: var(--badge-vendor);    color: #fff; }
+
+    .nav-link-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      margin: 1px 8px;
+      transition: background .15s, color .15s;
+      cursor: pointer;
+    }
+    .nav-link-item:hover { background: var(--bg); color: var(--text-primary); }
+    .nav-link-item.active {
+      background: var(--active-nav);
+      color: var(--active-nav-text);
+    }
+    .nav-link-item.active i { color: var(--active-nav-text); }
+    .nav-link-item i { font-size: 15px; color: var(--text-muted); min-width: 16px; }
+
+    .nav-link-item .chevron { margin-left: auto; font-size: 12px; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .user-avatar-sm {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 12px; font-weight: 700;
+    }
+    .user-role { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    /* ── TOPBAR ───────────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0; left: var(--sidebar-width); right: 0;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 100;
+    }
+
+    .topbar-title h5 {
+      font-size: 16px; font-weight: 700; margin: 0;
+    }
+    .topbar-title p {
+      font-size: 12px; color: var(--text-muted); margin: 0;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+
+    .search-box {
+      display: flex; align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      gap: 8px;
+      width: 220px;
+    }
+    .search-box input {
+      border: none; background: transparent;
+      font-size: 13px; color: var(--text-primary);
+      outline: none; width: 100%;
+    }
+    .search-box i { color: var(--text-muted); font-size: 14px; }
+
+    .notif-btn {
+      position: relative;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+    .notif-dot {
+      position: absolute; top: 7px; right: 7px;
+      width: 7px; height: 7px;
+      background: var(--badge-organizer);
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+    }
+
+    .user-chip {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 10px 4px 4px;
+      cursor: pointer;
+      font-size: 13px; font-weight: 600;
+      color: var(--text-primary);
+    }
+    .user-chip .avatar {
+      width: 26px; height: 26px;
+      background: var(--accent);
+      border-radius: 50%;
+      color: #fff; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ── HAMBURGER ────────────────────────────────── */
+    .hamburger {
+      display: none;
+      background: none; border: none;
+      font-size: 20px;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 4px;
+    }
+    .overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 199;
+    }
+
+    /* ── MAIN CONTENT ─────────────────────────────── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      margin-top: 60px;
+      flex: 1;
+      padding: 28px 32px 48px;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ── PAGE CARD ────────────────────────────────── */
+    .page-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      font-size: 13px; font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .back-btn:hover { background: var(--bg); color: var(--text-primary); }
+
+    .page-title-block h4 {
+      font-size: 17px; font-weight: 700; margin: 0;
+    }
+    .step-label {
+      font-size: 12px; color: var(--text-muted); font-weight: 500;
+    }
+
+    /* ── PROGRESS ─────────────────────────────────── */
+    .progress-bar-wrap {
+      height: 4px;
+      background: var(--border);
+      border-radius: 4px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--progress-fill);
+      border-radius: 4px;
+      width: 100%;
+      transition: width .4s;
+    }
+
+    /* ── BOOKING CARD ─────────────────────────────── */
+    .booking-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .booking-card-header {
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .booking-card-header h6 {
+      font-size: 15px; font-weight: 700; margin: 0;
+    }
+
+    .booking-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      transition: background .12s;
+    }
+    .booking-row:last-child { border-bottom: none; }
+    .booking-row:hover { background: var(--row-hover); }
+
+    .row-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .row-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* ── NOTICE BANNER ────────────────────────────── */
+    .notice-banner {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--warning-text);
+      margin-bottom: 20px;
+    }
+    .notice-banner strong { color: var(--warning-accent); }
+
+    /* ── SUBMIT BUTTON ────────────────────────────── */
+    .submit-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer;
+      transition: background .18s, transform .1s;
+      letter-spacing: .01em;
+    }
+    .submit-btn:hover  { background: var(--accent-hover); }
+    .submit-btn:active { transform: scale(.985); }
+    .submit-btn i { font-size: 17px; }
+
+    /* ── SUCCESS TOAST ────────────────────────────── */
+    .toast-wrap {
+      position: fixed; bottom: 28px; right: 28px;
+      z-index: 999;
+      display: none;
+    }
+    .toast-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #16a34a;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13.5px; font-weight: 500;
+      min-width: 260px;
+      animation: slideIn .3s ease;
+    }
+    .toast-box i { color: #16a34a; font-size: 20px; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 991px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(0,0,0,.1);
+      }
+      .overlay.open { display: block; }
+      .topbar { left: 0; }
+      .main-content { margin-left: 0; }
+      .hamburger { display: flex; }
+      .search-box { width: 160px; }
+    }
+
+    @media (max-width: 575px) {
+      .main-content { padding: 20px 16px 40px; }
+      .topbar { padding: 0 16px; }
+      .search-box { display: none; }
+      .booking-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .row-value { text-align: left; }
+      .booking-card-header { padding: 14px 16px; }
+      .booking-row { padding: 12px 16px; }
+      .toast-wrap { left: 16px; right: 16px; bottom: 20px; }
+      .toast-box { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+    </div>
+
+    <span class="nav-section-label">Main</span>
+    <a class="nav-link-item" href="#"><i class="bi bi-house-door"></i> Home</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-search"></i> Explore Events</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-shop"></i> Vendor Marketplace</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-ticket-perforated"></i> My Tickets</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-bookmark-heart"></i> Saved Events</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-wallet2"></i> Wallet</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-chat-dots"></i> Messages</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-bell"></i> Notifications</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-person"></i> Profile</a>
+
+    <span class="nav-section-label">Organizer <span class="badge-pill badge-pro">PRO</span></span>
+    <a class="nav-link-item" href="#"><i class="bi bi-plus-circle"></i> Create Event</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-calendar-event"></i> My Events</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-pencil-square"></i> Edit Event</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-people"></i> Attendee List</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-tags"></i> Ticket Management</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-bar-chart-line"></i> Analytics</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-megaphone"></i> Promote Event</a>
+
+    <span class="nav-section-label">Vendor <span class="badge-pill badge-biz">BIZ</span></span>
+    <a class="nav-link-item" href="#"><i class="bi bi-grid-1x2"></i> Vendor Dashboard</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-briefcase"></i> My Services</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-plus-lg"></i> Add Service</a>
+    <a class="nav-link-item" href="#"><i class="bi bi-journal-bookmark"></i> Vendor Bookings</a>
+    <a class="nav-link-item active" href="#">
+      <i class="bi bi-send-check"></i> Booking Requests
+      <i class="bi bi-chevron-right chevron"></i>
+    </a>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar-sm">TB</div>
+      <div>
+        <div style="font-size:13px;font-weight:600;">Thowo</div>
+        <div class="user-role">Vendor</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="topbar-title">
+        <h5>Request Service</h5>
+        <p>Send a booking request to this vendor</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search events, people…"/>
+      </div>
+      <div class="notif-btn">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot"></span>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">Th</div>
+        Thowo <i class="bi bi-chevron-down" style="font-size:11px;margin-left:2px;"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- Page header row -->
+    <div class="page-header">
+      <a class="back-btn" href="#"><i class="bi bi-arrow-left"></i> Back</a>
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <div class="page-title-block">
+            <h4>Request Service</h4>
+          </div>
+          <span class="step-label">Step 2 of 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:100%"></div>
+    </div>
+
+    <!-- Booking review card -->
+    <div class="booking-card">
+      <div class="booking-card-header">
+        <h6>Booking Review</h6>
+      </div>
+
+      <div class="booking-row">
+        <span class="row-label">Service</span>
+        <span class="row-value">Event Photography &amp; Video</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Vendor</span>
+        <span class="row-value">Bright Lens Photography</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Event</span>
+        <span class="row-value">Lagos Tech Summit 2026</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Date</span>
+        <span class="row-value">2026-08-03</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Time</span>
+        <span class="row-value">09:00</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Venue</span>
+        <span class="row-value">Landmark Event Centre, Victoria Island</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Guests</span>
+        <span class="row-value">350 expected</span>
+      </div>
+      <div class="booking-row">
+        <span class="row-label">Your Budget</span>
+        <span class="row-value">₦150,000</span>
+      </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-banner">
+      The vendor will respond within <strong>24 hours</strong>. No payment is charged until the booking is confirmed.
+    </div>
+
+    <!-- Submit -->
+    <button class="submit-btn" onclick="submitRequest()">
+      Submit Request <i class="bi bi-check-circle"></i>
+    </button>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toastWrap">
+    <div class="toast-box">
+      <i class="bi bi-check-circle-fill"></i>
+      <div>
+        <div style="font-weight:700;">Request sent!</div>
+        <div style="color:var(--text-secondary);font-size:12px;">Bright Lens Photography will respond within 24 hrs.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function submitRequest() {
+      const btn = document.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Sending…';
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="bi bi-check-circle"></i> Request Sent';
+        btn.style.background = '#16a34a';
+
+        const toast = document.getElementById('toastWrap');
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 4500);
+      }, 1400);
+    }
+  </script>
+</body>
+</html>

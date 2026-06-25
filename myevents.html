@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evemantik</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #ff4500;
+      --accent-hover: #e03d00;
+      --sidebar-w: 240px;
+      --text-muted: #6c757d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      overflow-y: auto;
+      transition: transform .3s;
+    }
+
+    .sidebar .logo {
+      padding: 18px 20px 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111;
+    }
+    .sidebar .logo span { color: var(--accent); }
+
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      font-size: .875rem;
+      color: #333;
+      text-decoration: none;
+      border-radius: 6px;
+      margin: 1px 8px;
+      transition: background .15s;
+    }
+    .sidebar nav a:hover { background: #f1f1f1; }
+    .sidebar nav a.active { background: var(--primary); color: #fff; }
+
+    .sidebar .section-label {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 14px 20px 4px;
+      letter-spacing: .08em;
+    }
+
+    .sidebar .vendor-box {
+      background: #f8f8f8;
+      border-radius: 10px;
+      margin: 12px 12px;
+      padding: 14px 14px 10px;
+      font-size: .8rem;
+      color: #333;
+    }
+    .sidebar .vendor-box p { margin-bottom: 8px; color: var(--text-muted); }
+    .sidebar .vendor-box a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid #eee;
+      margin-top: auto;
+    }
+    .sidebar-user .avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sidebar-user .name { font-size: .82rem; font-weight: 600; }
+    .sidebar-user .role { font-size: .72rem; color: var(--text-muted); }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-w);
+      right: 0;
+      height: 54px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .topbar .page-title h5 { font-size: .95rem; font-weight: 700; margin: 0; }
+    .topbar .page-title p  { font-size: .75rem; color: var(--text-muted); margin: 0; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-right .search-box {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      border-radius: 20px;
+      padding: 5px 14px;
+      gap: 6px;
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+    .topbar-right .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: .82rem;
+      width: 160px;
+    }
+    .topbar-right .notif-btn {
+      position: relative;
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      color: #555;
+      cursor: pointer;
+    }
+    .topbar-right .notif-btn .badge-dot {
+      position: absolute;
+      top: 0; right: 0;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .topbar-right .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: .82rem;
+    }
+    .topbar-right .user-pill .avatar {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── MAIN ── */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      margin-top: 54px;
+      padding: 28px 28px 0;
+      min-height: calc(100vh - 54px);
+    }
+
+    /* PAGE visibility */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── MY EVENTS PAGE ── */
+    .tab-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-pills .tab-btn {
+      border: none;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: .82rem;
+      cursor: pointer;
+      font-weight: 500;
+      background: #e9e9e9;
+      color: #444;
+      transition: background .15s;
+    }
+    .tab-pills .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-new-event {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 16px;
+      font-size: .82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .btn-new-event:hover { background: #111; }
+
+    /* Event Card */
+    .event-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+      transition: box-shadow .2s;
+    }
+    .event-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+
+    .event-card .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #888;
+      position: relative;
+    }
+    .card-img-wrapper { position: relative; }
+    .card-img-wrapper img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-img-placeholder {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #aaa;
+    }
+    .card-img-wrapper .price-badge {
+      position: absolute;
+      bottom: 8px; right: 10px;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .card-img-wrapper .price-badge.free { background: transparent; color: #fff; font-size: .78rem; }
+
+    .status-tag {
+      position: absolute;
+      top: 10px; left: 10px;
+      display: flex;
+      gap: 5px;
+    }
+    .status-tag .tag {
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .tag-tech    { background: #d1ecff; color: #0066cc; }
+    .tag-business{ background: #d4f8e8; color: #1a7a4b; }
+    .tag-active  { background: #22c55e; color: #fff; }
+    .tag-ended   { background: #6c757d; color: #fff; }
+
+    .event-card .card-body { padding: 14px 14px 10px; }
+    .event-card .event-title {
+      font-size: .92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111;
+    }
+    .event-card .meta {
+      font-size: .76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+
+    .attendees-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .76rem;
+      color: var(--text-muted);
+      margin: 8px 0 4px;
+    }
+    .progress-bar-wrap {
+      height: 4px;
+      background: #eee;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .card-actions .btn-card {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: .76rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background .15s;
+    }
+    .card-actions .btn-card:hover { background: #f5f5f5; }
+    .card-actions .btn-attendees {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card-actions .btn-attendees:hover { background: #111; }
+    .card-actions .btn-share {
+      flex: 0 0 36px;
+    }
+
+    /* ── EDIT EVENT PAGE ── */
+    .edit-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .edit-topbar .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: .82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .edit-topbar .edit-title h5 { font-size: .95rem; font-weight: 700; margin: 0; }
+    .edit-topbar .edit-title p  { font-size: .75rem; color: var(--text-muted); margin: 0; }
+
+    .edit-topbar-right {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-preview {
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 6px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-save-changes {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 18px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-save-changes:hover { background: #111; }
+
+    /* Banner */
+    .event-banner {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background: #2d2d3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .event-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .event-banner .change-banner-btn {
+      position: absolute;
+      background: rgba(255,255,255,.92);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .event-banner .change-banner-btn:hover { background: #fff; }
+
+    /* Form sections */
+    .form-section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .form-section .section-heading {
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .form-label-sm { font-size: .8rem; font-weight: 600; margin-bottom: 5px; }
+    .form-control-sm-custom {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: .83rem;
+      width: 100%;
+      outline: none;
+      transition: border .15s;
+    }
+    .form-control-sm-custom:focus { border-color: var(--primary); }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat-pill {
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: .78rem;
+      cursor: pointer;
+      transition: background .15s, border .15s;
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Ticket settings */
+    .ticket-type-card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .ticket-type-card .tt-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: .83rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .ticket-type-card .tt-head .sold-count { font-size: .76rem; color: var(--text-muted); font-weight: 400; }
+
+    /* Sidebar panel (right) */
+    .edit-sidebar-panel {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px;
+      font-size: .83rem;
+    }
+    .edit-sidebar-panel .status-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .edit-sidebar-panel .published-badge {
+      color: #22c55e;
+      font-weight: 700;
+      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: .82rem;
+    }
+    .stat-row .val { font-weight: 700; }
+    .btn-unpublish {
+      width: 100%;
+      border: 1.5px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 7px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background .15s;
+    }
+    .btn-unpublish:hover { background: #fff5f0; }
+
+    .autosave-notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: .78rem;
+      color: #b45309;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* Bottom action bar (edit) */
+    .edit-bottom-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .btn-republish {
+      border: none;
+      background: none;
+      color: #22c55e;
+      font-weight: 700;
+      font-size: .85rem;
+      cursor: pointer;
+      padding: 8px 16px;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 48px 28px 20px;
+      margin-left: var(--sidebar-w);
+      margin-top: 40px;
+    }
+    .site-footer .footer-logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .site-footer .footer-sub {
+      font-size: .82rem;
+      color: #aaa;
+      max-width: 240px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .footer-email-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .footer-email-row input {
+      border: 1.5px solid var(--accent);
+      background: transparent;
+      color: #fff;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: .82rem;
+      outline: none;
+    }
+    .footer-email-row input::placeholder { color: #aaa; }
+    .footer-email-row .btn-subscribe {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .footer-links a {
+      display: block;
+      border: 1.5px solid #555;
+      color: #fff;
+      border-radius: 6px;
+      padding: 8px 16px;
+      text-align: center;
+      text-decoration: none;
+      font-size: .82rem;
+      margin-bottom: 8px;
+      transition: border-color .15s;
+    }
+    .footer-links a:hover { border-color: var(--accent); }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: .82rem;
+      margin-bottom: 10px;
+    }
+    .footer-social a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 30px;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .75rem;
+      color: #888;
+    }
+    .footer-bottom a { color: #888; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+
+    /* ── MOBILE OVERLAY ── */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 199;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open { display: block; }
+      .topbar { left: 0; }
+      .main-content { margin-left: 0; }
+      .site-footer { margin-left: 0; }
+      .hamburger { display: block; }
+      .topbar-right .search-box input { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">E<span>ve</span>mantik</div>
+
+  <nav>
+    <a href="#" onclick="navigate('my-events'); return false;"><i class="bi bi-house"></i> Home</a>
+    <a href="#" onclick="navigate('my-events'); return false;"><i class="bi bi-compass"></i> Explore Events</a>
+    <a href="#"><i class="bi bi-shop"></i> Vendor Marketplace</a>
+    <a href="#"><i class="bi bi-ticket"></i> My Tickets</a>
+    <a href="#"><i class="bi bi-bookmark"></i> Saved Events</a>
+    <a href="#"><i class="bi bi-wallet2"></i> Wallet</a>
+    <a href="#"><i class="bi bi-bell"></i> Notification</a>
+    <a href="#"><i class="bi bi-person"></i> Profile</a>
+
+    <div class="section-label">Organizer</div>
+    <a href="#"><i class="bi bi-plus-circle"></i> Create Event</a>
+    <a href="#" id="nav-my-events" class="active" onclick="navigate('my-events'); return false;"><i class="bi bi-calendar-event"></i> My Events</a>
+    <a href="#" id="nav-edit-event" onclick="navigate('edit-event'); return false;"><i class="bi bi-pencil-square"></i> Edit Event</a>
+    <a href="#"><i class="bi bi-people"></i> Attendee List</a>
+    <a href="#"><i class="bi bi-ticket-detailed"></i> Ticket Management</a>
+    <a href="#"><i class="bi bi-bar-chart"></i> Analytics</a>
+    <a href="#"><i class="bi bi-megaphone"></i> Promote Event</a>
+    <a href="#"><i class="bi bi-headset"></i> Contact &amp; Support</a>
+  </nav>
+
+  <div class="vendor-box">
+    <strong>Become a Vendor</strong>
+    <p>List your services and get booked by organizers</p>
+    <a href="#">Get Started</a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="avatar">AO</div>
+    <div>
+      <div class="name">Alex Okonkwo</div>
+      <div class="role">Organizer</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── TOPBAR ── -->
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="hamburger" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+    <div class="page-title" id="topbarTitle">
+      <h5>My Events</h5>
+      <p>Manage events you're organising</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="search-box">
+      <i class="bi bi-search" style="font-size:.8rem;"></i>
+      <input type="text" placeholder="Search events, people..."/>
+    </div>
+    <button class="notif-btn">
+      <i class="bi bi-bell"></i>
+      <span class="badge-dot"></span>
+    </button>
+    <div class="user-pill">
+      <div class="avatar">AO</div>
+      Alex <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="main-content">
+
+  <!-- ════════ MY EVENTS PAGE ════════ -->
+  <div class="page active" id="page-my-events">
+
+    <!-- Filter tabs + New Event -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <div class="tab-pills">
+        <button class="tab-btn active" onclick="filterEvents('all', this)">All Events 4</button>
+        <button class="tab-btn" onclick="filterEvents('active', this)">Active 2</button>
+        <button class="tab-btn" onclick="filterEvents('ended', this)">Ended 2</button>
+      </div>
+      <button class="btn-new-event" onclick="navigate('edit-event')">
+        <i class="bi bi-plus-lg"></i> New Event
+      </button>
+    </div>
+
+    <!-- Event Cards -->
+    <div class="row g-3" id="eventsGrid">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 event-item" data-status="active">
+        <div class="event-card">
+          <div class="card-img-wrapper">
+            <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#3a3a5e);">
+              <i class="bi bi-camera-video" style="color:#fff;"></i>
+            </div>
+            <div class="status-tag">
+              <span class="tag tag-tech">Tech</span>
+              <span class="tag tag-active">Active</span>
+            </div>
+            <span class="price-badge">₦1.56M</span>
+          </div>
+          <div class="card-body">
+            <div class="event-title">DevFest Lagos 2026</div>
+            <div class="meta"><i class="bi bi-calendar3"></i> Jul 19, 2026</div>
+            <div class="meta"><i class="bi bi-geo-alt"></i> Google Office, VI</div>
+            <div class="attendees-row">
+              <span>Attendees</span>
+              <span>312 / 500</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:62.4%"></div></div>
+            <div class="card-actions">
+              <button class="btn-card" onclick="navigate('edit-event')"><i class="bi bi-pencil"></i> Edit</button>
+              <button class="btn-card"><i class="bi bi-bar-chart"></i> Analytics</button>
+              <button class="btn-card btn-attendees"><i class="bi bi-people"></i> Attendees</button>
+              <button class="btn-card btn-share"><i class="bi bi-share"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 event-item" data-status="active">
+        <div class="event-card">
+          <div class="card-img-wrapper">
+            <div class="card-img-placeholder" style="background:linear-gradient(135deg,#2d1b3d,#5a3a6e);">
+              <i class="bi bi-people-fill" style="color:#fff;"></i>
+            </div>
+            <div class="status-tag">
+              <span class="tag tag-business">Business</span>
+              <span class="tag tag-active">Active</span>
+            </div>
+            <span class="price-badge">₦712k</span>
+          </div>
+          <div class="card-body">
+            <div class="event-title">Naija Entrepreneurs Night</div>
+            <div class="meta"><i class="bi bi-calendar3"></i> Jun 28, 2026</div>
+            <div class="meta"><i class="bi bi-geo-alt"></i> The Wheatbaker Hotel, Ikoyi</div>
+            <div class="attendees-row">
+              <span>Attendees</span>
+              <span>89 / 150</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:59.3%"></div></div>
+            <div class="card-actions">
+              <button class="btn-card" onclick="navigate('edit-event')"><i class="bi bi-pencil"></i> Edit</button>
+              <button class="btn-card"><i class="bi bi-bar-chart"></i> Analytics</button>
+              <button class="btn-card btn-attendees"><i class="bi bi-people"></i> Attendees</button>
+              <button class="btn-card btn-share"><i class="bi bi-share"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 event-item" data-status="ended">
+        <div class="event-card">
+          <div class="card-img-wrapper">
+            <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1e3a1e,#2d5a2d);">
+              <i class="bi bi-cup-hot-fill" style="color:#fff;"></i>
+            </div>
+            <div class="status-tag">
+              <span class="tag tag-tech">Tech</span>
+              <span class="tag tag-ended">Ended</span>
+            </div>
+            <span class="price-badge free">Free</span>
+          </div>
+          <div class="card-body">
+            <div class="event-title">Code &amp; Coffee Meetup</div>
+            <div class="meta"><i class="bi bi-calendar3"></i> Jun 14, 2026</div>
+            <div class="meta"><i class="bi bi-geo-alt"></i> Co-Creation Hub, Yaba</div>
+            <div class="attendees-row">
+              <span>Attendees</span>
+              <span>45 / 60</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:75%"></div></div>
+            <div class="card-actions">
+              <button class="btn-card" onclick="navigate('edit-event')"><i class="bi bi-pencil"></i> Edit</button>
+              <button class="btn-card"><i class="bi bi-bar-chart"></i> Analytics</button>
+              <button class="btn-card btn-attendees"><i class="bi bi-people"></i> Attendees</button>
+              <button class="btn-card btn-share"><i class="bi bi-share"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-sm-6 event-item" data-status="ended">
+        <div class="event-card">
+          <div class="card-img-wrapper">
+            <div class="card-img-placeholder" style="background:linear-gradient(135deg,#3a2d1e,#6e5a2d);">
+              <i class="bi bi-brush-fill" style="color:#fff;"></i>
+            </div>
+            <div class="status-tag">
+              <span class="tag tag-tech">Tech</span>
+              <span class="tag tag-ended">Ended</span>
+            </div>
+            <span class="price-badge">₦190k</span>
+          </div>
+          <div class="card-body">
+            <div class="event-title">UI/UX Design Sprint</div>
+            <div class="meta"><i class="bi bi-calendar3"></i> May 30, 2026</div>
+            <div class="meta"><i class="bi bi-geo-alt"></i> Andela, Epic Tower</div>
+            <div class="attendees-row">
+              <span>Attendees</span>
+              <span>38 / 40</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:95%"></div></div>
+            <div class="card-actions">
+              <button class="btn-card" onclick="navigate('edit-event')"><i class="bi bi-pencil"></i> Edit</button>
+              <button class="btn-card"><i class="bi bi-bar-chart"></i> Analytics</button>
+              <button class="btn-card btn-attendees"><i class="bi bi-people"></i> Attendees</button>
+              <button class="btn-card btn-share"><i class="bi bi-share"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div><!-- /page my-events -->
+
+
+  <!-- ════════ EDIT EVENT PAGE ════════ -->
+  <div class="page" id="page-edit-event">
+
+    <!-- Edit topbar -->
+    <div class="edit-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="back-btn" onclick="navigate('my-events')">
+          <i class="bi bi-arrow-left"></i> Back
+        </button>
+        <div class="edit-title">
+          <h5>Edit Event</h5>
+          <p>Afrobeats Summer Festival 2026</p>
+        </div>
+      </div>
+      <div class="edit-topbar-right">
+        <button class="btn-preview"><i class="bi bi-eye"></i> Preview</button>
+        <button class="btn-save-changes" onclick="saveChanges()">Save Changes</button>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <!-- Left / Main form -->
+      <div class="col-12 col-lg-8">
+
+        <!-- Banner -->
+        <div class="event-banner">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1a2e,#4a2d6e,#8b4513);"></div>
+          <button class="change-banner-btn" onclick="document.getElementById('bannerInput').click()">
+            <i class="bi bi-image"></i> Change Banner Image
+          </button>
+          <input type="file" id="bannerInput" accept="image/*" style="display:none;" onchange="changeBanner(event)"/>
+        </div>
+
+        <!-- Event Details -->
+        <div class="form-section">
+          <div class="section-heading"><i class="bi bi-calendar3"></i> Event Details</div>
+
+          <div class="mb-3">
+            <div class="form-label-sm">Event Title</div>
+            <input type="text" class="form-control-sm-custom" id="eventTitle" value="Afrobeats Summer Festival 2026"/>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-label-sm">Category</div>
+            <div class="category-pills">
+              <button class="cat-pill active" onclick="selectCat(this)">Music</button>
+              <button class="cat-pill" onclick="selectCat(this)">Tech</button>
+              <button class="cat-pill" onclick="selectCat(this)">Business</button>
+              <button class="cat-pill" onclick="selectCat(this)">Art</button>
+              <button class="cat-pill" onclick="selectCat(this)">Food &amp; Dining</button>
+              <button class="cat-pill" onclick="selectCat(this)">Sports</button>
+              <button class="cat-pill" onclick="selectCat(this)">Education</button>
+              <button class="cat-pill" onclick="selectCat(this)">Health</button>
+              <button class="cat-pill" onclick="selectCat(this)">Fashion</button>
+              <button class="cat-pill" onclick="selectCat(this)">Other</button>
+            </div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-12 col-sm-4">
+              <div class="form-label-sm">Date</div>
+              <input type="date" class="form-control-sm-custom"/>
+            </div>
+            <div class="col-6 col-sm-4">
+              <div class="form-label-sm">Start Time</div>
+              <input type="time" class="form-control-sm-custom"/>
+            </div>
+            <div class="col-6 col-sm-4">
+              <div class="form-label-sm">End Time</div>
+              <input type="time" class="form-control-sm-custom"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-section">
+          <div class="section-heading"><i class="bi bi-geo-alt"></i> Location</div>
+
+          <div class="mb-3">
+            <div class="form-label-sm">Venue Name</div>
+            <input type="text" class="form-control-sm-custom" value="Eko Convention Centre"/>
+          </div>
+          <div>
+            <div class="form-label-sm">Full Address</div>
+            <input type="text" class="form-control-sm-custom" value="Adetokunbo Ademola St, Victoria Island, Lagos"/>
+          </div>
+        </div>
+
+        <!-- Event Description -->
+        <div class="form-section">
+          <div class="section-heading">Event Description</div>
+          <textarea class="form-control-sm-custom" rows="5" id="eventDesc" oninput="updateCharCount()" placeholder="Describe your event...">Join us for a night of electrifying Afrobeats music featuring top artists from across Africa and the diaspora. Expect non-stop entertainment, amazing food, and vibrant culture.</textarea>
+          <div style="font-size:.74rem;color:var(--text-muted);margin-top:5px;">
+            <span id="charCount">195</span>/2000 characters
+          </div>
+        </div>
+
+        <!-- Ticket Settings -->
+        <div class="form-section">
+          <div class="section-heading"><i class="bi bi-ticket-detailed"></i> Ticket Settings</div>
+
+          <div class="ticket-type-card">
+            <div class="tt-head">
+              General Admission
+              <span class="sold-count">284 sold</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="form-label-sm">Price (₦)</div>
+                <input type="number" class="form-control-sm-custom" placeholder="Price"/>
+              </div>
+              <div class="col-6">
+                <div class="form-label-sm">Available</div>
+                <input type="number" class="form-control-sm-custom" value="700"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-type-card">
+            <div class="tt-head">
+              VIP Access
+              <span class="sold-count">58 sold</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="form-label-sm">Price (₦)</div>
+                <input type="number" class="form-control-sm-custom" value="45000"/>
+              </div>
+              <div class="col-6">
+                <div class="form-label-sm">Available</div>
+                <input type="number" class="form-control-sm-custom" value="100"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-type-card">
+            <div class="tt-head">
+              VVIP Table (10 persons)
+              <span class="sold-count">12 sold</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="form-label-sm">Price (₦)</div>
+                <input type="number" class="form-control-sm-custom" value="250000"/>
+              </div>
+              <div class="col-6">
+                <div class="form-label-sm">Available</div>
+                <input type="number" class="form-control-sm-custom" value="20"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom action bar -->
+        <div class="edit-bottom-bar">
+          <button class="btn-save-changes flex-grow-1" style="padding:10px;" onclick="saveChanges()">
+            <i class="bi bi-floppy"></i> Save Changes
+          </button>
+          <button class="btn-republish" onclick="republish()">Republish</button>
+        </div>
+
+      </div><!-- /col left -->
+
+      <!-- Right sidebar panel -->
+      <div class="col-12 col-lg-4">
+        <div class="edit-sidebar-panel">
+          <div class="status-label">Event Status</div>
+          <div class="published-badge"><i class="bi bi-circle-fill" style="font-size:.5rem;"></i> Published</div>
+
+          <div class="stat-row"><span>Total Capacity</span><span class="val">1000</span></div>
+          <div class="stat-row"><span>Tickets Sold</span><span class="val">354</span></div>
+          <div class="stat-row"><span>Remaining</span><span class="val">646</span></div>
+          <div class="stat-row" style="border:none;"><span>Revenue</span><span class="val">₦9,270,000</span></div>
+
+          <button class="btn-unpublish" onclick="unpublish()">Unpublish Event</button>
+
+          <div class="autosave-notice">
+            Changes are auto-saved every 60 seconds. Republish to make your edits visible to attendees.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div><!-- /page edit-event -->
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <div class="footer-logo">Evemantik</div>
+      <div class="footer-sub">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+      <div class="footer-email-row">
+        <input type="email" placeholder="Your Email"/>
+        <button class="btn-subscribe">Subscribe</button>
+      </div>
+    </div>
+    <div class="col-6 col-md-2 offset-md-2">
+      <div class="footer-links">
+        <a href="#">Homepage</a>
+        <a href="#">About Us</a>
+        <a href="#">How it works</a>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="footer-social">
+        <a href="#"><i class="bi bi-twitter-x" style="color:var(--accent);font-size:1rem;"></i> X (Twitter)</a>
+        <a href="#"><i class="bi bi-facebook" style="color:#1877f2;font-size:1rem;"></i> Facebook</a>
+        <a href="#"><i class="bi bi-instagram" style="color:#e1306c;font-size:1rem;"></i> Instagram</a>
+        <a href="#"><i class="bi bi-linkedin" style="color:#0077b5;font-size:1rem;"></i> Linkedin</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>2026 Evemantik All right reserved</span>
+    <div class="d-flex gap-3 flex-wrap">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms and Conditions</a>
+      <a href="#">Contact Support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Navigation ── */
+  function navigate(page) {
+    // hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // show target
+    document.getElementById('page-' + page).classList.add('active');
+
+    // update sidebar active link
+    document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+    const navLink = document.getElementById('nav-' + page);
+    if (navLink) navLink.classList.add('active');
+
+    // update topbar title
+    const titles = {
+      'my-events': { h: 'My Events', p: "Manage events you're organising" },
+      'edit-event': { h: 'Edit Event', p: 'Update your event details' }
+    };
+    if (titles[page]) {
+      document.querySelector('#topbarTitle h5').textContent = titles[page].h;
+      document.querySelector('#topbarTitle p').textContent = titles[page].p;
+    }
+
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Sidebar Mobile ── */
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+
+  /* ── Filter Events ── */
+  function filterEvents(status, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.event-item').forEach(item => {
+      if (status === 'all' || item.dataset.status === status) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  /* ── Category pills ── */
+  function selectCat(btn) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  /* ── Char count ── */
+  function updateCharCount() {
+    const len = document.getElementById('eventDesc').value.length;
+    document.getElementById('charCount').textContent = len;
+  }
+
+  /* ── Save changes ── */
+  function saveChanges() {
+    const btn = event.currentTarget;
+    const orig = btn.textContent;
+    btn.textContent = 'Saved ✓';
+    btn.style.background = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+    }, 1800);
+  }
+
+  /* ── Republish ── */
+  function republish() {
+    const btn = document.querySelector('.btn-republish');
+    btn.textContent = 'Republished ✓';
+    btn.style.color = '#1a1a2e';
+    setTimeout(() => {
+      btn.textContent = 'Republish';
+      btn.style.color = '';
+    }, 2000);
+  }
+
+  /* ── Unpublish ── */
+  function unpublish() {
+    const btn = document.querySelector('.btn-unpublish');
+    const badge = document.querySelector('.published-badge');
+    if (btn.textContent.trim() === 'Unpublish Event') {
+      btn.textContent = 'Publish Event';
+      badge.innerHTML = '<i class="bi bi-circle-fill" style="font-size:.5rem;color:#aaa;"></i> <span style="color:#aaa;">Unpublished</span>';
+    } else {
+      btn.textContent = 'Unpublish Event';
+      badge.innerHTML = '<i class="bi bi-circle-fill" style="font-size:.5rem;"></i> Published';
+    }
+  }
+
+  /* ── Change banner image ── */
+  function changeBanner(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const banner = document.querySelector('.event-banner');
+      // remove existing bg div
+      const bgDiv = banner.querySelector('div[style]');
+      if (bgDiv) bgDiv.remove();
+      // remove old img if any
+      const oldImg = banner.querySelector('img');
+      if (oldImg) oldImg.remove();
+      // insert new image
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+      banner.insertBefore(img, banner.firstChild);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── Auto-save simulation ── */
+  setInterval(() => {
+    const notice = document.querySelector('.autosave-notice');
+    if (notice) {
+      const orig = notice.textContent;
+      notice.textContent = 'Auto-saved just now.';
+      setTimeout(() => { notice.textContent = orig; }, 1500);
+    }
+  }, 60000);
+</script>
+</body>
+</html>

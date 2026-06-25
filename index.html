@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Dancing+Script:wght@400..700&family=Playwrite+US+Trad+Guides&family=Roboto&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <title>Document</title>
+</head>
+<body>
+<section>
+  <div class="nav">
+    <nav class="nav-bar">
+    <div class="logo">
+      <img src="L.P LOGO 2.png" title="LOGO"></img>
+    </div>
+    <div class="nav-list">
+      <ul>
+       <li class="hideOnMobile"><a href="#home" style="color: #FF4500;">Home</a></li>
+       <li class="hideOnMobile"><a href="#what-we-do">What it does</a></li>
+       <li class="hideOnMobile"><a href="#">How it works</a></li>
+       <li class="hideOnMobile"><a href="#">Who it's for</a></li>
+       <li class="hideOnMobile"><a href="#">Key Features</a></li>
+       <!-- <li class="hideOnMobile"><a href="#">Trusted</a></li> -->
+       <!-- <li class="hideOnMobile"><a href="#">Vendor Marketplace</a></li> -->
+    </ul>
+    </div>
+    <div class="nav-btn">
+      <botton class="login hideOnMobile"><a href="./login-page.html">Login</a></botton>
+      <botton class="get-started hideOnMobile "><a href="./Create.html">Get-Started</a></botton>
+    </div>
+    <div >
+      <i class="hamburger "  onclick="showSidebar()">☰</i>
+      
+    </div>
+  </nav>
+  </div>
+
+
+
+<!-- ----mobile nav-bar--- -->
+  <div class="mobile-nav">
+      <nav class="mobile-bar">
+    
+    <div class="nav-mobile">
+      <ul>
+        <li class="close-nav" onclick="hideSidebar()">✕</li>
+       <!-- <li class="logo">EveManTik</li> -->
+       <li><a href="home" >Home</a></li>
+       <li><a href="#">Discover Events</a></li>
+       <li><a href="#">Overview</a></li>
+       <li><a href="#">Features</a></li>
+       <li><a href="#">Pricing</a></li>
+       <li><a href="#">Contact</a></li>
+       <li class="login-mobile"><a href="#">Login</a></li>
+      <!-- <li class="get-startedMO"><a href="#">Get-Started</a></li> -->
+    </ul>
+    </div>      
+    </div>
+  </nav>
+    </div>
+</section>
+<!-- ---cursor pointer--- -->
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+
+<!-- ---loading screen--- -->
+  <div class="loader">
+    <div class="loading-text">Loading...</div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+<section class="hero-section" id="home" >
+  <div class="hero">
+
+    <div class="hero-content">
+       <div class="hero-text">
+         <h1>Plan Events. Sell Smarter.<br>Connect Every <span style="color: #FF4500;">Vendor</span> .</h1>
+        <p>
+            Eventantik is the all-in-one event platform where organizers
+            thrive, attendees discover, and vendors grow beautifully unified.
+        </p>
+       </div>
+        <div class="hero-buttons">
+            <button class="orange-btn"><a href="./Create.html">Create an Event &nbsp;→</a></button>
+            <button class="purple-btn"><a href="./Create.html">Find an Event&nbsp;→</a></button>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<section class="feature-one">
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-title">Event Management</div>
+      <div class="feature-desc">Create, organize, and manage events effortlessly.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">Ticketing &amp; Sales</div>
+      <div class="feature-desc">Sell tickets securely &amp; generate digital tickets for every attendee.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">Attendee Management</div>
+      <div class="feature-desc">Track registrations, check-ins and engagement in real time.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">Marketing Tools</div>
+      <div class="feature-desc">Promote your events and reach the right audience.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">Event Promotion</div>
+      <div class="feature-desc">Sell tickets securely &amp; generate digital tickets for every attendee.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">Event Promotion</div>
+      <div class="feature-desc">Sell tickets securely &amp; generate digital tickets for every attendee.</div>
+    </div>
+</section>
+
+ <div class="section-header">
+    <h2>What The Platform Does</h2>
+  </div>
+ 
+  <!-- MAIN SECTION -->
+  <div class="platform-section">
+    <h3>Everything You Need to Run &amp; Attend Events Seamlessly</h3>
+ 
+    <div class="platform-grid">
+ 
+      <!-- Images -->
+      <div class="image-col">
+        <div class="img-card">
+          <img
+            src="Image Ph.png"
+            alt="Photographer at a vibrant market event"
+          />
+        </div>
+      </div>
+ 
+      <!-- Feature cards -->
+      <div class="features-col">
+ 
+        <div class="feature-card" id="card-1">
+          <button class="feature-btn" aria-expanded="false" aria-controls="body-1" onclick="toggleCard('card-1'); openModal('event-creation')">
+            <h4>Event Creation &amp; Management</h4>
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="feature-body" id="body-1" role="region">
+            <p>Create, customise and manage events effortlessly — set capacity, ticketing tiers, schedules, and branding all from one dashboard.</p>
+          </div>
+        </div>
+ 
+        <div class="feature-card" id="card-2">
+          <button class="feature-btn" aria-expanded="false" aria-controls="body-2" onclick="toggleCard('card-2'); openModal('qr-ticketing')">
+            <h4>QR Code Ticketing System</h4>
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="feature-body" id="body-2" role="region">
+            <p>Generate secure, unique QR codes for every ticket. Scan at entry for instant, fraud-resistant check-ins — no queues, no paper.</p>
+          </div>
+        </div>
+ 
+        <div class="feature-card" id="card-3">
+          <button class="feature-btn" aria-expanded="false" aria-controls="body-3" onclick="toggleCard('card-3'); openModal('vendor-marketplace')">
+            <h4>Vendor Marketplace Integration</h4>
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="feature-body" id="body-3" role="region">
+            <p>Browse and hire vetted vendors — caterers, photographers, decorators and more — directly within the platform. Reviews included.</p>
+          </div>
+        </div>
+ 
+        <div class="feature-card" id="card-4">
+          <button class="feature-btn" aria-expanded="false" aria-controls="body-4" onclick="toggleCard('card-4'); openModal('attendee-tracking')">
+            <h4>Real-Time Attendee Tracking</h4>
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="feature-body" id="body-4" role="region">
+            <p>Monitor registrations, live attendance counts and ticket sales as they happen. Live dashboards keep you in control throughout.</p>
+          </div>
+        </div>
+ 
+        <div class="feature-card" id="card-5">
+          <button class="feature-btn" aria-expanded="false" aria-controls="body-5" onclick="toggleCard('card-5'); openModal('event-discovery')">
+            <h4>Event Discovery</h4>
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="feature-body" id="body-5" role="region">
+            <p>Attendees discover personalised events near them via smart filters, categories, and a map-based explorer. More eyes on your event.</p>
+          </div>
+        </div>
+ 
+      </div>
+    </div>
+  </div>
+ 
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-icon" id="modal-icon">🎉</span>
+        <h3 id="modal-title">Feature</h3>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-desc"></p>
+        <button class="modal-cta" id="modal-cta-btn">Get Started</button>
+      </div>
+    </div>
+  </div>
+  
+  <section class="works">
+    <div class="works-col">
+      <h4>HOW IT WORKS:<br>SIMPLEFAST & EFFECTIVE</h4>
+    </div>
+    <div class="work-img">
+      <img src="19198376 3.png">
+    </div>
+  </section>
+
+<div class="section">
+  <div class="badge">Who Is Evemantik For?</div>
+
+  <div class="cards">
+    
+    
+    
+  </div>
+
+  <div class="columns">
+    <div class="column">
+      <div class="card-img">
+      <img src="organizer.jpg" alt="Event Organizer">
+    </div>
+      <h3>Event Organizer</h3>
+      <ul>
+        <li><span class="check">✓</span> Create, organize, and manage</li>
+        <li><span class="check">✓</span> Generate QR-Code Ticket</li>
+        <li><span class="check">✓</span> Track attendance & Ticket Sales</li>
+        <li><span class="check">✓</span> Discover & Hire Vendors</li>
+      </ul>
+    </div>
+
+    <div class="column">
+      <div class="card-img">
+      <img src="attendee.jpg" alt="Event Attendee">
+    </div>
+      <h3>Event Attendee</h3>
+      <ul>
+        <li><span class="check">✓</span> Discover existing events</li>
+        <li><span class="check">✓</span> Register or Purchase tickets online</li>
+        <li><span class="check">✓</span> Receive e-ticket instantly</li>
+        <li><span class="check">✓</span> Save and manage ticket in one place.</li>
+      </ul>
+    </div>
+
+    <div class="column">
+      <div class="card-img">
+      <img src="vendor.jpg" alt="Event Vendors">
+    </div>
+      <h3>Event Vendors</h3>
+      <ul>
+        <li><span class="check">✓</span> Showcase services and product</li>
+        <li><span class="check">✓</span> Get hired for events</li>
+        <li><span class="check">✓</span> Connect with events organizer</li>
+        <li><span class="check">✓</span> Reach more customers & Grow Business</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<section class="key-section">
+  <div class="key-header">
+    KEY FEATURES<br>
+   <h2 style="color: #FF4500; padding-top: 10px">EVERY TOOL YOU NEED, NOTHING YOU DON'T</h2>
+   <p style=" padding-top: 10px;">From the first ticket you sold to the last vendor paid - Evemantik 
+    connects every moving <br>piece of your events into one seamless experince.</p>
+  </div>
+
+  <div class="key-cards">
+    <div class="key-card">
+      <i  class="fa-solid fa-qrcode">Ticketing</i>
+      <h3>SCANNABLE QR TICKETING</h3>
+      <p>Every ticket comes with a unique, encrypted QR code that’s fraud proof and scans instantly at the gate.</p>
+    </div>
+
+    <div class="key-card">
+      <i  class="fa-regular fa-magnifying-glass">DISCOVRY</i>
+      <h3>INTELLIGENT EVENT DISCOVRY</h3>
+      <p>Location -aware search that surfaces events tailored to your interest and schedules.</p>
+    </div>
+
+    <div class="key-card">
+      <i>ENGAGMENT</i>
+      <h3>FOOTPRINT TRACKING</h3>
+      <p>Monitor attendee journeys and event reach with precise, actionable engagement data.</p>
+    </div>
+
+    <div class="key-card">
+      <i>MARKET PLACE</i>
+      <h3>CURATED VENDOR MARKETPLACE</h3>
+      <p>Browse and book from a verified pool of event service providers, all in one place.</p>
+    </div>
+
+    <div class="key-card">
+      <i>ANALYTICS</i>
+      <h3>COMMAND CENTER DASHBOARD</h3>
+      <p>A beautifully designed control panel giving you live insight into every metric that matters.</p>
+    </div>
+
+    <div class="key-card">
+      <i>ONBOARDING</i>
+      <h3>ZERO-FRICTION REGISTRATION</h3>
+      <p>Attendees go from landing page to registered in under 60 seconds, No friction, no drop-off..</p>
+    </div>
+  </div>
+</section>
+
+<div class="vendor-MP" style="margin-top: 10px;">
+  <p style="padding: 40px; text-align: center; background-color: #1A0033; color: white;">VENDOR MARKETPLACE</p>
+  <img src="Picture Vendor Marketplace.png" style="width: 100%;">
+  <h3 style="text-align: center; padding-top: 30px; background-color: #1A0033; color: white; padding-bottom: 20px;">THE PEOPLE WHO MAKE EVENTS EXTRAORDINARY</h3>
+  <p style="background-color: #1A0033; color: white; text-align: center; padding-bottom: 20px;">Tap into a growing network of professionals ready to bring your event vision to life</p>
+</div>
+
+<div class="short-col">
+  <div class="short-list">
+    <p>Food & Catering</p>
+    <p>Sound & Djs</p>
+    <p>Photography</p>
+    <p>Decor & Styling</p>
+    <p>Security</p>
+    <p>Mcs & Entertainment</p>
+  </div>
+
+  <div class="search">
+    <i></i>
+    <input type="search" name="search" placeholder="...search for trusted vendors around you">
+    <button>Find Vendor</button>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION
+════════════════════════════════════════════════ -->
+<section class="trust" aria-labelledby="trust-heading">
+ 
+  <div class="trust__head">
+    <h2 class="trust__title" id="trust-heading">
+      Built On Trust Standards<br>That Set Us Apart
+    </h2>
+    <p class="trust__sub">
+      Tap into a growing network of professionals ready to bring your event vision to life.
+    </p>
+  </div>
+ 
+  <div class="trust__grid">
+ 
+    <!-- VERIFIED -->
+    <article class="card" tabindex="0"
+      data-title="Verified Vendors"
+      data-icon="shield"
+      data-desc="Every vendor on Evemantik passes a rigorous multi-step onboarding review — identity checks, portfolio validation, and reference verification — before going live on the platform. You hire with confidence, every time."
+      data-cta="Browse Verified Vendors">
+      <span class="card__badge">Verified</span>
+      <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1zm-1 14l-4-4 1.41-1.41L11 12.17l6.59-6.59L19 7l-8 8z"/>
+      </svg>
+      <h3 class="card__title">Verified Vendors</h3>
+      <p class="card__desc">Every vendor completes a rigorous onboarding review before going live on the platform.</p>
+      <button class="card__btn" aria-label="Learn more about Verified Vendors">Learn More</button>
+    </article>
+ 
+    <!-- TRUSTED -->
+    <article class="card" tabindex="0"
+      data-title="Ratings &amp; Reviews"
+      data-icon="star"
+      data-desc="Real feedback from verified event organizers — not bots, not fake reviews. Every rating is tied to a confirmed booking, so you can make informed hiring decisions backed by honest experiences from people just like you."
+      data-cta="See Top-Rated Vendors">
+      <span class="card__badge">Trusted</span>
+      <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+      </svg>
+      <h3 class="card__title">Ratings &amp; Reviews</h3>
+      <p class="card__desc">Real feedback from real organizers. Make informed booking decisions every time.</p>
+      <button class="card__btn" aria-label="Learn more about Ratings and Reviews">Learn More</button>
+    </article>
+ 
+    <!-- INSIGHT -->
+    <article class="card" tabindex="0"
+      data-title="Post-Event Feedback"
+      data-icon="chat"
+      data-desc="After every event, attendees receive a structured feedback form automatically. Responses are compiled into actionable insights on your dashboard — so each event you run is measurably better than the last."
+      data-cta="See How Feedback Works">
+      <span class="card__badge">Insight</span>
+      <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+      </svg>
+      <h3 class="card__title">Post-Event Feedback</h3>
+      <p class="card__desc">Collect structured attendee feedback to continuously improve your next event.</p>
+      <button class="card__btn" aria-label="Learn more about Post-Event Feedback">Learn More</button>
+    </article>
+ 
+    <!-- ASSURED -->
+    <article class="card" tabindex="0"
+      data-title="Quality Assurance"
+      data-icon="trophy"
+      data-desc="Evemantik runs ongoing monitoring of all active vendors — including periodic re-verification and response-rate tracking. Any vendor that drops below our quality threshold is flagged and reviewed before accepting new bookings."
+      data-cta="View Our Standards">
+      <span class="card__badge">Assured</span>
+      <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+      </svg>
+      <h3 class="card__title">Quality Assurance</h3>
+      <p class="card__desc">Ongoing monitoring ensures every vendor consistently delivers excellence.</p>
+      <button class="card__btn" aria-label="Learn more about Quality Assurance">Learn More</button>
+    </article>
+ 
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     MODAL
+════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalBox">
+    <div class="modal__head">
+      <div class="modal__head-left">
+        <svg class="modal__head-icon" id="modalIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"></svg>
+        <h3 class="modal__title" id="modalTitle">Feature</h3>
+      </div>
+      <button class="modal__close" id="modalClose" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+    <div class="modal__foot">
+      <button class="modal__dismiss" id="modalDismiss">Close</button>
+      <button class="modal__cta" id="modalCta">Get Started</button>
+    </div>
+  </div>
+</div>
+
+
+
+ <div class="container-2">
+        <div class="eyebrow">Your next events start here</div>
+        <h1>Stop settling for ordinary. Build events <span>worth talking about</span></h1>
+        <p class="description">Join thousands of organizers, attendees, vendors already doing it better with Evemantik.</p>
+
+        <div class="button-grid">
+            <div class="row">
+                <a href="#" class="btn btn-orange">Create an Event <span class="arrow">→</span></a>
+                <a href="#" class="btn btn-navy">Join as a vendor <span class="arrow">→</span></a>
+                <a href="#" class="btn btn-outline">Explore Events <span class="arrow">→</span></a>
+            </div>
+            <div class="row">
+                <a href="#" class="btn btn-outline">Free to create events <span class="arrow">→</span></a>
+                <a href="#" class="btn btn-outline">Secure & encrypted <span class="arrow">→</span></a>
+                <a href="#" class="btn btn-outline">Up and running in minutes <span class="arrow">→</span></a>
+            </div>
+            <div class="row">
+                <a href="#" class="btn btn-home">Home Page</a>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left -->
+        <div class="footer-left">
+            <h2>Evemantik</h2>
+            <p>
+                Manage events, sell tickets, and connect
+                with trusted vendors all in one place
+            </p>
+
+            <div class="subscribe-box">
+                <input type="email" placeholder="Your Email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+
+        <!-- Center -->
+        <div class="footer-center">
+            <a href="#">Homepage</a>
+            <a href="#">About Us</a>
+            <a href="#">How it works</a>
+        </div>
+
+        <!-- Right -->
+        <div class="footer-right">
+            <a href="#">✕ &nbsp; X (Twitter)</a>
+            <a href="#">🌐 &nbsp; Facebook</a>
+            <a href="#">📷 &nbsp; Instagram</a>
+            <a href="#">💼 &nbsp; LinkedIn</a>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>2026 Evemantik All right reserved</p>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Contact Support</a>
+    </div>
+</footer>
+
+
+ 
+ 
+
+
+<script>
+  //custom cursor
+
+const dot  = document.getElementById('cdot');
+const ring = document.getElementById('cring');
+
+let ringX = 0, ringY = 0;
+let mouseX = 0, mouseY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  // Dot follows instantly
+  dot.style.left = mouseX + 'px';
+  dot.style.top  = mouseY + 'px';
+});
+
+// Ring follows smoothly with lerp
+function animate() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top  = ringY + 'px';
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Expand ring on hover
+document.querySelectorAll('a, button, .btn, .card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width  = '56px';
+    ring.style.height = '56px';
+    ring.style.background = 'rgba(255,0,79,0.12)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width  = '36px';
+    ring.style.height = '36px';
+    ring.style.background = 'transparent';
+  });
+});
+
+
+
+
+
+function showSidebar(){
+  const sidebar = document.querySelector('.nav-mobile')
+  sidebar.style.display = 'flex'
+}
+
+
+function hideSidebar(){
+  const sidebar = document.querySelector('.nav-mobile')
+  sidebar.style.display = 'none'
+}
+
+
+
+//loader screen
+function initLoader() {
+    const loader = document.querySelector(".loader");
+    const loadingText = document.querySelector(".loading-text");
+    const loaderProgress = document.querySelector(".loader-progress");
+
+    // Create timeline
+    const tl = gsap.timeline();
+
+    tl.to(loadingText, {
+        opacity: 1,
+        duration: 0.5
+    })
+
+    .to(loaderProgress, {
+        width: "100%",
+        duration: 2.5,
+        ease: "power2.inOut"
+    })
+
+    .to(loader, {
+        opacity: 0,
+        duration: 1,
+        ease: "power2.inOut",
+        onComplete: () => {
+            loader.style.display = "none";
+        }
+    });
+}
+
+// Run loader when page loads
+window.addEventListener("load", initLoader);
+
+
+
+ const features = {
+      'event-creation': {
+        icon: '🗓️',
+        title: 'Event Creation & Management',
+        desc: 'Build your event in minutes. Set ticket tiers, upload a cover photo, configure capacity limits, schedule sessions, and publish — all from a single, clean dashboard. Edits sync instantly across all attendee-facing pages.',
+        cta: 'Create Your First Event'
+      },
+      'qr-ticketing': {
+        icon: '📲',
+        title: 'QR Code Ticketing System',
+        desc: 'Each ticket gets a cryptographically signed QR code that can only be validated once. Your check-in team scans with any smartphone — no expensive hardware needed. Invalid or duplicate tickets are flagged immediately.',
+        cta: 'Set Up Ticketing'
+      },
+      'vendor-marketplace': {
+        icon: '🛒',
+        title: 'Vendor Marketplace Integration',
+        desc: 'Search hundreds of trusted vendors by category, location, and budget. Read verified reviews, view portfolios, and send hire requests directly on the platform. No back-and-forth emails, no unknown quantities.',
+        cta: 'Browse Vendors'
+      },
+      'attendee-tracking': {
+        icon: '📊',
+        title: 'Real-Time Attendee Tracking',
+        desc: 'Your event\'s live dashboard shows registrations, check-in counts, and revenue as they update. Export attendance reports, identify no-shows, and send targeted follow-ups — everything from one screen.',
+        cta: 'View Dashboard Demo'
+      },
+      'event-discovery': {
+        icon: '🔍',
+        title: 'Event Discovery',
+        desc: 'Attendees browse a curated feed of local events filtered by interest, date, and distance. Your event is surfaced to the right audience automatically, boosting registrations without extra marketing spend.',
+        cta: 'See How Discovery Works'
+      }
+    };
+ 
+    let currentOpen = null;
+ 
+    function toggleCard(id) {
+      const card = document.getElementById(id);
+      const btn  = card.querySelector('.feature-btn');
+      const isActive = card.classList.contains('active');
+ 
+      // Close all
+      document.querySelectorAll('.feature-card').forEach(c => {
+        c.classList.remove('active');
+        c.querySelector('.feature-btn').setAttribute('aria-expanded', 'false');
+      });
+ 
+      if (!isActive) {
+        card.classList.add('active');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+ 
+    function openModal(key) {
+      const f = features[key];
+      if (!f) return;
+      document.getElementById('modal-icon').textContent  = f.icon;
+      document.getElementById('modal-title').textContent = f.title;
+      document.getElementById('modal-desc').textContent  = f.desc;
+      document.getElementById('modal-cta-btn').textContent = f.cta;
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+ 
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+ 
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeModal();
+    }
+ 
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    
+/* ── SVG PATHS ── */
+  const svgPaths = {
+    shield: 'M12 1L3 5v6c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V5L12 1zm-1 14l-4-4 1.41-1.41L11 12.17l6.59-6.59L19 7l-8 8z',
+    star:   'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
+    chat:   'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z',
+    trophy: 'M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z'
+  };
+ 
+  /* ── ELEMENTS ── */
+  const overlay     = document.getElementById('modalOverlay');
+  const modalIcon   = document.getElementById('modalIcon');
+  const modalTitle  = document.getElementById('modalTitle');
+  const modalBody   = document.getElementById('modalBody');
+  const modalCta    = document.getElementById('modalCta');
+  const modalClose  = document.getElementById('modalClose');
+  const modalDismiss= document.getElementById('modalDismiss');
+ 
+  let lastFocused = null;
+ 
+  /* ── OPEN ── */
+  function openModal(card) {
+    lastFocused = document.activeElement;
+ 
+    const iconKey = card.dataset.icon;
+    modalIcon.innerHTML = `<path d="${svgPaths[iconKey] || ''}"/>`;
+    modalTitle.textContent = card.dataset.title;
+    modalBody.textContent  = card.dataset.desc;
+    modalCta.textContent   = card.dataset.cta;
+ 
+    overlay.classList.add('is-open');
+    overlay.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden';
+ 
+    // Focus the close button
+    setTimeout(() => modalClose.focus(), 50);
+  }
+ 
+  /* ── CLOSE ── */
+  function closeModal() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+ 
+  /* ── CARD CLICKS ── */
+  document.querySelectorAll('.card').forEach(card => {
+    // Click anywhere on card
+    card.addEventListener('click', () => openModal(card));
+ 
+    // Keyboard: Enter or Space
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(card);
+      }
+    });
+  });
+ 
+  /* ── CLOSE TRIGGERS ── */
+  modalClose.addEventListener('click', closeModal);
+  modalDismiss.addEventListener('click', closeModal);
+ 
+  // Click outside modal box
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
+ 
+  // Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+  });
+ 
+  /* ── MODAL CTA ── */
+  modalCta.addEventListener('click', () => {
+    closeModal();
+    // Swap for real navigation when ready:
+    // window.location.href = '/vendors';
+    setTimeout(() => alert(`Taking you to: ${modalCta.textContent}`), 300);
+  });
+ 
+  /* ── FOCUS TRAP (tab cycles within modal) ── */
+  document.getElementById('modalBox').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const focusable = Array.from(
+      document.getElementById('modalBox').querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      )
+    );
+    const first = focusable[0];
+    const last  = focusable[focusable.length - 1];
+ 
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+    } else {
+      if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+    }
+  });
+    
+</script>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+</body>
+</html>

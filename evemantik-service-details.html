@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Evemantik — Service Details</title>
+<style>
+:root{
+  --purple:#1b0738;--accent:#7c3aed;--orange:#ff5a1f;--red:#ef2d2d;
+  --green:#16a34a;--blue:#2563eb;
+  --bg:#fafafa;--card:#fff;--ink:#0b0b16;--muted:#6b7280;--line:#ececf0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:1280px;margin:0 auto}
+
+/* Topbar */
+.top{display:flex;align-items:center;gap:14px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font-weight:800;font-size:22px}
+.brand .e{background:linear-gradient(180deg,#ff5a1f,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-title{margin-left:40px;min-width:0;flex:1}
+.h-title h1{margin:0;font-size:18px}
+.h-title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.search{flex:0 1 280px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:999px;background:#f6f5fb;font-size:13.5px;outline:none}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9ca3af}
+.bell{width:38px;height:38px;border-radius:50%;background:#f1f0f7;display:grid;place-items:center;position:relative}
+.bell::after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--orange);border-radius:50%;border:2px solid #fff}
+.userchip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.av{width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+
+/* Hero gallery */
+.gallery{position:relative;width:100%;height:420px;overflow:hidden;background:#eee}
+.slides{display:flex;height:100%;transition:transform .35s ease}
+.slides .slide{flex:0 0 100%;height:100%;background-size:cover;background-position:center}
+.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.dots i{width:32px;height:6px;border-radius:999px;background:rgba(255,255,255,.55);cursor:pointer;border:0;padding:0}
+.dots i.on{background:#fff}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;font-size:18px;z-index:2}
+.gnav.l{left:18px} .gnav.r{right:18px}
+
+/* Body */
+.body{display:grid;grid-template-columns:1fr 360px;gap:22px;padding:22px 28px 40px}
+
+.tag{display:inline-block;background:#f1f0f7;color:#374151;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+h2.title{margin:10px 0 8px;font-size:24px}
+.rate{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
+.stars{color:var(--orange);letter-spacing:2px;font-size:14px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.card h3{margin:0 0 12px;font-size:14.5px;color:#374151}
+.vendor{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.vendor .left{display:flex;align-items:center;gap:12px}
+.v-av{width:44px;height:44px;border-radius:50%;background:#0b0b16;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.v-name{display:flex;align-items:center;gap:8px;font-weight:700}
+.v-verified{font-size:11px;color:var(--blue);background:#eff6ff;border:1px solid #d6e7fb;border-radius:999px;padding:2px 8px;font-weight:600}
+.v-meta{color:var(--muted);font-size:12.5px;margin-top:3px}
+.msg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 16px;background:#fff;font-weight:600;font-size:13.5px}
+
+.card h4{margin:0 0 10px;font-size:16px}
+.about{color:#374151;line-height:1.6;font-size:14px;white-space:pre-line}
+
+.rv-head{display:flex;align-items:center;gap:8px;margin:24px 0 12px;font-size:16px;font-weight:700}
+.rv-head svg{color:var(--orange)}
+.review{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.review .rh{display:flex;align-items:center;gap:10px}
+.review .who{font-weight:700;font-size:14px}
+.review .when{color:var(--muted);font-size:12.5px;margin-left:auto}
+.review .body{color:#374151;line-height:1.55;font-size:13.5px;margin-top:8px}
+
+/* Right column */
+.book{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.book .price{font-size:28px;font-weight:800}
+.book .price-sub{color:var(--muted);font-size:13px;margin-top:4px}
+.book ul{list-style:none;padding:0;margin:16px 0 18px}
+.book ul li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#374151;padding:6px 0}
+.book .b{display:block;width:100%;border-radius:12px;padding:14px;font-weight:700;font-size:14.5px;margin-bottom:10px}
+.b-req{background:var(--purple);color:#fff}
+.b-con{background:var(--red);color:#fff}
+.book .note{text-align:center;color:var(--muted);font-size:12px;margin-top:4px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#0b0b16;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:16px;width:100%;max-width:440px;padding:22px}
+.modal h3{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;outline:none;background:#fafafa}
+.field textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.actions button{padding:10px 16px;border-radius:10px;font-weight:600;font-size:13.5px}
+.actions .cancel{background:#f1f0f7;color:#0b0b16}
+.actions .ok{background:var(--purple);color:#fff}
+
+/* Responsive */
+@media (max-width:900px){
+  .top{padding:14px 16px;flex-wrap:wrap}
+  .h-title{margin-left:0;width:100%;order:3}
+  .search{display:none}
+  .body{grid-template-columns:1fr;padding:18px}
+  .gallery{height:240px}
+  .book{position:static}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><span class="e">E</span>vemantik</div>
+  <div class="h-title">
+    <h1>Service Details</h1>
+    <p>View vendor service information</p>
+  </div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input placeholder="Search events, people..." />
+  </div>
+  <button class="bell" onclick="toast('No new notifications')">🔔</button>
+  <button class="userchip"><span class="av">AO</span><span>Alex ▾</span></button>
+</div>
+
+<div class="wrap">
+  <!-- Gallery -->
+  <div class="gallery">
+    <div class="slides" id="slides">
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80')"></div>
+    </div>
+    <button class="gnav l" onclick="slide(-1)">‹</button>
+    <button class="gnav r" onclick="slide(1)">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="body">
+    <!-- Main column -->
+    <div>
+      <span class="tag">Photography &amp; Video</span>
+      <h2 class="title">Event Photography &amp; Video</h2>
+      <div class="rate">
+        <span class="stars">★★★★★</span><strong style="color:#0b0b16">4.8</strong><span>(41 reviews)</span>
+      </div>
+
+      <div class="card">
+        <h3>Vendor</h3>
+        <div class="vendor">
+          <div class="left">
+            <div class="v-av">BL</div>
+            <div>
+              <div class="v-name">Bright Lens Photography <span class="v-verified">✓ VERIFIED</span></div>
+              <div class="v-meta">📍 Victoria Island, Lagos · Since 2022</div>
+            </div>
+          </div>
+          <button class="msg" onclick="openMsg()">💬 Message</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>About This Service</h4>
+        <p class="about">Full-day event photography and videography coverage. We capture every moment of your special day from setup to final goodbye. Our team of professional photographers and videographers use state-of-the-art equipment to deliver stunning visuals.
+
+Package includes:
+• Full-day coverage (up to 12 hours)
+• 2 photographers + 1 videographer
+• Edited photo gallery (300+ images) within 48 hours
+• 3–5 minute highlight reel
+• Raw footage on request
+• Online gallery for easy sharing and download</p>
+      </div>
+
+      <div class="rv-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88L2 9.27l6.91-1.01z"/></svg>
+        Reviews (3)
+      </div>
+
+      <div id="reviews"></div>
+    </div>
+
+    <!-- Booking card -->
+    <aside>
+      <div class="book">
+        <div class="price">₦80,000</div>
+        <div class="price-sub">per event · negotiable for large events</div>
+        <ul>
+          <li><span style="color:var(--green)">✓</span> 48h photo delivery guarantee</li>
+          <li><span style="color:var(--accent)">🛡</span> Secure payment via Evemantik</li>
+          <li><span style="color:var(--accent)">📅</span> Free date consultation</li>
+        </ul>
+        <button class="b b-req" onclick="openReq()">Request Service</button>
+        <button class="b b-con" onclick="openMsg()">Contact Vendor</button>
+        <div class="note">No payment charged until booking is confirmed</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Request modal -->
+<div class="modal" id="reqModal">
+  <div class="box">
+    <h3>Request Service</h3>
+    <p>Send your event details to Bright Lens Photography.</p>
+    <div class="field"><label>Event date</label><input type="date" id="rDate" /></div>
+    <div class="field"><label>Event type</label><input id="rType" placeholder="Wedding, Conference..." /></div>
+    <div class="field"><label>Message (optional)</label><textarea id="rMsg" placeholder="Tell the vendor about your event..."></textarea></div>
+    <div class="actions">
+      <button class="cancel" onclick="closeModal('reqModal')">Cancel</button>
+      <button class="ok" onclick="submitReq()">Send Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message modal -->
+<div class="modal" id="msgModal">
+  <div class="box">
+    <h3>Message Vendor</h3>
+    <p>Start a conversation with Bright Lens Photography.</p>
+    <div class="field"><label>Message</label><textarea id="mBody" placeholder="Hi, I'd like to ask about..."></textarea></div>
+    <div class="actions">
+      <button class="cancel" onclick="closeModal('msgModal')">Cancel</button>
+      <button class="ok" onclick="submitMsg()">Send</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Gallery */
+let cur=0;
+const slides=document.getElementById('slides');
+const total=slides.children.length;
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<total;i++){
+  const b=document.createElement('button');
+  b.onclick=()=>go(i);
+  dotsEl.appendChild(b);
+}
+function go(i){ cur=(i+total)%total; slides.style.transform=`translateX(-${cur*100}%)`;
+  [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===cur)); }
+function slide(d){ go(cur+d); }
+go(0);
+setInterval(()=>slide(1),6000);
+
+/* Reviews */
+const reviews=[
+  {who:'Adaeze Ibe',when:'May 2026',stars:5,body:'Absolutely stunning photos! The team was professional, unobtrusive and captured every emotion beautifully. The delivery was also super fast — got our gallery within 36 hours.'},
+  {who:'Emeka Chukwu',when:'April, 2026',stars:5,body:'Bright Lens covered our product launch event. The highlight reel was cinematic quality. Every speaker, every reaction, every moment. Highly recommend for corporate events.'},
+  {who:'Kemi Adeyemi',when:'Mar, 2026',stars:5,body:'Great service overall, photos were excellent. The only minor issue was they arrived 15 minutes late but made up for it by staying an extra hour. Would book again.'}
+];
+document.getElementById('reviews').innerHTML=reviews.map(r=>{
+  const init=r.who.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  return `<div class="review">
+    <div class="rh">
+      <div class="v-av" style="width:36px;height:36px;font-size:12px">${init}</div>
+      <div>
+        <div class="who">${r.who}</div>
+        <div class="stars">${'★'.repeat(r.stars)}</div>
+      </div>
+      <span class="when">${r.when}</span>
+    </div>
+    <div class="body">${r.body}</div>
+  </div>`;
+}).join('');
+
+/* Modals */
+function openReq(){ document.getElementById('reqModal').classList.add('show'); }
+function openMsg(){ document.getElementById('msgModal').classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('show'); }));
+
+function submitReq(){
+  const d=document.getElementById('rDate').value, t=document.getElementById('rType').value.trim();
+  if(!d||!t){ toast('Please add date and event type'); return; }
+  closeModal('reqModal'); toast('Request sent to vendor');
+  document.getElementById('rDate').value=''; document.getElementById('rType').value=''; document.getElementById('rMsg').value='';
+}
+function submitMsg(){
+  const m=document.getElementById('mBody').value.trim();
+  if(!m){ toast('Type a message first'); return; }
+  closeModal('msgModal'); toast('Message sent'); document.getElementById('mBody').value='';
+}
+
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show');
+  clearTimeout(window._t); window._t=setTimeout(()=>t.classList.remove('show'),1800); }
+</script>
+</body>
+</html>

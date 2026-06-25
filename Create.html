@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      padding: auto;
+    }
+
+    body {
+    margin: 0;
+    min-height: 100vh;
+    zoom: 0.873;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffffff;
+    overflow-x: hidden;
+    }
+
+    /* ════════════════════════
+       SPLIT LAYOUT
+    ════════════════════════ */
+    .container{
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      background: #ffffff;
+      flex: 0 0 45%;
+      max-width: 45%;
+      position: relative;
+      padding: 32px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Illustration ── */
+    .illustration {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* Floating image chip above the browser window */
+    .float-chip {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 56px;
+      background: #6d63ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(109, 99, 255, 0.4);
+      z-index: 3;
+    }
+
+    .float-chip svg {
+      width: 46px;
+      height: 30px;
+    }
+
+    /* Browser/event window */
+    .browser {
+      margin-top: 56px;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .browser-bar {
+      background: #1a1a2e;
+      height: 28px;
+    }
+
+    .browser-body {
+      padding: 22px;
+    }
+
+    /* "Event" pill heading */
+    .event-pill {
+      background: #6d63ff;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-align: center;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Content grid inside the browser */
+    .browser-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Left card */
+    .grid-card {
+      background: #f1f2fb;
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 140px;
+      position: relative;
+    }
+
+    .grid-line {
+      height: 7px;
+      border-radius: 4px;
+      background: #d5d6f0;
+      margin-bottom: 8px;
+    }
+
+    .grid-line.short {
+      width: 60%;
+    }
+
+    /* small purple squares with bars */
+    .mini-block {
+      width: 34px;
+      height: 34px;
+      background: #6d63ff;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+
+    .mini-block span {
+      width: 18px;
+      height: 2px;
+      background: #fff;
+      border-radius: 1px;
+    }
+
+    /* circular icon target */
+    .target-circle {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #6d63ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto;
+    }
+
+    .target-circle::after {
+      content: '';
+      width: 26px;
+      height: 26px;
+      background: #1a1a2e;
+      border-radius: 4px;
+    }
+
+    /* Right card */
+    .grid-card.right .mini-block {
+      background: #1a1a2e;
+    }
+
+    
+
+    /* ── RIGHT PANEL ── */
+    .right-panel {
+      flex: 1;
+      padding: 50px 7%;
+      overflow-y: auto;
+    }
+
+    .ca-title {
+      font-weight: 900;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .ca-sub {
+      font-size: 1.1rem;
+      color: #1a1a1a;
+      margin-bottom: 28px;
+    }
+
+    .form-label {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Pill inputs */
+    .input-pill {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-pill input {
+      width: 100%;
+      border: 1.5px solid #d1d5db;
+      border-radius: 50px;
+      padding: 15px 50px;
+      font-size: 1rem;
+      color: #1a1a1a;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .input-pill input::placeholder {
+      color: #9ca3af;
+    }
+
+    .input-pill input:focus {
+      outline: none;
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
+    }
+
+    .input-pill .left-icon {
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 1.05rem;
+      pointer-events: none;
+    }
+
+    .input-pill .right-icon {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 1.05rem;
+      pointer-events: none;
+    }
+
+    /* Terms checkbox */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .terms-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #1a1a1a;
+      border-radius: 4px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #1e0a3c;
+    }
+
+    .terms-row label {
+      font-size: 0.95rem;
+      color: #1a1a1a;
+    }
+
+    .terms-row a {
+      color: #1a1a1a;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Sign Up button */
+    .btn-signup {
+      width: 100%;
+      background: #1e0a3c;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 17px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn-signup:hover {
+      background: #c4b3df;
+      color: #000000;
+      transform: translateY(-2px);
+    }
+
+    /* OR divider */
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      color: #6b7280;
+      font-size: 1rem;
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #d1d5db;
+    }
+
+     .back-btn  {
+      margin-top: 10px;
+      background: #f97316;
+      border: none;
+      color: #fff;
+      width: 130px;
+      height: 56px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: background .2s, transform .2s;
+    }
+    .back-btn:hover {
+      background: #ea580c;
+      color: #fff;
+      transform: translateX(-3px);
+    }
+
+    .blob-top-right {
+      position: fixed;
+      top: -180px;
+      right: -100px;
+      width: 340px;
+      height: 340px;
+      background: #fcd5c0;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+}
+
+    /* Google button */
+    .btn-google {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      border-radius: 50px;
+      padding: 15px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn-google:hover {
+      background: #f9fafb;
+      transform: translateY(-2px);
+    }
+
+    .btn-google img {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* Log in link */
+    .login-line {
+      text-align: center;
+      font-size: 1rem;
+      color: #1a1a1a;
+    }
+
+    .login-line a {
+      color: #f97316;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .login-line a:hover {
+      color: #ea580c;
+    }
+
+    .image{
+    width: 100%;
+    margin-top: 150px;
+    margin-left: 30px;
+    margin-bottom: 20px;
+  }
+    /* ── Responsive ── */
+    @media (max-width: 991.98px) {
+      .split-wrap {
+        flex-direction: column;
+      }
+
+      .left-panel { 
+        display: none;
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+        border-right: none;
+        padding: 50px 24px 70px;
+      }
+
+      .right-panel {
+        padding: 50px 6%;
+        z-index: 1;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .input-pill input {
+        padding: 14px 44px;
+        font-size: 0.92rem;
+      }
+
+      .left-icon,
+      .right-icon {
+        font-size: 0.95rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob-top-right"></div>
+  <div class="container">
+
+    <!-- ══════════ LEFT PANEL ══════════ -->
+   
+      <a href="./login-page.html">
+       <button class="back-btn" type="button">
+        <i class="bi bi-arrow-left"></i>
+      </button>
+      </a>
+
+    <div class="left-panel">
+      <div class="illustration">
+        <div >
+          <img class="image" src="./auth-illustration.png">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════ RIGHT PANEL ══════════ -->
+    <div class="right-panel">
+
+      <h1 class="ca-title">Create Account</h1>
+      <p class="ca-sub">Sign Up to get started</p>
+
+      <!-- First & Last Name row -->
+      <div class="row">
+        <div class="col-md-6">
+          <label class="form-label" for="fname">First Name</label>
+          <div class="input-pill">
+            <i class="bi bi-person left-icon"></i>
+            <input type="text" id="fname" placeholder="Enter your first name" required/>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="lname">Last Name</label>
+          <div class="input-pill">
+            <i class="bi bi-person left-icon"></i>
+            <input type="text" id="lname" placeholder="Enter your last name" required/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <label class="form-label" for="password">Password</label>
+      <div class="input-pill">
+        <i class="bi bi-lock-fill left-icon"></i>
+        <input type="password" id="password" placeholder="Enter your password"required />
+        <i class="bi bi-eye-slash right-icon"></i>
+      </div>
+
+      <!-- Confirm Password -->
+      <label class="form-label" for="confirmPassword">Password</label>
+      <div class="input-pill">
+        <i class="bi bi-lock-fill left-icon"></i>
+        <input type="password" id="confirmPassword" placeholder="Confirm your password"required />
+        <i class="bi bi-eye-slash right-icon"></i>
+      </div>
+
+      <!-- Email -->
+      <label class="form-label" for="email">Email</label>
+      <div class="input-pill">
+        <i class="bi bi-envelope left-icon"></i>
+        <input type="email" id="email" placeholder="Enter your email" required/>
+      </div>
+
+      <!-- Terms checkbox -->
+      <div class="terms-row">
+        <input type="checkbox" id="terms" />
+        <label for="terms">
+          I agree to the <a href="./terms.html">Terms of Service</a> and <a href="./policy.html">Privacy Policy</a>.
+        </label>
+      </div>
+
+      <!-- Sign Up Button -->
+    <a href="./new.html">
+       <button class="btn-signup">Sign Up</button>
+    </a>
+
+      <!-- OR divider -->
+      <div class="or-divider">Or</div>
+
+      <!-- Google Sign-in -->
+     <a href="google.com" style="text-decoration: none;"> 
+       <button class="btn-google" >
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google logo" />
+        Sign in with Google
+      </button>
+     </a>
+
+      <!-- Log in link -->
+      <p class="login-line">Already have an account? <a href="./login-page.html">Log In</a></p>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

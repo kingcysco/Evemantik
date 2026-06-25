@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Details | Evemantik</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #fff; color: #1a1a1a; }
+    :root {
+      --purple: #1e0a3c;
+      --orange: #f97316;
+      --grey: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    /* ════════════════════════ LAYOUT ════════════════════════ */
+    .app { display: flex; min-height: 100vh; }
+
+    /* ════════════════════════ SIDEBAR ════════════════════════ */
+    .sidebar {
+      width: 240px; flex-shrink: 0;
+      background: #fff; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      height: 100vh; position: sticky; top: 0; overflow-y: auto;
+    }
+    .sidebar-logo { padding: 18px 20px; display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 36px; height: 36px; background: var(--purple);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1rem;
+    }
+    .sidebar-section { padding: 0 14px; }
+    .sidebar-label {
+      font-size: 0.68rem; font-weight: 800; color: #9ca3af;
+      letter-spacing: 1.5px; margin: 16px 0 6px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pro-badge {
+      background: var(--orange); color: #fff;
+      font-size: 0.6rem; font-weight: 800;
+      padding: 2px 6px; border-radius: 4px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 9px 12px; border-radius: 10px;
+      color: #374151; font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; margin-bottom: 1px;
+      transition: background .15s, color .15s;
+      cursor: pointer; border: none; background: none; width: 100%; text-align: left;
+    }
+    .nav-item i { font-size: 1rem; width: 18px; text-align: center; color: #6b7280; }
+    .nav-item:hover { background: #f3f4f6; color: #1a1a1a; }
+    .nav-item:hover i { color: #1a1a1a; }
+    .nav-item.active { background: var(--purple); color: #fff; }
+    .nav-item.active i { color: #fff; }
+
+    .sidebar-footer {
+      margin-top: auto; padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .avatar-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--purple); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.74rem; font-weight: 800; flex-shrink: 0;
+    }
+    .sidebar-footer .role { font-size: 0.82rem; color: #6b7280; }
+
+    /* ════════════════════════ MAIN ════════════════════════ */
+    .main { flex: 1; min-width: 0; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .topbar h1 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+    .topbar .sub { font-size: 0.82rem; color: var(--grey); margin: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .search-wrap { position: relative; }
+    .search-wrap input {
+      background: #f3f4f6; border: none; border-radius: 10px;
+      padding: 8px 14px 8px 36px; font-size: 0.83rem; width: 200px;
+    }
+    .search-wrap input:focus { outline: 2px solid var(--purple); }
+    .search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; }
+    .icon-btn {
+      width: 36px; height: 36px; background: #f3f4f6; border: none;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      position: relative; cursor: pointer; font-size: 0.95rem; color: #374151;
+      transition: background .15s;
+    }
+    .icon-btn:hover { background: #e5e7eb; }
+    .icon-btn .dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 7px; height: 7px; background: var(--orange);
+      border-radius: 50%; border: 1.5px solid #fff;
+    }
+    .user-chip {
+      display: flex; align-items: center; gap: 7px;
+      background: #f3f4f6; border-radius: 10px; padding: 5px 10px;
+      cursor: pointer; font-size: 0.83rem; font-weight: 700;
+      border: none; transition: background .15s;
+    }
+    .user-chip:hover { background: #e5e7eb; }
+    .user-chip .avatar-circle { width: 24px; height: 24px; font-size: 0.6rem; }
+
+    /* ════════════════════════ HERO ════════════════════════ */
+    .hero-wrap { position: relative; height: 300px; overflow: hidden; }
+    .hero-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.65); display: block;
+    }
+    /* Dark gradient at bottom for text readability */
+    .hero-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.65) 100%);
+    }
+
+    /* Hero top controls */
+    .hero-controls {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 2;
+    }
+    .btn-back {
+      background: rgba(0,0,0,0.45); border: none; border-radius: 50px;
+      color: #fff; padding: 7px 16px; font-size: 0.82rem; font-weight: 700;
+      display: flex; align-items: center; gap: 7px; backdrop-filter: blur(6px);
+      cursor: pointer; transition: background .15s;
+    }
+    .btn-back:hover { background: rgba(0,0,0,0.6); }
+    .hero-ctrl-right { display: flex; gap: 8px; }
+    .ctrl-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);
+      border: none; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; cursor: pointer; transition: background .15s;
+    }
+    .ctrl-btn:hover { background: rgba(0,0,0,0.65); }
+    .ctrl-btn.saved { color: #f97316; }
+
+    /* Hero info overlay */
+    .hero-info {
+      position: absolute; bottom: 18px; left: 20px; z-index: 2;
+    }
+    .cat-badge {
+      display: inline-block; background: #7c3aed; color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 12px;
+      border-radius: 50px; margin-bottom: 8px;
+    }
+    .hero-title { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .hero-rating { display: flex; align-items: center; gap: 6px; color: #fff; font-size: 0.85rem; font-weight: 600; }
+    .hero-rating i { color: #facc15; }
+
+    /* ════════════════════════ CONTENT GRID ════════════════════════ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      padding: 24px 28px;
+      align-items: start;
+    }
+
+    /* ── Info panels ── */
+    .info-panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 6px 0;
+    }
+    .info-row + .info-row { border-top: 1px solid #f3f4f6; margin-top: 10px; padding-top: 14px; }
+    .info-icon {
+      width: 40px; height: 40px; background: #f3f4f6;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: #6b7280; font-size: 1rem; flex-shrink: 0;
+    }
+    .info-label { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
+    .info-sub { font-size: 0.82rem; color: var(--grey); }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: var(--purple); font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; margin-top: 4px;
+    }
+    .map-link:hover { text-decoration: underline; }
+
+    /* ── Organizer panel ── */
+    .org-row {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .org-avatar {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--purple); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .org-name { font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; gap: 7px; }
+    .verified-badge {
+      background: #dbeafe; color: #2563eb;
+      font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+    }
+    .org-followers { font-size: 0.8rem; color: var(--grey); margin-top: 2px; }
+    .btn-follow {
+      margin-left: auto; background: #f3f4f6; border: none;
+      border-radius: 10px; padding: 8px 18px;
+      font-size: 0.84rem; font-weight: 700; color: #374151;
+      cursor: pointer; transition: background .15s, color .15s; flex-shrink: 0;
+    }
+    .btn-follow:hover { background: var(--purple); color: #fff; }
+    .btn-follow.following { background: var(--purple); color: #fff; }
+
+    /* ── About section ── */
+    .about-title { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
+    .about-text { font-size: 0.88rem; color: #374151; line-height: 1.75; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag-pill {
+      background: #f3f4f6; color: #374151;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 5px 13px; border-radius: 50px;
+      cursor: pointer; transition: background .15s;
+    }
+    .tag-pill:hover { background: #e5e7eb; }
+
+    /* ════════════════════════ TICKET SELECTOR ════════════════════════ */
+    .ticket-panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+    .ticket-panel-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 14px; }
+
+    .ticket-option {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
+      position: relative;
+    }
+    .ticket-option:hover { border-color: #9333ea; }
+    .ticket-option.selected {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(30,10,60,0.08);
+    }
+    .ticket-option-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .ticket-name { font-size: 0.9rem; font-weight: 800; }
+    .ticket-price { font-size: 0.9rem; font-weight: 800; color: var(--purple); }
+    .ticket-remaining {
+      font-size: 0.76rem; color: #6b7280;
+      display: flex; align-items: center; gap: 5px;
+      margin-top: 4px;
+    }
+    .remaining-bar { height: 3px; background: #e5e7eb; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+    .remaining-fill { height: 100%; background: var(--purple); border-radius: 2px; }
+
+    /* Qty selector */
+    .qty-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f9fafb; border-radius: 10px; padding: 8px 12px;
+      margin-top: 8px;
+    }
+    .qty-label { font-size: 0.8rem; font-weight: 700; color: #374151; }
+    .qty-ctrl { display: flex; align-items: center; gap: 10px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1.5px solid var(--border); background: #fff;
+      font-size: 1rem; font-weight: 700; color: #374151;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: border-color .15s, background .15s;
+    }
+    .qty-btn:hover:not(:disabled) { border-color: var(--purple); color: var(--purple); background: #f3e8ff; }
+    .qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qty-val { font-size: 0.92rem; font-weight: 800; min-width: 18px; text-align: center; }
+
+    .btn-get-tickets {
+      width: 100%; background: var(--purple); color: #fff; border: none;
+      border-radius: 12px; padding: 15px;
+      font-size: 0.95rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 14px; cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn-get-tickets:hover { background: #2e1359; transform: translateY(-1px); }
+    .btn-get-tickets:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .secure-note {
+      text-align: center; font-size: 0.76rem; color: #9ca3af;
+      margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* ════════════════════════ CHECKOUT MODAL ════════════════════════ */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1000; padding: 16px;
+    }
+    .overlay.show { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 18px; padding: 28px;
+      max-width: 420px; width: 100%;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box h3 { font-weight: 800; margin-bottom: 6px; }
+    .modal-sub { font-size: 0.84rem; color: var(--grey); margin-bottom: 20px; }
+    .order-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.88rem; padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .order-row span:first-child { color: var(--grey); }
+    .order-row.total { font-weight: 800; border-bottom: none; padding-top: 12px; }
+    .form-label { font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; margin-top: 14px; }
+    .form-control {
+      border-radius: 10px; border: 1.5px solid var(--border);
+      padding: 10px 13px; font-size: 0.88rem; width: 100%; margin-bottom: 0;
+    }
+    .form-control:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(30,10,60,0.08); }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-cancel-modal {
+      flex: 1; background: #f3f4f6; border: none; border-radius: 10px;
+      padding: 11px; font-weight: 700; color: #374151; cursor: pointer;
+    }
+    .btn-cancel-modal:hover { background: #e5e7eb; }
+    .btn-confirm-modal {
+      flex: 1.5; background: var(--purple); color: #fff; border: none;
+      border-radius: 10px; padding: 11px; font-weight: 700; cursor: pointer;
+    }
+    .btn-confirm-modal:hover { background: #2e1359; }
+
+    /* ── Toast ── */
+    .toast-msg {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #1a1a1a; color: #fff; padding: 12px 20px;
+      border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 2000;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .25s, transform .25s; pointer-events: none;
+      max-width: calc(100% - 48px);
+    }
+    .toast-msg.show { opacity: 1; transform: translateY(0); }
+    .toast-msg i { color: #4ade80; }
+
+    /* ── Sidebar toggle ── */
+    .sidebar-toggle { display: none; background: none; border: none; font-size: 1.4rem; color: #1a1a1a; }
+
+    /* ════════════════════════ RESPONSIVE ════════════════════════ */
+    @media (max-width: 1099.98px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .ticket-panel { position: static; }
+    }
+    @media (max-width: 991.98px) {
+      .sidebar {
+        position: fixed; left: -260px; top: 0; height: 100vh; z-index: 1100;
+        transition: left .25s; box-shadow: 10px 0 40px rgba(0,0,0,0.15);
+      }
+      .sidebar.open { left: 0; }
+      .sidebar-toggle { display: block; }
+      .search-wrap input { width: 150px; }
+      .hero-wrap { height: 240px; }
+    }
+    @media (max-width: 575.98px) {
+      .search-wrap { display: none; }
+      .topbar { padding: 12px 14px; }
+      .content-grid { padding: 16px 14px; gap: 16px; }
+      .hero-title { font-size: 1.2rem; }
+      .btn-get-tickets { font-size: 0.88rem; }
+      .modal-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ════════════ SIDEBAR ════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="bi bi-lightning-charge-fill"></i></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">MAIN</div>
+      <a class="nav-item" href="#"><i class="bi bi-house"></i>Home</a>
+      <a class="nav-item" href="#"><i class="bi bi-search"></i>Explore Events</a>
+      <a class="nav-item" href="#"><i class="bi bi-shop"></i>Vendor Marketplace</a>
+      <a class="nav-item" href="#"><i class="bi bi-ticket-perforated"></i>My Tickets</a>
+      <a class="nav-item" href="#"><i class="bi bi-bookmark"></i>Saved Events</a>
+      <a class="nav-item" href="#"><i class="bi bi-wallet2"></i>Wallet</a>
+      <a class="nav-item" href="#"><i class="bi bi-chat-left-text"></i>Messages</a>
+      <a class="nav-item" href="#"><i class="bi bi-bell"></i>Notifications</a>
+      <a class="nav-item" href="#"><i class="bi bi-person"></i>Profile</a>
+    </div>
+
+    <div class="sidebar-section" style="margin-bottom:16px;">
+      <div class="sidebar-label">ORGANIZER <span class="pro-badge">PRO</span></div>
+      <a class="nav-item" href="#"><i class="bi bi-plus-lg"></i>Create Event</a>
+      <a class="nav-item" href="#"><i class="bi bi-calendar-event"></i>My Events</a>
+      <a class="nav-item" href="#"><i class="bi bi-pencil-square"></i>Edit Event</a>
+      <a class="nav-item" href="#"><i class="bi bi-people"></i>Attendee List</a>
+      <a class="nav-item" href="#"><i class="bi bi-qr-code"></i>Ticket Management</a>
+      <a class="nav-item" href="#"><i class="bi bi-bar-chart"></i>Analytics</a>
+      <a class="nav-item" href="#"><i class="bi bi-megaphone"></i>Promote Event</a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="avatar-circle">TB</div>
+      <div class="role">Organizer</div>
+    </div>
+  </aside>
+
+  <!-- ════════════ MAIN ════════════ -->
+  <div class="main">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <div>
+          <h1>Event Details</h1>
+          <p class="sub">Full event information and ticketing</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Search events, people..."/>
+        </div>
+        <button class="icon-btn"><i class="bi bi-bell"></i><span class="dot"></span></button>
+        <button class="user-chip">
+          <div class="avatar-circle">Th</div>
+          Thowo <i class="bi bi-chevron-down" style="font-size:.65rem"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero banner -->
+    <div class="hero-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&auto=format&fit=crop&q=80"
+        alt="Afrobeats Summer Festival 2026"/>
+
+      <!-- Back + save/share controls -->
+      <div class="hero-controls">
+        <button class="btn-back" onclick="window.history.back()">
+          <i class="bi bi-arrow-left"></i> Back
+        </button>
+        <div class="hero-ctrl-right">
+          <button class="ctrl-btn" id="saveBtn" onclick="toggleSave()" title="Save event">
+            <i class="bi bi-bookmark"></i>
+          </button>
+          <button class="ctrl-btn" onclick="shareEvent()" title="Share event">
+            <i class="bi bi-share"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Event title & rating overlay -->
+      <div class="hero-info">
+        <span class="cat-badge">Music</span>
+        <div class="hero-title">Afrobeats Summer Festival 2026</div>
+        <div class="hero-rating">
+          <i class="bi bi-star-fill"></i>
+          <span>4.9</span>
+          <span style="color:rgba(255,255,255,0.7)">(238 reviews)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content grid: left details | right ticket panel -->
+    <div class="content-grid">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div>
+
+        <!-- Date & Venue panel -->
+        <div class="info-panel">
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-calendar3"></i></div>
+            <div>
+              <div class="info-label">Saturday, July 12, 2026</div>
+              <div class="info-sub">6:00 PM – 11:00 PM WAT</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-geo-alt"></i></div>
+            <div>
+              <div class="info-label">Eko Convention Centre, Lagos</div>
+              <div class="info-sub">Eko Hotel & Suites, Adetokunbo Ademola St, Victoria Island, Lagos</div>
+              <a class="map-link" href="https://maps.google.com" target="_blank" rel="noopener">
+                View on map <i class="bi bi-chevron-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organizer panel -->
+        <div class="info-panel">
+          <div style="font-size:0.78rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Organizer</div>
+          <div class="org-row">
+            <div class="org-avatar">FH</div>
+            <div>
+              <div class="org-name">
+                Festival HQ Africa
+                <span class="verified-badge">VERIFIED</span>
+              </div>
+              <div class="org-followers" id="followerCount">12.4k followers</div>
+            </div>
+            <button class="btn-follow" id="followBtn" onclick="toggleFollow()">Follow</button>
+          </div>
+        </div>
+
+        <!-- About panel -->
+        <div class="info-panel">
+          <div class="about-title">About this Event</div>
+          <div class="about-text" id="aboutText">
+            The biggest Afrobeats festival of the summer is back! Join us for a night of electrifying music,
+            culture, and unforgettable performances featuring top artists from across Africa and the diaspora.
+            Expect world-class sound production, spectacular lighting shows, and a vibrant atmosphere
+            that captures the spirit of Pan-African culture. Tickets include access to all main stage
+            performances, the cultural village, and food & drink vendors. VIP tickets include exclusive
+            access to the backstage lounge and premium dining.
+          </div>
+
+          <div class="tags-row">
+            <span class="tag-pill">#Afrobeats</span>
+            <span class="tag-pill">#Live Music</span>
+            <span class="tag-pill">#Festival</span>
+            <span class="tag-pill">#Culture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT COLUMN: Ticket panel ── -->
+      <div class="ticket-panel">
+        <div class="ticket-panel-title">Select Tickets</div>
+
+        <!-- Ticket options -->
+        <div id="ticketOptions">
+
+          <div class="ticket-option selected" data-price="15000" data-name="General Admission" data-remaining="284" data-max="500" onclick="selectTicket(this)">
+            <div class="ticket-option-top">
+              <span class="ticket-name">General Admission</span>
+              <span class="ticket-price">₦15,000</span>
+            </div>
+            <div class="ticket-remaining"><i class="bi bi-people"></i> 284 remaining</div>
+            <div class="remaining-bar"><div class="remaining-fill" style="width:56.8%"></div></div>
+            <div class="qty-row">
+              <span class="qty-label">Qty</span>
+              <div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty(event,-1)">−</button>
+                <span class="qty-val" id="qty-0">1</span>
+                <button class="qty-btn" onclick="changeQty(event,1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-option" data-price="45000" data-name="VIP Access" data-remaining="42" data-max="100" onclick="selectTicket(this)">
+            <div class="ticket-option-top">
+              <span class="ticket-name">VIP Access</span>
+              <span class="ticket-price">₦45,000</span>
+            </div>
+            <div class="ticket-remaining"><i class="bi bi-people"></i> 42 remaining</div>
+            <div class="remaining-bar"><div class="remaining-fill" style="width:58%"></div></div>
+            <div class="qty-row">
+              <span class="qty-label">Qty</span>
+              <div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty(event,-1)">−</button>
+                <span class="qty-val" id="qty-1">1</span>
+                <button class="qty-btn" onclick="changeQty(event,1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-option" data-price="250000" data-name="VVIP Table (10 persons)" data-remaining="8" data-max="20" onclick="selectTicket(this)">
+            <div class="ticket-option-top">
+              <span class="ticket-name">VVIP Table (10 persons)</span>
+              <span class="ticket-price">₦250,000</span>
+            </div>
+            <div class="ticket-remaining"><i class="bi bi-people"></i> 8 remaining</div>
+            <div class="remaining-bar"><div class="remaining-fill" style="width:60%"></div></div>
+            <div class="qty-row">
+              <span class="qty-label">Qty</span>
+              <div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty(event,-1)">−</button>
+                <span class="qty-val" id="qty-2">1</span>
+                <button class="qty-btn" onclick="changeQty(event,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <button class="btn-get-tickets" id="getTicketsBtn" onclick="openCheckout()">
+          <i class="bi bi-ticket-perforated"></i>
+          <span id="ticketBtnLabel">Get Tickets · ₦15,000</span>
+        </button>
+
+        <div class="secure-note">
+          <i class="bi bi-shield-check" style="color:#16a34a;"></i>
+          Secure checkout · Instant ticket delivery
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHECKOUT MODAL ════════════ -->
+<div class="overlay" id="overlay">
+  <div class="modal-box">
+    <h3>Complete Your Order</h3>
+    <p class="modal-sub">Afrobeats Summer Festival 2026</p>
+
+    <!-- Order summary -->
+    <div class="order-row">
+      <span>Ticket Type</span>
+      <span id="summaryType">General Admission</span>
+    </div>
+    <div class="order-row">
+      <span>Quantity</span>
+      <span id="summaryQty">1</span>
+    </div>
+    <div class="order-row">
+      <span>Price per Ticket</span>
+      <span id="summaryUnit">₦15,000</span>
+    </div>
+    <div class="order-row">
+      <span>Service Fee (5%)</span>
+      <span id="summaryFee">₦750</span>
+    </div>
+    <div class="order-row total">
+      <span>Total</span>
+      <span id="summaryTotal">₦15,750</span>
+    </div>
+
+    <!-- Attendee details -->
+    <label class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="checkoutName" placeholder="Your full name"/>
+
+    <label class="form-label" style="margin-top:10px;">Email Address</label>
+    <input type="email" class="form-control" id="checkoutEmail" placeholder="ticket@email.com"/>
+
+    <label class="form-label" style="margin-top:10px;">Phone Number</label>
+    <input type="tel" class="form-control" id="checkoutPhone" placeholder="+234 800 000 0000"/>
+
+    <div class="modal-actions">
+      <button class="btn-cancel-modal" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm-modal" onclick="confirmOrder()">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-msg" id="toast">
+  <i class="bi bi-check-circle-fill"></i>
+  <span id="toastText">Done</span>
+</div>
+
+<script>
+  /* ════════════ TOAST ════════════ */
+  function showToast(msg, icon = 'bi-check-circle-fill', color = '#4ade80') {
+    const toast = document.getElementById('toast');
+    const iconEl = toast.querySelector('i');
+    iconEl.className = `bi ${icon}`;
+    iconEl.style.color = color;
+    document.getElementById('toastText').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  /* ════════════ MOBILE SIDEBAR ════════════ */
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  /* ════════════ SAVE / BOOKMARK ════════════ */
+  let saved = false;
+  function toggleSave() {
+    saved = !saved;
+    const btn = document.getElementById('saveBtn');
+    btn.querySelector('i').className = saved ? 'bi bi-bookmark-fill' : 'bi bi-bookmark';
+    btn.classList.toggle('saved', saved);
+    showToast(saved ? 'Event saved to your list' : 'Event removed from saved list');
+  }
+
+  /* ════════════ SHARE ════════════ */
+  function shareEvent() {
+    const shareData = {
+      title: 'Afrobeats Summer Festival 2026',
+      text: 'Check out this amazing event!',
+      url: window.location.href
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(() => {});
+    } else {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast('Event link copied to clipboard');
+    }
+  }
+
+  /* ════════════ FOLLOW ORGANIZER ════════════ */
+  let following = false;
+  let followers = 12400;
+  function toggleFollow() {
+    following = !following;
+    const btn = document.getElementById('followBtn');
+    btn.textContent = following ? 'Following' : 'Follow';
+    btn.classList.toggle('following', following);
+    followers += following ? 1 : -1;
+    document.getElementById('followerCount').textContent =
+      (followers >= 1000 ? (followers / 1000).toFixed(1) + 'k' : followers) + ' followers';
+    showToast(following ? 'Now following Festival HQ Africa' : 'Unfollowed Festival HQ Africa');
+  }
+
+  /* ════════════ TICKET SELECTION ════════════ */
+  let selectedOption = null;
+
+  function selectTicket(el) {
+    document.querySelectorAll('.ticket-option').forEach((o, i) => {
+      o.classList.remove('selected');
+    });
+    el.classList.add('selected');
+    selectedOption = el;
+    updateTicketBtn();
+  }
+
+  function getSelectedQty() {
+    if (!selectedOption) return 1;
+    const options = Array.from(document.querySelectorAll('.ticket-option'));
+    const idx = options.indexOf(selectedOption);
+    return parseInt(document.getElementById(`qty-${idx}`).textContent) || 1;
+  }
+
+  function changeQty(e, delta) {
+    e.stopPropagation(); // don't trigger selectTicket
+    const option = e.target.closest('.ticket-option');
+    const options = Array.from(document.querySelectorAll('.ticket-option'));
+    const idx = options.indexOf(option);
+    const qtyEl = document.getElementById(`qty-${idx}`);
+    const remaining = parseInt(option.dataset.remaining);
+    let qty = parseInt(qtyEl.textContent) + delta;
+    qty = Math.max(1, Math.min(qty, Math.min(remaining, 10)));
+    qtyEl.textContent = qty;
+
+    if (option.classList.contains('selected')) updateTicketBtn();
+  }
+
+  function updateTicketBtn() {
+    if (!selectedOption) return;
+    const price = parseInt(selectedOption.dataset.price);
+    const qty = getSelectedQty();
+    const total = price * qty;
+    document.getElementById('ticketBtnLabel').textContent =
+      `Get Tickets · ₦${total.toLocaleString()}`;
+  }
+
+  /* init */
+  selectedOption = document.querySelector('.ticket-option.selected');
+
+  /* ════════════ CHECKOUT MODAL ════════════ */
+  function openCheckout() {
+    if (!selectedOption) { showToast('Please select a ticket type', 'bi-exclamation-circle', '#f97316'); return; }
+
+    const price = parseInt(selectedOption.dataset.price);
+    const name  = selectedOption.dataset.name;
+    const qty   = getSelectedQty();
+    const subtotal = price * qty;
+    const fee = Math.round(subtotal * 0.05);
+    const total = subtotal + fee;
+
+    document.getElementById('summaryType').textContent = name;
+    document.getElementById('summaryQty').textContent  = qty;
+    document.getElementById('summaryUnit').textContent = '₦' + price.toLocaleString();
+    document.getElementById('summaryFee').textContent  = '₦' + fee.toLocaleString();
+    document.getElementById('summaryTotal').textContent = '₦' + total.toLocaleString();
+
+    document.getElementById('checkoutName').value = '';
+    document.getElementById('checkoutEmail').value = '';
+    document.getElementById('checkoutPhone').value = '';
+
+    document.getElementById('overlay').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  function confirmOrder() {
+    const name  = document.getElementById('checkoutName').value.trim();
+    const email = document.getElementById('checkoutEmail').value.trim();
+    const phone = document.getElementById('checkoutPhone').value.trim();
+
+    if (!name || !email || !phone) {
+      showToast('Please fill in all fields', 'bi-exclamation-circle', '#f97316');
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      showToast('Please enter a valid email address', 'bi-exclamation-circle', '#f97316');
+      return;
+    }
+
+    closeModal();
+    showToast(`🎉 Ticket booked for ${name}! Check your email.`);
+
+    /* Update remaining count on the selected option */
+    const qty = getSelectedQty();
+    const remaining = parseInt(selectedOption.dataset.remaining) - qty;
+    selectedOption.dataset.remaining = remaining;
+    selectedOption.querySelector('.ticket-remaining').innerHTML =
+      `<i class="bi bi-people"></i> ${remaining} remaining`;
+    const pct = (remaining / parseInt(selectedOption.dataset.max)) * 100;
+    selectedOption.querySelector('.remaining-fill').style.width = pct + '%';
+  }
+
+  /* Close modal clicking outside */
+  document.getElementById('overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'overlay') closeModal();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Evemantik — Analytics</title>
+<style>
+:root{
+  --purple:#2b0a4a;--purple-2:#3b1466;--accent:#a78bfa;--accent-2:#7c3aed;
+  --orange:#ff5a1f;--green:#16a34a;--green-soft:#dcfce7;--blue:#3b82f6;
+  --teal:#0d9488;--amber:#f59e0b;--rose:#e11d48;
+  --bg:#f7f7fb;--card:#ffffff;--ink:#0b0b16;--muted:#6b7280;--line:#eceaf3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* ===== Sidebar ===== */
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{padding:20px 22px;font-weight:800;font-size:22px;display:flex;align-items:center;gap:2px}
+.brand .e{background:linear-gradient(180deg,#ff5a1f,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#1f2937;font-size:14.5px}
+.nav a:hover{background:#f5f3ff}
+.nav a.active{background:#1b0738;color:#fff}
+.nav .group{font-size:11px;text-transform:uppercase;color:#9ca3af;letter-spacing:.08em;padding:14px 14px 6px}
+.ico{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px}
+.cta{margin:14px 14px 10px;background:#f1fbf3;border:1px solid #d6f3df;border-radius:14px;padding:14px}
+.cta h4{margin:0 0 4px;color:#0f5132;font-size:13px}
+.cta p{margin:0 0 10px;color:#5b6b63;font-size:12.5px;line-height:1.4}
+.cta button{background:#16a34a;color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;width:100%}
+.me{margin-top:auto;padding:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:#1b0738;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.me small{display:block;color:var(--muted);font-size:12px}
+
+/* ===== Topbar ===== */
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.menu-btn{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center}
+.h-title{min-width:0}
+.h-title h1{margin:0;font-size:18px}
+.h-title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.search{margin-left:auto;flex:0 1 320px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:999px;background:#f8f7fc;font-size:13.5px;outline:none}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9ca3af}
+.bell{width:38px;height:38px;border-radius:50%;background:#f1f0f7;display:grid;place-items:center;position:relative}
+.bell::after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--orange);border-radius:50%;border:2px solid #fff}
+.userchip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line);background:#fff}
+
+/* ===== Content ===== */
+.content{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi .row{display:flex;align-items:flex-start;justify-content:space-between}
+.kbox{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.kbox.p{background:#ede9fe;color:var(--accent-2)}
+.kbox.b{background:#dbeafe;color:#2563eb}
+.kbox.g{background:#dcfce7;color:#15803d}
+.kbox.y{background:#fef3c7;color:#b45309}
+.trend{font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);padding:4px 8px;border-radius:999px}
+.kpi h2{margin:14px 0 2px;font-size:24px;font-weight:800}
+.kpi small{color:var(--muted);font-size:13px}
+
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 14px;font-size:14.5px}
+
+.legend{display:flex;gap:14px;justify-content:center;margin-top:6px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* Breakdown panel */
+.bk-row{margin-bottom:14px}
+.bk-row .top-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.bk-row .top-row span:last-child{color:var(--muted)}
+.bar{height:6px;background:#f1f0f7;border-radius:999px;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:999px}
+.qs{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.qs h4{margin:0 0 10px;font-size:13.5px}
+.qs .line{display:flex;justify-content:space-between;font-size:13px;margin:8px 0;color:#374151}
+.qs .line b{color:#0b0b16}
+
+/* Footer */
+footer{background:#1b0738;color:#fff;padding:40px 28px 22px;margin-top:auto}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;max-width:1200px}
+.f-grid h2{font-size:24px;margin:0 0 12px}
+.f-grid p{color:#cbb8e6;line-height:1.6;margin:0 0 18px;max-width:380px}
+.sub{display:flex;gap:10px;max-width:520px}
+.sub input{flex:1;padding:14px 18px;border-radius:12px;border:2px solid var(--orange);background:transparent;color:#fff;outline:none;font-size:14px}
+.sub input::placeholder{color:#cbb8e6}
+.sub button{background:var(--orange);color:#fff;padding:0 22px;border-radius:12px;font-weight:700}
+.f-links{display:flex;flex-direction:column;gap:12px}
+.f-links button{border:2px solid #fff;border-radius:999px;padding:12px 22px;font-weight:600}
+.f-soc{display:flex;flex-direction:column;gap:12px}
+.f-soc a{display:flex;align-items:center;gap:10px;font-weight:600}
+.f-soc .si{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.copy{border-top:1px solid #3a1a66;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#cbb8e6;font-size:13.5px}
+.copy a{font-weight:600;color:#fff}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#0b0b16;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Backdrop */
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.backdrop.show{display:block}
+
+/* Responsive */
+@media (max-width: 1100px){ .charts{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)} }
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:-300px;width:280px;z-index:30;transition:left .25s}
+  .side.open{left:0}
+  .menu-btn{display:inline-flex}
+  .search{display:none}
+  .f-grid{grid-template-columns:1fr}
+  footer{padding:30px 18px}
+  .content{padding:18px}
+  .top{padding:14px 16px}
+}
+@media (max-width: 520px){
+  .kpis{grid-template-columns:1fr}
+  .userchip span{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="side" id="side">
+    <div class="brand"><span class="e">E</span>vemantik</div>
+    <nav class="nav">
+      <a href="#" data-nav><span class="ico">🏠</span> Home</a>
+      <a href="#" data-nav><span class="ico">🧭</span> Explore Events</a>
+      <a href="#" data-nav><span class="ico">🛍️</span> Vendor Marketplace</a>
+      <a href="#" data-nav><span class="ico">🎟️</span> My Tickets</a>
+      <a href="#" data-nav><span class="ico">🔖</span> Saved Events</a>
+      <a href="#" data-nav><span class="ico">💳</span> Wallet</a>
+      <a href="#" data-nav><span class="ico">🔔</span> Notification</a>
+      <a href="#" data-nav><span class="ico">👤</span> Profile</a>
+      <div class="group">Organizer</div>
+      <a href="#" data-nav><span class="ico">＋</span> Create Event</a>
+      <a href="#" data-nav><span class="ico">📅</span> My Events</a>
+      <a href="#" data-nav><span class="ico">📝</span> Edit Event</a>
+      <a href="#" data-nav><span class="ico">👥</span> Attendee List</a>
+      <a href="#" data-nav><span class="ico">🎫</span> Ticket Management</a>
+      <a href="#" data-nav class="active"><span class="ico">📊</span> Analytics</a>
+      <a href="#" data-nav><span class="ico">📣</span> Promote Event</a>
+      <a href="#" data-nav><span class="ico">🎧</span> Contact & Support</a>
+    </nav>
+    <div class="cta">
+      <h4>Become a Vendor</h4>
+      <p>List your services and get booked by organizers</p>
+      <button onclick="toast('Vendor onboarding started')">Get Started</button>
+    </div>
+    <div class="me">
+      <div class="av">OY</div>
+      <div><strong>Ola Yinka</strong><small>Organizer</small></div>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="bd" onclick="toggleSide()"></div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="top">
+      <button class="menu-btn" onclick="toggleSide()" aria-label="Menu">☰</button>
+      <div class="h-title">
+        <h1>Analytics</h1>
+        <p>Performance across all your events</p>
+      </div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="Search events, people..." />
+      </div>
+      <button class="bell" onclick="toast('No new notifications')" aria-label="Notifications">🔔</button>
+      <button class="userchip"><span class="av" style="width:28px;height:28px">OY</span><span>Ola ▾</span></button>
+    </div>
+
+    <div class="content">
+      <!-- KPIs -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="row"><div class="kbox p">👥</div><span class="trend">↗ +18%</span></div>
+          <h2>454</h2><small>Total Attendees</small>
+        </div>
+        <div class="kpi">
+          <div class="row"><div class="kbox b">🎟️</div><span class="trend">↗ +24%</span></div>
+          <h2>312</h2><small>Tickets Sold</small>
+        </div>
+        <div class="kpi">
+          <div class="row"><div class="kbox g">＄</div><span class="trend">↗ +31%</span></div>
+          <h2>₦2.74M</h2><small>Total Revenue</small>
+        </div>
+        <div class="kpi">
+          <div class="row"><div class="kbox y">⭐</div><span class="trend">↗ +0.3</span></div>
+          <h2>4.8</h2><small>Avg. Rating</small>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="charts">
+        <div class="card">
+          <h3>Attendees &amp; Revenue Over Time</h3>
+          <svg id="line" viewBox="0 0 700 260" width="100%" height="260" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="card">
+          <h3>Ticket Type Breakdown</h3>
+          <div class="bk-row">
+            <div class="top-row"><span><b>VIP</b></span><span>48 · 15%</span></div>
+            <div class="bar"><i style="width:15%;background:#a78bfa"></i></div>
+          </div>
+          <div class="bk-row">
+            <div class="top-row"><span><b>General</b></span><span>186 · 60%</span></div>
+            <div class="bar"><i style="width:60%;background:#3b82f6"></i></div>
+          </div>
+          <div class="bk-row">
+            <div class="top-row"><span><b>Early Bird</b></span><span>58 · 19%</span></div>
+            <div class="bar"><i style="width:19%;background:#0d9488"></i></div>
+          </div>
+          <div class="bk-row">
+            <div class="top-row"><span><b>Student</b></span><span>20 · 6%</span></div>
+            <div class="bar"><i style="width:6%;background:#f59e0b"></i></div>
+          </div>
+          <div class="qs">
+            <h4>Quick Stats</h4>
+            <div class="line"><span>Engagement Rate</span><b>78.4%</b></div>
+            <div class="line"><span>Avg. Check-in Time</span><b>8:23 AM</b></div>
+            <div class="line"><span>No-Show Rate</span><b>6.1%</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar chart -->
+      <div class="card">
+        <h3>Event Performance Comparison</h3>
+        <svg id="bars" viewBox="0 0 900 280" width="100%" height="280" preserveAspectRatio="none"></svg>
+        <div class="legend"><span><i style="background:#a78bfa"></i>Tickets Sold</span><span><i style="background:#c4b5fd"></i>Page Views</span></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="f-grid">
+        <div>
+          <h2>Evemantik</h2>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <form class="sub" onsubmit="event.preventDefault();subscribe()">
+            <input id="em" type="email" placeholder="Your Email" required />
+            <button>Subscribe</button>
+          </form>
+        </div>
+        <div class="f-links">
+          <button onclick="toast('Go to Homepage')">Homepage</button>
+          <button onclick="toast('About Us')">About Us</button>
+          <button onclick="toast('How it works')">How it works</button>
+        </div>
+        <div class="f-soc">
+          <a href="#" onclick="event.preventDefault();toast('X (Twitter)')"><span class="si" style="background:var(--orange)">𝕏</span> X (Twitter)</a>
+          <a href="#" onclick="event.preventDefault();toast('Facebook')"><span class="si" style="background:#1877f2">f</span> Facebook</a>
+          <a href="#" onclick="event.preventDefault();toast('Instagram')"><span class="si" style="background:#e1306c">◎</span> Instagram</a>
+          <a href="#" onclick="event.preventDefault();toast('LinkedIn')"><span class="si" style="background:#0a66c2">in</span> Linkedin</a>
+        </div>
+      </div>
+      <div class="copy">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#" onclick="event.preventDefault();toast('Privacy Policy')">Privacy Policy</a>
+        <a href="#" onclick="event.preventDefault();toast('Terms and Conditions')">Terms and Conditions</a>
+        <a href="#" onclick="event.preventDefault();toast('Contact Support')">Contact Support</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleSide(){ document.getElementById('side').classList.toggle('open');
+  document.getElementById('bd').classList.toggle('show'); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show');
+  clearTimeout(window._t); window._t=setTimeout(()=>t.classList.remove('show'),1800); }
+function subscribe(){ const e=document.getElementById('em'); if(!e.value) return;
+  toast('Subscribed: '+e.value); e.value=''; }
+
+document.querySelectorAll('[data-nav]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    toast(a.textContent.trim()+' selected');
+    if(window.innerWidth<=900) toggleSide();
+  });
+});
+
+document.getElementById('q').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ toast('Searching: '+e.target.value); }
+});
+
+/* ===== Line chart ===== */
+(function(){
+  const data=[80,110,105,95,170,180,160,170,210,320];
+  const labels=['Jan','Feb','Mar','Apr','May','Jun'];
+  const svg=document.getElementById('line');
+  const W=700,H=260,pl=40,pr=20,pt=20,pb=30;
+  const max=320;
+  const xs=i=>pl+i*((W-pl-pr)/(data.length-1));
+  const ys=v=>pt+(1-v/max)*(H-pt-pb);
+  let grid='';
+  [0,80,160,240,320].forEach(v=>{
+    const y=ys(v);
+    grid+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eef0f4" stroke-dasharray="3 3"/>`;
+    grid+=`<text x="6" y="${y+4}" font-size="10" fill="#9ca3af">${v}</text>`;
+  });
+  labels.forEach((l,i)=>{
+    const x=pl+i*((W-pl-pr)/(labels.length-1));
+    grid+=`<text x="${x}" y="${H-8}" font-size="11" fill="#9ca3af" text-anchor="middle">${l}</text>`;
+  });
+  // smooth path
+  let d=`M ${xs(0)} ${ys(data[0])}`;
+  for(let i=1;i<data.length;i++){
+    const x0=xs(i-1),y0=ys(data[i-1]),x1=xs(i),y1=ys(data[i]);
+    const cx=(x0+x1)/2;
+    d+=` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+  }
+  const area=d+` L ${xs(data.length-1)} ${ys(0)} L ${xs(0)} ${ys(0)} Z`;
+  svg.innerHTML=grid+
+    `<defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1">
+       <stop offset="0%" stop-color="#a78bfa" stop-opacity=".45"/>
+       <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs>`+
+    `<path d="${area}" fill="url(#lg)"/>`+
+    `<path d="${d}" fill="none" stroke="#7c3aed" stroke-width="2.5"/>`;
+})();
+
+/* ===== Bars chart ===== */
+(function(){
+  const data=[
+    {n:'DevFest',a:340,b:160},
+    {n:'Entrepreneurs',a:120,b:80},
+    {n:'Code Coffee',a:90,b:60},
+    {n:'UI/UX Sprint',a:110,b:75}
+  ];
+  const svg=document.getElementById('bars');
+  const W=900,H=280,pl=50,pr=20,pt=20,pb=40;
+  const max=1400;
+  const ys=v=>pt+(1-v/max)*(H-pt-pb);
+  const bw=36, gap=6;
+  let s='';
+  [0,350,700,1050,1400].forEach(v=>{
+    const y=ys(v);
+    s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eef0f4" stroke-dasharray="3 3"/>`;
+    s+=`<text x="10" y="${y+4}" font-size="11" fill="#9ca3af">${v}</text>`;
+  });
+  const step=(W-pl-pr)/data.length;
+  data.forEach((d,i)=>{
+    const cx=pl+step*i+step/2;
+    const x1=cx-bw-gap/2, x2=cx+gap/2;
+    const h1=H-pb-ys(d.a), h2=H-pb-ys(d.b);
+    s+=`<rect x="${x1}" y="${ys(d.a)}" width="${bw}" height="${h1}" rx="6" fill="#a78bfa"/>`;
+    s+=`<rect x="${x2}" y="${ys(d.b)}" width="${bw}" height="${h2}" rx="6" fill="#c4b5fd"/>`;
+    s+=`<text x="${cx}" y="${H-18}" font-size="12" fill="#6b7280" text-anchor="middle">${d.n}</text>`;
+  });
+  svg.innerHTML=s;
+})();
+</script>
+</body>
+</html>

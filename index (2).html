@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Become a Vendor – Evemantik</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-dark: #1a0e2e;
+      --brand-orange: #e55a00;
+      --brand-orange-light: #ff6b1a;
+      --brand-red: #cc2200;
+      --text-primary: #111111;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --bg-light: #f9fafb;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text-primary);
+      background: #ffffff;
+      margin: 0;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar-evemantik {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-left {
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span { color: var(--brand-orange); }
+
+    .navbar-center {
+      flex: 1;
+    }
+
+    .navbar-title { font-size: 1rem; font-weight: 700; margin: 0; line-height: 1.2; }
+    .navbar-subtitle { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .search-bar {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-light);
+      width: 200px;
+      outline: none;
+    }
+
+    .btn-bell {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      position: relative;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px;
+      background: var(--brand-orange);
+      border-radius: 50%;
+      position: absolute;
+      top: 4px; right: 4px;
+    }
+
+    .avatar-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-dark);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 6px 14px 6px 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .avatar-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--brand-orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* ─── STEP BAR ─── */
+    .step-bar {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .back-btn:hover { background: var(--bg-light); }
+
+    .step-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-bottom: 2.5px solid var(--text-primary);
+      padding-bottom: 2px;
+    }
+
+    .step-count {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── MAIN WRAPPER ─── */
+    .page-screen {
+      display: none;
+      min-height: calc(100vh - 60px);
+      flex-direction: column;
+    }
+
+    .page-screen.active { display: flex; flex-direction: column; }
+
+    .content-area {
+      flex: 1;
+      padding: 40px 16px 60px;
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ─── STEP 1 – LANDING ─── */
+    .vendor-hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .vendor-hero-logo {
+      width: 48px; height: 48px;
+      margin: 0 auto 16px;
+    }
+
+    .vendor-hero h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .vendor-hero p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .benefit-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .benefit-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: #f3f0ff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .benefit-icon.orange { background: #fff4ee; }
+    .benefit-icon.green { background: #edfdf4; }
+    .benefit-icon.blue { background: #edf4ff; }
+
+    .benefit-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .benefit-card p { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    .notice-banner {
+      border: 1px solid #c3e6cb;
+      background: #edfdf4;
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a6b3a;
+      margin-bottom: 20px;
+    }
+
+    /* ─── FORMS ─── */
+    .section-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    .section-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 28px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label-ev { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; display: block; }
+
+    .form-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color .2s;
+      background: #fff;
+    }
+
+    .form-input:focus { border-color: var(--brand-orange); }
+
+    textarea.form-input { resize: vertical; min-height: 100px; }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-chip {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #fff;
+      transition: all .15s;
+      user-select: none;
+    }
+
+    .cat-chip:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
+    .cat-chip.selected {
+      background: var(--brand-dark);
+      color: #fff;
+      border-color: var(--brand-dark);
+    }
+
+    /* ─── DOCUMENTS ─── */
+    .doc-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .doc-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .doc-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .badge-required {
+      display: inline-block;
+      background: #fff4d6;
+      color: #92620a;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .upload-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      position: relative;
+    }
+
+    .upload-zone:hover { border-color: var(--brand-orange); background: #fff9f6; }
+    .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-zone i { margin-right: 6px; }
+
+    .upload-zone .file-name {
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+
+    /* ─── REVIEW ─── */
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .review-card-head {
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .review-row:last-child { border-bottom: none; }
+    .review-row-label { color: var(--text-muted); }
+    .review-row-val { font-weight: 600; text-align: right; }
+
+    .terms-banner {
+      background: #fffdf0;
+      border: 1px solid #f0e080;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.82rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .terms-banner a { color: var(--brand-orange); text-decoration: underline; }
+
+    /* ─── SUBMIT SUCCESS ─── */
+    .status-hero {
+      text-align: center;
+      padding: 40px 0 24px;
+    }
+
+    .status-icon-wrap {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: #eef3ff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 20px;
+    }
+
+    .status-icon-wrap.orange { background: #fff7f0; }
+
+    .status-hero h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+    .status-hero p { font-size: 0.87rem; color: var(--text-muted); max-width: 360px; margin: 0 auto; }
+
+    .timeline-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 20px; }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .tl-dot.done {
+      background: #edfdf4;
+      border-color: #34a853;
+      color: #34a853;
+    }
+
+    .tl-label { font-size: 0.88rem; font-weight: 600; }
+    .tl-time { font-size: 0.78rem; color: var(--text-muted); }
+
+    .progress-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .progress-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brand-orange);
+      margin-bottom: 12px;
+    }
+
+    .progress-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--brand-orange);
+    }
+
+    .prog-bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .prog-bar-fill {
+      height: 100%;
+      background: var(--brand-orange);
+      border-radius: 3px;
+      width: 45%;
+      transition: width .6s ease;
+    }
+
+    .prog-caption { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary-ev {
+      display: block;
+      width: 100%;
+      background: var(--brand-dark);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity .15s;
+      text-decoration: none;
+    }
+
+    .btn-primary-ev:hover { opacity: .88; color: #fff; }
+
+    .btn-outline-ev {
+      display: block;
+      width: 100%;
+      background: #fff;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background .15s;
+      text-decoration: none;
+    }
+
+    .btn-outline-ev:hover { background: var(--bg-light); color: var(--text-primary); }
+
+    .btn-view-status {
+      display: block;
+      width: 100%;
+      background: var(--bg-light);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background .15s;
+    }
+
+    .btn-view-status:hover { background: #efefef; }
+
+    /* ─── FOOTER ─── */
+    .footer-ev {
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 48px 24px 24px;
+    }
+
+    .footer-brand { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
+    .footer-tagline { font-size: 0.82rem; color: #a0a0c0; margin-bottom: 28px; max-width: 220px; }
+
+    .footer-email-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-email-input {
+      flex: 1;
+      min-width: 160px;
+      background: transparent;
+      border: 1.5px solid var(--brand-orange);
+      border-radius: 24px;
+      padding: 9px 16px;
+      color: #fff;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .footer-email-input::placeholder { color: #a0a0c0; }
+
+    .btn-subscribe {
+      background: var(--brand-orange);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 9px 22px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .footer-nav-btn {
+      display: block;
+      border: 1.5px solid rgba(255,255,255,.25);
+      border-radius: 10px;
+      padding: 10px 20px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      text-decoration: none;
+      transition: border-color .15s;
+      width: 100%;
+    }
+
+    .footer-nav-btn:hover { border-color: rgba(255,255,255,.6); color: #fff; }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .social-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .social-icon.x { background: #111; }
+    .social-icon.fb { background: #1877f2; }
+    .social-icon.ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+    .social-icon.li { background: #0077b5; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 36px;
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: #a0a0c0;
+    }
+
+    .footer-bottom a { color: #a0a0c0; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .navbar-evemantik { padding: 10px 14px; gap: 10px; }
+      .search-bar { display: none; }
+      .navbar-left { min-width: auto; }
+
+      .benefit-grid { grid-template-columns: 1fr; }
+
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar-evemantik">
+  <div class="navbar-left">
+    <a class="logo" href="#">Eveman<span>tik</span></a>
+  </div>
+  <div class="navbar-center">
+    <p class="navbar-title">Become a Vendor</p>
+    <p class="navbar-subtitle">Join the Evemantik vendor marketplace</p>
+  </div>
+  <div class="navbar-right">
+    <input class="search-bar" type="text" placeholder="Search events, people..." />
+    <button class="btn-bell">
+      <i class="bi bi-bell"></i>
+      <span class="badge-dot"></span>
+    </button>
+    <button class="avatar-btn">
+      <span class="avatar-icon">Th</span>
+      Thowo <i class="bi bi-chevron-down ms-1" style="font-size:.7rem"></i>
+    </button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 1 – LANDING
+══════════════════════════════════════════════════════ -->
+<div class="page-screen active" id="screen1">
+  <!-- Step bar -->
+  <div class="step-bar">
+    <button class="back-btn" onclick="goBack()"><i class="bi bi-arrow-left"></i> Back</button>
+    <span class="step-label">Become a Vendor</span>
+    <span class="step-count">Step 1 of 4</span>
+  </div>
+
+  <div class="content-area">
+    <div class="vendor-hero">
+      <svg class="vendor-hero-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="10" fill="#1a0e2e"/>
+        <text x="8" y="34" font-size="26" font-family="sans-serif" font-weight="900" fill="#e55a00">E</text>
+        <line x1="18" y1="18" x2="40" y2="18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="18" y1="24" x2="36" y2="24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="18" y1="30" x2="38" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1>Become an Evemantik Vendor</h1>
+      <p>Join thousands of service providers on Africa's fastest-growing event marketplace. List your services, get booked, and grow your business.</p>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon orange"><i class="bi bi-graph-up-arrow" style="color:#e55a00"></i></div>
+        <h3>Grow Your Business</h3>
+        <p>Reach thousands of event organizers across Nigeria and Africa.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon blue"><i class="bi bi-people" style="color:#3b82f6"></i></div>
+        <h3>Connect with Organizers</h3>
+        <p>Get direct booking requests from verified event planners.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon orange"><i class="bi bi-star" style="color:#f59e0b"></i></div>
+        <h3>Build Your Reputation</h3>
+        <p>Collect reviews and ratings to stand out in your category.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon green"><i class="bi bi-shield-check" style="color:#34a853"></i></div>
+        <h3>Secure Payments</h3>
+        <p>Get paid safely through Evemantik's escrow payment system.</p>
+      </div>
+    </div>
+
+    <div class="notice-banner">
+      <i class="bi bi-check-circle"></i>
+      Applications are reviewed within 24–48 hours. You'll be notified by email once approved.
+    </div>
+
+    <button class="btn-primary-ev" onclick="goTo('screen2')">Get Started &rarr;</button>
+  </div>
+
+  <footer class="footer-ev">
+    <div class="container-fluid px-0">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">Evemantik</div>
+          <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+          <div class="footer-email-row">
+            <input class="footer-email-input" type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="d-flex flex-column gap-3">
+            <a class="footer-nav-btn">Homepage</a>
+            <a class="footer-nav-btn">About Us</a>
+            <a class="footer-nav-btn">How it works</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="footer-social"><span class="social-icon x"><i class="bi bi-twitter-x" style="color:#fff"></i></span> X (Twitter)</div>
+          <div class="footer-social"><span class="social-icon fb"><i class="bi bi-facebook" style="color:#fff"></i></span> Facebook</div>
+          <div class="footer-social"><span class="social-icon ig"><i class="bi bi-instagram" style="color:#fff"></i></span> Instagram</div>
+          <div class="footer-social"><span class="social-icon li"><i class="bi bi-linkedin" style="color:#fff"></i></span> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 2 – BUSINESS INFORMATION
+══════════════════════════════════════════════════════ -->
+<div class="page-screen" id="screen2">
+  <div class="step-bar">
+    <button class="back-btn" onclick="goTo('screen1')"><i class="bi bi-arrow-left"></i> Back</button>
+    <span class="step-label">Become a Vendor</span>
+    <span class="step-count">Step 2 of 4</span>
+  </div>
+
+  <div class="content-area">
+    <p class="section-title">Business Information</p>
+    <p class="section-sub">Tell us about your business</p>
+
+    <div class="form-group">
+      <label class="form-label-ev">Business Name</label>
+      <input class="form-input" type="text" id="bizName" placeholder="e.g. Bright Lens Photography" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label-ev">Contact Email</label>
+      <input class="form-input" type="email" id="bizEmail" placeholder="business@example.com" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label-ev">Phone Number</label>
+      <input class="form-input" type="tel" id="bizPhone" placeholder="+234 800 000 0000" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label-ev">Business Category</label>
+      <div class="category-list" id="categoryList">
+        <span class="cat-chip" onclick="selectCat(this)">Catering</span>
+        <span class="cat-chip" onclick="selectCat(this)">Photography &amp; Video</span>
+        <span class="cat-chip" onclick="selectCat(this)">Decoration</span>
+        <span class="cat-chip" onclick="selectCat(this)">Sound &amp; Lighting</span>
+        <span class="cat-chip" onclick="selectCat(this)">Makeup &amp; Beauty</span>
+        <span class="cat-chip" onclick="selectCat(this)">Security</span>
+        <span class="cat-chip" onclick="selectCat(this)">MC / Host</span>
+        <span class="cat-chip" onclick="selectCat(this)">Transportation</span>
+        <span class="cat-chip" onclick="selectCat(this)">Venue</span>
+        <span class="cat-chip" onclick="selectCat(this)">Other</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label-ev">Business Bio</label>
+      <textarea class="form-input" id="bizBio" placeholder="Briefly describe your business and the services you offer..."></textarea>
+    </div>
+
+    <button class="btn-primary-ev" onclick="validateStep2()">Next: Upload Documents &rarr;</button>
+  </div>
+
+  <footer class="footer-ev">
+    <div class="container-fluid px-0">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">Evemantik</div>
+          <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+          <div class="footer-email-row">
+            <input class="footer-email-input" type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="d-flex flex-column gap-3">
+            <a class="footer-nav-btn">Homepage</a>
+            <a class="footer-nav-btn">About Us</a>
+            <a class="footer-nav-btn">How it works</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="footer-social"><span class="social-icon x"><i class="bi bi-twitter-x" style="color:#fff"></i></span> X (Twitter)</div>
+          <div class="footer-social"><span class="social-icon fb"><i class="bi bi-facebook" style="color:#fff"></i></span> Facebook</div>
+          <div class="footer-social"><span class="social-icon ig"><i class="bi bi-instagram" style="color:#fff"></i></span> Instagram</div>
+          <div class="footer-social"><span class="social-icon li"><i class="bi bi-linkedin" style="color:#fff"></i></span> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 3 – VERIFICATION DOCUMENTS
+══════════════════════════════════════════════════════ -->
+<div class="page-screen" id="screen3">
+  <div class="step-bar">
+    <button class="back-btn" onclick="goTo('screen2')"><i class="bi bi-arrow-left"></i> Back</button>
+    <span class="step-label">Become a Vendor</span>
+    <span class="step-count">Step 3 of 4</span>
+  </div>
+
+  <div class="content-area">
+    <p class="section-title">Verification Documents</p>
+    <p class="section-sub">Upload your business documents for verification</p>
+
+    <!-- CAC Certificate -->
+    <div class="doc-section">
+      <div class="doc-title">CAC Certificate <span class="badge-required">Required</span></div>
+      <div class="doc-sub">Corporate Affairs Commission registration document</div>
+      <div class="upload-zone" id="zone-cac">
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleUpload(this,'zone-cac','name-cac')" />
+        <i class="bi bi-upload"></i> Click to Upload
+        <span class="file-name" id="name-cac"></span>
+      </div>
+    </div>
+
+    <!-- Business Logo -->
+    <div class="doc-section">
+      <div class="doc-title">Business Logo <span class="badge-required">Required</span></div>
+      <div class="doc-sub">PNG or JPG, min 400×400px</div>
+      <div class="upload-zone" id="zone-logo">
+        <input type="file" accept=".jpg,.jpeg,.png" onchange="handleUpload(this,'zone-logo','name-logo')" />
+        <i class="bi bi-upload"></i> Click to Upload
+        <span class="file-name" id="name-logo"></span>
+      </div>
+    </div>
+
+    <!-- Supporting Documents -->
+    <div class="doc-section">
+      <div class="doc-title">Supporting Documents <span class="badge-required">Required</span></div>
+      <div class="doc-sub">Bvn, Nin and Passport</div>
+      <div class="upload-zone" id="zone-support">
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleUpload(this,'zone-support','name-support')" />
+        <i class="bi bi-upload"></i> Click to Upload
+        <span class="file-name" id="name-support"></span>
+      </div>
+    </div>
+
+    <button class="btn-primary-ev" onclick="goTo('screen4')">Next: Review &amp; Submit &rarr;</button>
+  </div>
+
+  <footer class="footer-ev">
+    <div class="container-fluid px-0">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">Evemantik</div>
+          <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+          <div class="footer-email-row">
+            <input class="footer-email-input" type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="d-flex flex-column gap-3">
+            <a class="footer-nav-btn">Homepage</a>
+            <a class="footer-nav-btn">About Us</a>
+            <a class="footer-nav-btn">How it works</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="footer-social"><span class="social-icon x"><i class="bi bi-twitter-x" style="color:#fff"></i></span> X (Twitter)</div>
+          <div class="footer-social"><span class="social-icon fb"><i class="bi bi-facebook" style="color:#fff"></i></span> Facebook</div>
+          <div class="footer-social"><span class="social-icon ig"><i class="bi bi-instagram" style="color:#fff"></i></span> Instagram</div>
+          <div class="footer-social"><span class="social-icon li"><i class="bi bi-linkedin" style="color:#fff"></i></span> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 4 – REVIEW & SUBMIT
+══════════════════════════════════════════════════════ -->
+<div class="page-screen" id="screen4">
+  <div class="step-bar">
+    <button class="back-btn" onclick="goTo('screen3')"><i class="bi bi-arrow-left"></i> Back</button>
+    <span class="step-label">Become a Vendor</span>
+    <span class="step-count">Step 4 of 4</span>
+  </div>
+
+  <div class="content-area">
+    <p class="section-title">Review &amp; Submit</p>
+    <p class="section-sub">Confirm your application details before submitting</p>
+
+    <div class="review-card">
+      <div class="review-card-head">Business Details</div>
+      <div class="review-row">
+        <span class="review-row-label">Business Name</span>
+        <span class="review-row-val" id="rv-name">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-row-label">Category</span>
+        <span class="review-row-val" id="rv-cat">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-row-label">Email</span>
+        <span class="review-row-val" id="rv-email">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-row-label">Phone</span>
+        <span class="review-row-val" id="rv-phone">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-row-label">Documents</span>
+        <span class="review-row-val" id="rv-docs">0/3 uploaded</span>
+      </div>
+    </div>
+
+    <div class="terms-banner">
+      By submitting, you agree to Evemantik's Vendor <a href="#">Terms of Service</a> and confirm that all information provided is accurate.
+    </div>
+
+    <button class="btn-primary-ev" onclick="submitApp()">Submit Application &rarr;</button>
+  </div>
+
+  <footer class="footer-ev">
+    <div class="container-fluid px-0">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">Evemantik</div>
+          <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+          <div class="footer-email-row">
+            <input class="footer-email-input" type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="d-flex flex-column gap-3">
+            <a href="./new.html" class="footer-nav-btn">Homepage</a>
+            <a href="./about-us.html"footer-nav-btn">About Us</a>
+            <a class="footer-nav-btn">How it works</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="footer-social"><span class="social-icon x"><i class="bi bi-twitter-x" style="color:#fff"></i></span> X (Twitter)</div>
+          <div class="footer-social"><span class="social-icon fb"><i class="bi bi-facebook" style="color:#fff"></i></span> Facebook</div>
+          <div class="footer-social"><span class="social-icon ig"><i class="bi bi-instagram" style="color:#fff"></i></span> Instagram</div>
+          <div class="footer-social"><span class="social-icon li"><i class="bi bi-linkedin" style="color:#fff"></i></span> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="./policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms and Conditions</a>
+        <a href="./contact-support.html">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 5 – APPLICATION SUBMITTED
+══════════════════════════════════════════════════════ -->
+<div class="page-screen" id="screen5">
+  <div class="content-area" style="padding-top:20px">
+    <div class="status-hero">
+      <div class="status-icon-wrap">
+        <i class="bi bi-check-circle" style="color:#3b82f6"></i>
+      </div>
+      <h2>Application Submitted!</h2>
+      <p>We've received your vendor application. Our team will review it within 24–48 hours.</p>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-title">Application Timeline</div>
+
+      <div class="timeline-item">
+        <div class="tl-dot done"><i class="bi bi-check"></i></div>
+        <div>
+          <div class="tl-label" style="color:#34a853">Application Submitted</div>
+          <div class="tl-time">Just now</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot">2</div>
+        <div>
+          <div class="tl-label">Document Verification</div>
+          <div class="tl-time">1–2 hours</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot">3</div>
+        <div>
+          <div class="tl-label">Business Review</div>
+          <div class="tl-time">12–24 hours</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot">4</div>
+        <div>
+          <div class="tl-label">Decision Notification</div>
+          <div class="tl-time">24–48 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="./vendor_profile.html " style="text-decoration:none;">
+      <button class="btn-view-status">View profile</button>
+    </a>
+    
+  </div>
+
+  <footer class="footer-ev">
+    <div class="container-fluid px-0">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">Evemantik</div>
+          <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+          <div class="footer-email-row">
+            <input class="footer-email-input" type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="d-flex flex-column gap-3">
+            <a class="footer-nav-btn">Homepage</a>
+            <a class="footer-nav-btn">About Us</a>
+            <a class="footer-nav-btn">How it works</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="footer-social"><span class="social-icon x"><i class="bi bi-twitter-x" style="color:#fff"></i></span> X (Twitter)</div>
+          <div class="footer-social"><span class="social-icon fb"><i class="bi bi-facebook" style="color:#fff"></i></span> Facebook</div>
+          <div class="footer-social"><span class="social-icon ig"><i class="bi bi-instagram" style="color:#fff"></i></span> Instagram</div>
+          <div class="footer-social"><span class="social-icon li"><i class="bi bi-linkedin" style="color:#fff"></i></span> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 6 – APPLICATION UNDER REVIEW
+══════════════════════════════════════════════════════ -->
+<div class="page-screen" id="screen6">
+  <div class="content-area" style="padding-top:20px">
+    <div class="status-hero">
+      <div class="status-icon-wrap orange">
+        <i class="bi bi-clock" style="color:#e55a00"></i>
+      </div>
+      <h2>Application Under Review</h2>
+      <p>Our team is reviewing your documents. Estimated completion: <strong>24 hours</strong>.</p>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-status">
+        <span class="progress-dot"></span>
+        Review in progress
+      </div>
+      <div class="prog-bar-track">
+        <div class="prog-bar-fill" id="progFill"></div>
+      </div>
+      <div class="prog-caption">45% complete · Reviewing documents</div>
+    </div>
+
+    <button class="btn-primary-ev" onclick="goTo('screen5')" style="background:#1a0e2e">Skip to Approved (Demo)</button>
+  </div>
+
+  <footer class="footer-ev">
+    <div class="container-fluid px-0">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">Evemantik</div>
+          <div class="footer-tagline">Manage events, sell tickets, and connect with trusted vendors all in one place</div>
+          <div class="footer-email-row">
+            <input class="footer-email-input" type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="d-flex flex-column gap-3">
+            <a class="footer-nav-btn">Homepage</a>
+            <a class="footer-nav-btn">About Us</a>
+            <a class="footer-nav-btn">How it works</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 offset-md-1">
+          <div class="footer-social"><span class="social-icon x"><i class="bi bi-twitter-x" style="color:#fff"></i></span> X (Twitter)</div>
+          <div class="footer-social"><span class="social-icon fb"><i class="bi bi-facebook" style="color:#fff"></i></span> Facebook</div>
+          <div class="footer-social"><span class="social-icon ig"><i class="bi bi-instagram" style="color:#fff"></i></span> Instagram</div>
+          <div class="footer-social"><span class="social-icon li"><i class="bi bi-linkedin" style="color:#fff"></i></span> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── State ── */
+  const state = {
+    bizName: '',
+    bizEmail: '',
+    bizPhone: '',
+    bizCat: '',
+    bizBio: '',
+    docsUploaded: 0
+  };
+
+  /* ── Navigation ── */
+  function goTo(screenId) {
+    document.querySelectorAll('.page-screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (screenId === 'screen4') populateReview();
+    if (screenId === 'screen6') animateProgress();
+  }
+
+  function goBack() {
+    // From screen1 "Back" just stays (would navigate to previous page in real app)
+    window.history.back();
+  }
+
+  /* ── Category select ── */
+  function selectCat(el) {
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.bizCat = el.textContent.trim();
+  }
+
+  /* ── Step 2 validation ── */
+  function validateStep2() {
+    const name  = document.getElementById('bizName').value.trim();
+    const email = document.getElementById('bizEmail').value.trim();
+    const phone = document.getElementById('bizPhone').value.trim();
+
+    if (!name)  { highlight('bizName',  'Business name is required'); return; }
+    if (!email) { highlight('bizEmail', 'Contact email is required'); return; }
+    if (!phone) { highlight('bizPhone', 'Phone number is required');  return; }
+
+    state.bizName  = name;
+    state.bizEmail = email;
+    state.bizPhone = phone;
+    state.bizBio   = document.getElementById('bizBio').value.trim();
+
+    goTo('screen3');
+  }
+
+  function highlight(id, msg) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#cc2200';
+    el.focus();
+    el.setAttribute('placeholder', msg);
+    setTimeout(() => {
+      el.style.borderColor = '';
+      el.setAttribute('placeholder', el.dataset.ph || '');
+    }, 2000);
+  }
+
+  /* ── File upload ── */
+  function handleUpload(input, zoneId, nameId) {
+    const files = input.files;
+    if (!files.length) return;
+
+    const names = Array.from(files).map(f => f.name).join(', ');
+    const nameEl = document.getElementById(nameId);
+    nameEl.textContent = ' — ' + names;
+
+    const zone = document.getElementById(zoneId);
+    zone.style.borderColor = '#34a853';
+    zone.style.background  = '#edfdf4';
+
+    // count uploaded zones
+    state.docsUploaded = document.querySelectorAll('.upload-zone[style*="34a853"]').length;
+  }
+
+  /* ── Populate review screen ── */
+  function populateReview() {
+    state.bizName  = document.getElementById('bizName').value.trim()  || '—';
+    state.bizEmail = document.getElementById('bizEmail').value.trim() || '—';
+    state.bizPhone = document.getElementById('bizPhone').value.trim() || '—';
+
+    document.getElementById('rv-name').textContent  = state.bizName;
+    document.getElementById('rv-cat').textContent   = state.bizCat  || '—';
+    document.getElementById('rv-email').textContent = state.bizEmail;
+    document.getElementById('rv-phone').textContent = state.bizPhone;
+
+    const uploaded = document.querySelectorAll('.upload-zone[style*="34a853"]').length;
+    document.getElementById('rv-docs').textContent = uploaded + '/3 uploaded';
+  }
+
+  /* ── Submit ── */
+  function submitApp() {
+    goTo('screen5');
+  }
+
+  /* ── Progress bar animation ── */
+  function animateProgress() {
+    const fill = document.getElementById('progFill');
+    if (!fill) return;
+    fill.style.width = '0%';
+    setTimeout(() => { fill.style.width = '45%'; }, 200);
+  }
+</script>
+</body>
+</html>

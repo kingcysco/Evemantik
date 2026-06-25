@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Event | Evemantik</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #fff;
+        color: #1a1a1a;
+      }
+      :root {
+        --purple: #1e0a3c;
+        --orange: #f97316;
+        --border: #e5e7eb;
+        --grey: #6b7280;
+      }
+
+      /* ════ LAYOUT ════ */
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ════ SIDEBAR ════ */
+      .sidebar {
+        width: 240px;
+        flex-shrink: 0;
+        background: #fff;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+      }
+      .logo-slot {
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .logo-e1 {
+        color: #1e0a3c;
+        font-weight: 900;
+        font-size: 1.2rem;
+      }
+      .logo-e2 {
+        color: var(--orange);
+        font-weight: 900;
+        font-size: 1.2rem;
+      }
+      .logo-rest {
+        font-weight: 900;
+        font-size: 1.2rem;
+        color: #1a1a1a;
+      }
+
+      .sidebar-section {
+        padding: 0 14px;
+      }
+      .sidebar-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #9ca3af;
+        letter-spacing: 1px;
+        margin: 14px 0 6px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        color: #374151;
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-decoration: none;
+        margin-bottom: 1px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        cursor: pointer;
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: left;
+      }
+      .nav-item i {
+        font-size: 1rem;
+        width: 18px;
+        text-align: center;
+        color: #6b7280;
+      }
+      .nav-item:hover {
+        background: #f3f4f6;
+        color: #1a1a1a;
+      }
+      .nav-item:hover i {
+        color: #1a1a1a;
+      }
+      .nav-item.active {
+        background: var(--purple);
+        color: #fff;
+      }
+      .nav-item.active i {
+        color: #fff;
+      }
+
+      .promo-box {
+        background: #f3f4f6;
+        border-radius: 12px;
+        padding: 14px;
+        margin: 10px 14px;
+      }
+      .promo-box h6 {
+        font-size: 0.82rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+        color: #15803d;
+      }
+      .promo-box p {
+        font-size: 0.76rem;
+        color: #6b7280;
+        margin-bottom: 10px;
+      }
+      .btn-green {
+        background: #16a34a;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        width: 100%;
+        cursor: pointer;
+      }
+      .btn-green:hover {
+        background: #15803d;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding: 14px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar-sm {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--purple);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .sf-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .sf-role {
+        font-size: 0.74rem;
+        color: #9ca3af;
+      }
+
+      /* ════ MAIN ════ */
+      .main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 28px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .topbar h1 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin: 0;
+      }
+      .topbar .sub {
+        font-size: 0.82rem;
+        color: var(--grey);
+        margin: 0;
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .search-wrap {
+        position: relative;
+      }
+      .search-wrap input {
+        background: #f3f4f6;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 14px 8px 36px;
+        font-size: 0.83rem;
+        width: 200px;
+      }
+      .search-wrap input:focus {
+        outline: 2px solid var(--purple);
+      }
+      .search-wrap i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+      }
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        background: #f3f4f6;
+        border: none;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: #374151;
+      }
+      .icon-btn .dot {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 7px;
+        height: 7px;
+        background: var(--orange);
+        border-radius: 50%;
+        border: 1.5px solid #fff;
+      }
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: #f3f4f6;
+        border-radius: 50px;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 0.83rem;
+        font-weight: 700;
+        border: none;
+      }
+      .user-chip .avatar-sm {
+        width: 26px;
+        height: 26px;
+        font-size: 0.6rem;
+      }
+
+      /* Content area */
+      .content {
+        padding: 24px 28px;
+      }
+
+      /* ════ STEP WIZARD ════ */
+      .step-wizard {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .step-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .step-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 800;
+        flex-shrink: 0;
+        border: 2px solid var(--border);
+        background: #fff;
+        color: #9ca3af;
+      }
+      .step-circle.active {
+        background: var(--purple);
+        color: #fff;
+        border-color: var(--purple);
+      }
+      .step-circle.done {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+      }
+      .step-label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #9ca3af;
+      }
+      .step-label.active {
+        color: #1a1a1a;
+        font-weight: 800;
+      }
+      .step-label.done {
+        color: #9ca3af;
+      }
+      .step-chevron {
+        color: #9ca3af;
+        font-size: 0.75rem;
+        margin: 0 8px;
+      }
+
+      /* Two-column layout */
+      .create-grid {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 20px;
+        align-items: start;
+      }
+
+      /* ════ FORM CARD ════ */
+      .form-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .form-card-title {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .field-label {
+        font-size: 0.84rem;
+        font-weight: 700;
+        margin-bottom: 7px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #1a1a1a;
+      }
+      .field-label i {
+        color: var(--grey);
+        font-size: 0.9rem;
+      }
+
+      .field-input {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        color: #1a1a1a;
+        background: #fff;
+        transition: border-color 0.2s;
+        margin-bottom: 16px;
+      }
+      .field-input:focus {
+        outline: none;
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px rgba(30, 10, 60, 0.07);
+      }
+      .field-input::placeholder {
+        color: #9ca3af;
+      }
+
+      textarea.field-input {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      /* Category pills */
+      .cat-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .cat-pill {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        padding: 6px 16px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #374151;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .cat-pill:hover {
+        border-color: #9ca3af;
+      }
+      .cat-pill.selected {
+        background: var(--purple);
+        color: #fff;
+        border-color: var(--purple);
+      }
+
+      /* Date/Time row */
+      .date-time-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      /* Upload area */
+      .upload-area {
+        border: 1.5px dashed #d1d5db;
+        border-radius: 10px;
+        padding: 28px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 20px;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .upload-area:hover {
+        border-color: var(--purple);
+        background: #faf9ff;
+      }
+      .upload-area i {
+        font-size: 1.4rem;
+        color: #9ca3af;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .upload-area span {
+        font-size: 0.82rem;
+        color: #9ca3af;
+      }
+      .upload-area.has-image {
+        border-color: #16a34a;
+        background: #f0fdf4;
+      }
+      #bannerPreview {
+        width: 100%;
+        border-radius: 8px;
+        display: none;
+      }
+
+      /* ════ TICKET SETUP ════ */
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+      }
+      .toggle-title {
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+      .toggle-sub {
+        font-size: 0.78rem;
+        color: var(--grey);
+      }
+      .toggle-switch {
+        width: 40px;
+        height: 22px;
+        border-radius: 11px;
+        background: #d1d5db;
+        position: relative;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .toggle-switch.on {
+        background: var(--purple);
+      }
+      .toggle-knob {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        transition: left 0.2s;
+      }
+      .toggle-switch.on .toggle-knob {
+        left: 21px;
+      }
+
+      .qr-info-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+      }
+      .qr-info-title {
+        font-size: 0.9rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .qr-info-sub {
+        font-size: 0.8rem;
+        color: var(--grey);
+      }
+
+      /* ════ REVIEW TABLE ════ */
+      .review-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.88rem;
+      }
+      .review-row:last-child {
+        border-bottom: none;
+      }
+      .review-key {
+        color: var(--grey);
+      }
+      .review-val {
+        font-weight: 700;
+        color: #1a1a1a;
+      }
+
+      /* ════ PREVIEW CARD (right side) ════ */
+      .preview-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .preview-banner {
+        height: 140px;
+        background: #fde8da;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        font-weight: 800;
+        color: #b45309;
+      }
+      .preview-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+      .preview-body {
+        padding: 14px;
+      }
+      .preview-cat-tag {
+        display: inline-block;
+        background: #1a1a1a;
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 50px;
+        margin-bottom: 8px;
+      }
+      .preview-name {
+        font-size: 1rem;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+      .preview-meta {
+        font-size: 0.78rem;
+        color: var(--grey);
+        margin-bottom: 4px;
+      }
+      .preview-price {
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .qr-preview-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-top: 14px;
+        text-align: center;
+      }
+      .qr-preview-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #374151;
+      }
+      .qr-thumb-box {
+        width: 90px;
+        height: 90px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        margin: 0 auto 8px;
+        padding: 8px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        gap: 2px;
+      }
+      .qr-thumb-box span {
+        border-radius: 1px;
+        background: #f97316;
+      }
+      .qr-thumb-box span:nth-child(3n) {
+        opacity: 0.9;
+      }
+      .qr-thumb-box span:nth-child(5n) {
+        opacity: 0.4;
+      }
+      .qr-thumb-box span:nth-child(7n) {
+        opacity: 0.2;
+      }
+      .qr-thumb-box span:nth-child(2n + 1) {
+        opacity: 0.75;
+      }
+      .qr-caption {
+        font-size: 0.74rem;
+        color: #9ca3af;
+      }
+
+      /* ════ BUTTONS ════ */
+      .btn-primary-ce {
+        background: var(--purple);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 13px 28px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-primary-ce:hover {
+        background: #2e1359;
+      }
+      .btn-secondary-ce {
+        background: #f3f4f6;
+        color: #374151;
+        border: none;
+        border-radius: 8px;
+        padding: 13px 28px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-secondary-ce:hover {
+        background: #e5e7eb;
+      }
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .btn-full {
+        width: 100%;
+      }
+
+      /* ════ PUBLISHED SUCCESS ════ */
+      .published-wrap {
+        text-align: center;
+        padding: 80px 20px 40px;
+      }
+      .pub-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin: 0 auto 20px;
+      }
+      .pub-title {
+        font-size: 1.4rem;
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+      .pub-sub {
+        font-size: 0.92rem;
+        color: var(--grey);
+        margin-bottom: 28px;
+      }
+      .pub-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-pub-primary {
+        background: var(--purple);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+      .btn-pub-primary:hover {
+        background: #2e1359;
+      }
+      .btn-pub-secondary {
+        background: #fff;
+        color: #1a1a1a;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+      .btn-pub-secondary:hover {
+        background: #f3f4f6;
+      }
+
+      /* ════ FOOTER ════ */
+      footer.site-footer {
+        background: var(--purple);
+        color: #fff;
+        padding: 44px 28px 24px;
+      }
+      footer.site-footer h3 {
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+      footer.site-footer p {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.7;
+      }
+      .newsletter-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .newsletter-row input {
+        background: transparent;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        border-radius: 8px;
+        padding: 11px 16px;
+        color: #fff;
+        font-size: 0.86rem;
+        flex: 1;
+        min-width: 160px;
+      }
+      .newsletter-row input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .newsletter-row input:focus {
+        outline: none;
+        border-color: #fff;
+      }
+      .btn-subscribe {
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-weight: 700;
+        font-size: 0.86rem;
+        cursor: pointer;
+      }
+      .btn-subscribe:hover {
+        background: #ea580c;
+      }
+      .footer-link-btn {
+        display: block;
+        width: 100%;
+        background: transparent;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        border-radius: 8px;
+        padding: 11px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .footer-link-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .social-row a {
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+      }
+      .social-row a:hover {
+        color: var(--orange);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        margin-top: 28px;
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .footer-bottom a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        margin-left: 18px;
+      }
+      .footer-bottom a:hover {
+        color: #fff;
+      }
+
+      /* ════ HIDDEN ════ */
+      .hidden {
+        display: none !important;
+      }
+
+      /* ════ RESPONSIVE ════ */
+      .sidebar-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.4rem;
+        color: #1a1a1a;
+      }
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1099;
+      }
+      .sidebar-overlay.show {
+        display: block;
+      }
+
+      @media (max-width: 1099.98px) {
+        .create-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 991.98px) {
+        .sidebar {
+          position: fixed;
+          left: -260px;
+          top: 0;
+          height: 100vh;
+          z-index: 1100;
+          transition: left 0.25s;
+          box-shadow: 10px 0 40px rgba(0, 0, 0, 0.15);
+        }
+        .sidebar.open {
+          left: 0;
+        }
+        .sidebar-toggle {
+          display: block;
+        }
+        .search-wrap {
+          display: none;
+        }
+        .topbar {
+          padding: 12px 14px;
+        }
+        .content {
+          padding: 16px 14px;
+        }
+      }
+      @media (max-width: 575.98px) {
+        .date-time-row {
+          grid-template-columns: 1fr;
+        }
+        .btn-row {
+          flex-direction: column;
+        }
+        .pub-actions {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- ════════ SIDEBAR ════════ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="logo-slot">
+          <span class="logo-e1">E</span><span class="logo-rest">veman</span
+          ><span class="logo-e2">tik</span>
+        </div>
+
+        <div class="sidebar-section">
+          <a class="nav-item" href="#"><i class="bi bi-house"></i>Home</a>
+          <a class="nav-item" href="#"
+            ><i class="bi bi-search"></i>Explore Events</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-shop"></i>Vendor Marketplace</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-ticket-perforated"></i>My Tickets</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-bookmark"></i>Saved Events</a
+          >
+          <a class="nav-item" href="#"><i class="bi bi-wallet2"></i>Wallet</a>
+          <a class="nav-item" href="#"
+            ><i class="bi bi-bell"></i>Notification</a
+          >
+          <a class="nav-item" href="#"><i class="bi bi-person"></i>Profile</a>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Organizer</div>
+          <a class="nav-item active" href="#"
+            ><i class="bi bi-plus-lg"></i>Create Event</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-calendar-event"></i>My Events</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-pencil-square"></i>Edit Event</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-people"></i>Attendee List</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-qr-code"></i>Ticket Management</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-bar-chart"></i>Analytics</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-megaphone"></i>Promote Event</a
+          >
+          <a class="nav-item" href="#"
+            ><i class="bi bi-headset"></i>Contact &amp; Support</a
+          >
+        </div>
+
+        <div class="promo-box">
+          <h6>Become a Vendor</h6>
+          <p>List your services and get booked by organizers</p>
+          <button class="btn-green">Get Started</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="avatar-sm">AO</div>
+          <div>
+            <div class="sf-name">Alex Okonkwo</div>
+            <div class="sf-role">Organizer</div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- ════════ MAIN ════════ -->
+      <div class="main">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+              <i class="bi bi-list"></i>
+            </button>
+            <div>
+              <h1>Create Event</h1>
+              <p class="sub">Set up and publish your event</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="search-wrap">
+              <i class="bi bi-search"></i
+              ><input type="text" placeholder="Search events, people..." />
+            </div>
+            <button class="icon-btn">
+              <i class="bi bi-bell"></i><span class="dot"></span>
+            </button>
+            <button class="user-chip">
+              <div class="avatar-sm">AO</div>
+              Alex <i class="bi bi-chevron-down" style="font-size: 0.6rem"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ══ STEPS CONTENT ══ -->
+        <div class="content">
+          <!-- Step wizard (hidden on published screen) -->
+          <div class="step-wizard" id="stepWizard">
+            <div class="step-item">
+              <div class="step-circle active" id="sc1">1</div>
+              <span class="step-label active" id="sl1">Event Details</span>
+            </div>
+            <i class="bi bi-chevron-right step-chevron"></i>
+            <div class="step-item">
+              <div class="step-circle" id="sc2">2</div>
+              <span class="step-label" id="sl2">Ticket Setup</span>
+            </div>
+            <i class="bi bi-chevron-right step-chevron"></i>
+            <div class="step-item">
+              <div class="step-circle" id="sc3">3</div>
+              <span class="step-label" id="sl3">Publish</span>
+            </div>
+          </div>
+
+          <!-- ── STEP 1: Event Details ── -->
+          <div id="step1" class="create-grid">
+            <div class="form-card">
+              <div class="form-card-title">Event Details</div>
+
+              <label class="field-label"
+                ><i class="bi bi-tag"></i>Event Name</label
+              >
+              <input
+                type="text"
+                class="field-input"
+                id="eventName"
+                placeholder="e.g. Lagos Tech Summit 2026"
+              />
+
+              <label class="field-label">Description</label>
+              <textarea
+                class="field-input"
+                id="eventDesc"
+                placeholder="Tell attendees what your event is about…"
+              ></textarea>
+
+              <label class="field-label"
+                ><i class="bi bi-tag"></i>Category</label
+              >
+              <div class="cat-pills" id="catPills">
+                <button class="cat-pill" onclick="selectCat(this)">
+                  Music
+                </button>
+                <button class="cat-pill" onclick="selectCat(this)">Tech</button>
+                <button class="cat-pill" onclick="selectCat(this)">
+                  Business
+                </button>
+                <button class="cat-pill" onclick="selectCat(this)">
+                  School
+                </button>
+                <button class="cat-pill" onclick="selectCat(this)">Art</button>
+                <button class="cat-pill" onclick="selectCat(this)">Food</button>
+                <button class="cat-pill" onclick="selectCat(this)">
+                  Sports
+                </button>
+                <button class="cat-pill" onclick="selectCat(this)">
+                  Comedy
+                </button>
+                <button class="cat-pill" onclick="selectCat(this)">
+                  Health
+                </button>
+              </div>
+
+              <div class="date-time-row">
+                <div>
+                  <label class="field-label"
+                    ><i class="bi bi-calendar3"></i>Date</label
+                  >
+                  <input
+                    type="date"
+                    class="field-input"
+                    id="eventDate"
+                    style="margin-bottom: 0"
+                  />
+                </div>
+                <div>
+                  <label class="field-label"
+                    ><i class="bi bi-clock"></i>Time</label
+                  >
+                  <input
+                    type="time"
+                    class="field-input"
+                    id="eventTime"
+                    style="margin-bottom: 0"
+                  />
+                </div>
+              </div>
+              <div style="margin-top: 16px"></div>
+
+              <label class="field-label"
+                ><i class="bi bi-geo-alt"></i>Location</label
+              >
+              <input
+                type="text"
+                class="field-input"
+                id="eventLocation"
+                placeholder="Venue name, city"
+              />
+
+              <!-- Banner upload -->
+              <div
+                class="upload-area"
+                id="uploadArea"
+                onclick="document.getElementById('bannerInput').click()"
+              >
+                <i class="bi bi-upload"></i>
+                <span>Upload event banner image</span>
+                <img id="bannerPreview" src="" alt="Banner preview" />
+              </div>
+              <input
+                type="file"
+                id="bannerInput"
+                accept="image/*"
+                style="display: none"
+                onchange="handleBanner(this)"
+              />
+
+              <a href="./evemantik-create-event (1).html">
+                <button class="btn-primary-ce btn-full" >
+                  Continue
+                </button>
+              </a>
+            </div>
+
+            <!-- Preview card -->
+            <div>
+              <div class="preview-card">
+                <div class="preview-banner" id="previewBanner">
+                  <img id="previewBannerImg" src="" alt="" />
+                  <span id="previewBannerText">Event Banner</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-cat-tag" id="previewCat">Category</div>
+                  <div class="preview-name" id="previewName">Event Name</div>
+                  <div class="preview-meta" id="previewMeta">
+                    Date TBD · Location TBD
+                  </div>
+                  <div class="preview-price" id="previewPrice">Free</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── STEP 2: Ticket Setup ── -->
+          <div id="step2" class="create-grid hidden">
+            <div class="form-card">
+              <div class="form-card-title">Ticket Setup</div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">Free Event</div>
+                  <div class="toggle-sub">Free admission</div>
+                </div>
+                <div
+                  class="toggle-switch on"
+                  id="freeToggle"
+                  onclick="toggleFree()"
+                >
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+
+              <!-- Paid price (shown when not free) -->
+              <div id="priceField" class="hidden">
+                <label class="field-label">Ticket Price (₦)</label>
+                <input
+                  type="number"
+                  class="field-input"
+                  id="ticketPrice"
+                  placeholder="e.g. 5000"
+                />
+              </div>
+
+              <label class="field-label"
+                ><i class="bi bi-people"></i>Ticket Limit</label
+              >
+              <input
+                type="number"
+                class="field-input"
+                id="ticketLimit"
+                placeholder="e.g. 100"
+                value="101"
+              />
+
+              <div class="qr-info-box">
+                <div class="qr-info-title">QR Code System</div>
+                <div class="qr-info-sub">
+                  Each ticket gets a unique QR code generated upon purchase.
+                  Scan at entry for instant check-in.
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-secondary-ce" onclick="goToStep1()">
+                  Back
+                </button>
+                <button
+                  class="btn-primary-ce"
+                  style="flex: 1"
+                  onclick="goToStep3()"
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview card step 2 -->
+            <div>
+              <div class="preview-card">
+                <div class="preview-banner" id="previewBanner2">
+                  <img id="previewBannerImg2" src="" alt="" />
+                  <span id="previewBannerText2">Event Banner</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-cat-tag" id="previewCat2">Category</div>
+                  <div class="preview-name" id="previewName2">Event Name</div>
+                  <div class="preview-meta" id="previewMeta2">
+                    Date TBD · Location TBD
+                  </div>
+                  <div class="preview-price" id="previewPrice2">Free</div>
+                </div>
+              </div>
+              <div class="qr-preview-card">
+                <div class="qr-preview-title">Ticket QR Preview</div>
+                <div class="qr-thumb-box">
+                  <span></span><span></span><span></span><span></span
+                  ><span></span> <span></span><span></span><span></span
+                  ><span></span><span></span> <span></span><span></span
+                  ><span></span><span></span><span></span> <span></span
+                  ><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span
+                  ><span></span>
+                </div>
+                <div class="qr-caption">QR preview · Unique per ticket</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── STEP 3: Review & Publish ── -->
+          <div id="step3" class="create-grid hidden">
+            <div class="form-card">
+              <div class="form-card-title">Review &amp; Publish</div>
+
+              <div class="review-row">
+                <span class="review-key">Event Name</span>
+                <span class="review-val" id="rv-name">—</span>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Category</span>
+                <span class="review-val" id="rv-cat">—</span>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Date &amp; Time</span>
+                <span class="review-val" id="rv-datetime">—</span>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Location</span>
+                <span class="review-val" id="rv-location">—</span>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Ticket Type</span>
+                <span class="review-val" id="rv-ticket">Free</span>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Capacity</span>
+                <span class="review-val" id="rv-capacity">—</span>
+              </div>
+
+              <div class="btn-row" style="margin-top: 20px">
+                <button class="btn-secondary-ce" onclick="goToStep2()">
+                  Back
+                </button>
+                <button
+                  class="btn-primary-ce"
+                  style="flex: 1"
+                  onclick="publishEvent()"
+                >
+                  🚀 Publish Event
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview card step 3 -->
+            <div>
+              <div class="preview-card">
+                <div class="preview-banner" id="previewBanner3">
+                  <img id="previewBannerImg3" src="" alt="" />
+                  <span id="previewBannerText3">Event Banner</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-cat-tag" id="previewCat3">Category</div>
+                  <div class="preview-name" id="previewName3">Event Name</div>
+                  <div class="preview-meta" id="previewMeta3">
+                    Date TBD · Location TBD
+                  </div>
+                  <div class="preview-price" id="previewPrice3">Free</div>
+                </div>
+              </div>
+              <div class="qr-preview-card">
+                <div class="qr-preview-title">Ticket QR Preview</div>
+                <div class="qr-thumb-box">
+                  <span></span><span></span><span></span><span></span
+                  ><span></span> <span></span><span></span><span></span
+                  ><span></span><span></span> <span></span><span></span
+                  ><span></span><span></span><span></span> <span></span
+                  ><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span
+                  ><span></span>
+                </div>
+                <div class="qr-caption">QR preview · Unique per ticket</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── PUBLISHED SUCCESS ── -->
+          <div id="stepPublished" class="hidden">
+            <div class="published-wrap">
+              <div class="pub-icon"><i class="bi bi-check-lg"></i></div>
+              <div class="pub-title">Event Published! 🎉</div>
+              <div class="pub-sub" id="pubSub">
+                "Your Event" is now live. Share it and start receiving
+                attendees.
+              </div>
+              <div class="pub-actions">
+                <button
+                  class="btn-pub-primary"
+                  onclick="alert('Navigating to My Events…')"
+                >
+                  View My Events
+                </button>
+                <button class="btn-pub-secondary" onclick="resetForm()">
+                  Create Another
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /content -->
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <h3>Evemantik</h3>
+              <p>
+                Manage events, sell tickets, and connect with trusted vendors
+                all in one place
+              </p>
+              <div class="newsletter-row">
+                <input type="email" placeholder="Your Email" />
+                <button class="btn-subscribe">Subscribe</button>
+              </div>
+            </div>
+            <div class="col-lg-3">
+              <a href="./new.html" style="text-decoration: none;"">
+                 <button class="footer-link-btn">Homepage</button>
+              </a>
+             
+              <a href="./about-us.html" style="text-decoration: none;">
+                 <button class="footer-link-btn">About Us</button>
+              </a>
+             
+              <button class="footer-link-btn">How it works</button>
+            </div>
+            <div class="col-lg-3 offset-lg-2 social-row">
+              <a href="#"><i class="bi bi-twitter-x"></i> X (Twitter)</a>
+              <a href="#"><i class="bi bi-facebook"></i> Facebook</a>
+              <a href="#"><i class="bi bi-instagram"></i> Instagram</a>
+              <a href="#"><i class="bi bi-linkedin"></i> Linkedin</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <div>2026 Evemantik All right reserved</div>
+            <div>
+              <a href="./policy.html">Privacy Policy</a>
+              <a href="./terms.html">Terms and Conditions</a>
+              <a href="#">Contact Support</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <!-- /main -->
+    </div>
+    <!-- /app -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+      /* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+      let state = {
+        name: "",
+        desc: "",
+        cat: "",
+        date: "",
+        time: "",
+        location: "",
+        bannerSrc: "",
+        isFree: true,
+        price: "",
+        limit: "101",
+        currentStep: 1,
+      };
+
+      /* ══════════════════════════════════════
+   SIDEBAR TOGGLE
+══════════════════════════════════════ */
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
+      }
+      document
+        .getElementById("sidebarOverlay")
+        .addEventListener("click", () => {
+          document.getElementById("sidebar").classList.remove("open");
+          document.getElementById("sidebarOverlay").classList.remove("show");
+        });
+
+      /* ══════════════════════════════════════
+   CATEGORY SELECTION
+══════════════════════════════════════ */
+      function selectCat(el) {
+        document
+          .querySelectorAll(".cat-pill")
+          .forEach((p) => p.classList.remove("selected"));
+        el.classList.add("selected");
+        state.cat = el.textContent;
+        updatePreviews();
+      }
+
+      /* ══════════════════════════════════════
+   BANNER UPLOAD
+══════════════════════════════════════ */
+      function handleBanner(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          state.bannerSrc = e.target.result;
+          // Step 1 preview
+          document.getElementById("bannerPreview").src = e.target.result;
+          document.getElementById("bannerPreview").style.display = "block";
+          document.getElementById("uploadArea").classList.add("has-image");
+          updatePreviews();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* ══════════════════════════════════════
+   LIVE PREVIEW UPDATE
+══════════════════════════════════════ */
+      function updatePreviews() {
+        state.name =
+          document.getElementById("eventName").value.trim() || "Event Name";
+        state.date = document.getElementById("eventDate").value;
+        state.time = document.getElementById("eventTime").value;
+        state.location = document.getElementById("eventLocation").value.trim();
+
+        const meta = [
+          state.date ? formatDate(state.date) : "Date TBD",
+          state.location || "Location TBD",
+        ].join(" · ");
+
+        const price = state.isFree
+          ? "Free"
+          : "₦" + (document.getElementById("ticketPrice")?.value || "0");
+
+        [1, 2, 3].forEach((n) => {
+          const img = document.getElementById("previewBannerImg" + n);
+          const txt = document.getElementById("previewBannerText" + n);
+          if (state.bannerSrc) {
+            img.src = state.bannerSrc;
+            img.style.display = "block";
+            txt.style.display = "none";
+          } else {
+            img.style.display = "none";
+            txt.style.display = "";
+          }
+          const catEl = document.getElementById("previewCat" + n);
+          if (catEl) catEl.textContent = state.cat || "Category";
+          const nameEl = document.getElementById("previewName" + n);
+          if (nameEl) nameEl.textContent = state.name;
+          const metaEl = document.getElementById("previewMeta" + n);
+          if (metaEl) metaEl.textContent = meta;
+          const priceEl = document.getElementById("previewPrice" + n);
+          if (priceEl) priceEl.textContent = price;
+        });
+      }
+
+      /* Live update on input change */
+      ["eventName", "eventDate", "eventTime", "eventLocation"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updatePreviews);
+      });
+
+      function formatDate(d) {
+        if (!d) return "Date TBD";
+        const dt = new Date(d + "T00:00:00");
+        return dt.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        });
+      }
+
+      /* ══════════════════════════════════════
+   FREE / PAID TOGGLE
+══════════════════════════════════════ */
+      function toggleFree() {
+        state.isFree = !state.isFree;
+        const toggle = document.getElementById("freeToggle");
+        toggle.classList.toggle("on", state.isFree);
+        document
+          .getElementById("priceField")
+          .classList.toggle("hidden", state.isFree);
+        updatePreviews();
+      }
+
+      /* ══════════════════════════════════════
+   STEP NAVIGATION
+══════════════════════════════════════ */
+      function setWizardStep(n) {
+        // Update circle + label styles
+        for (let i = 1; i <= 3; i++) {
+          const circle = document.getElementById("sc" + i);
+          const label = document.getElementById("sl" + i);
+          circle.classList.remove("active", "done");
+          label.classList.remove("active", "done");
+          if (i < n) {
+            circle.classList.add("done");
+            circle.innerHTML =
+              '<i class="bi bi-check-lg" style="font-size:.8rem"></i>';
+            label.classList.add("done");
+          } else if (i === n) {
+            circle.classList.add("active");
+            circle.textContent = i;
+            label.classList.add("active");
+          } else {
+            circle.textContent = i;
+          }
+        }
+      }
+
+      function showStep(n) {
+        ["step1", "step2", "step3", "stepPublished"].forEach((id) => {
+          document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById("stepWizard").classList.remove("hidden");
+
+        if (n === "published") {
+          document.getElementById("stepPublished").classList.remove("hidden");
+          document.getElementById("stepWizard").classList.add("hidden");
+        } else {
+          document.getElementById("step" + n).classList.remove("hidden");
+          setWizardStep(n);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function goToStep1() {
+        showStep(1);
+      }
+
+      function goToStep2() {
+        // Validate step 1
+        const name = document.getElementById("eventName").value.trim();
+        if (!name) {
+          alert("Please enter an event name.");
+          return;
+        }
+        if (!state.cat) {
+          alert("Please select a category.");
+          return;
+        }
+        const date = document.getElementById("eventDate").value;
+        if (!date) {
+          alert("Please select a date.");
+          return;
+        }
+        const loc = document.getElementById("eventLocation").value.trim();
+        if (!loc) {
+          alert("Please enter a location.");
+          return;
+        }
+
+        state.name = name;
+        state.date = date;
+        state.time = document.getElementById("eventTime").value;
+        state.location = loc;
+        state.limit = document.getElementById("ticketLimit").value;
+
+        updatePreviews();
+        showStep(2);
+      }
+
+      function goToStep3() {
+        const limit = document.getElementById("ticketLimit").value.trim();
+        if (!limit || parseInt(limit) < 1) {
+          alert("Please enter a valid ticket limit.");
+          return;
+        }
+        if (!state.isFree) {
+          const price = document.getElementById("ticketPrice").value.trim();
+          if (!price || parseFloat(price) <= 0) {
+            alert("Please enter a valid ticket price.");
+            return;
+          }
+          state.price = price;
+        }
+        state.limit = limit;
+
+        // Populate review
+        document.getElementById("rv-name").textContent = state.name || "—";
+        document.getElementById("rv-cat").textContent = state.cat || "—";
+        document.getElementById("rv-datetime").textContent =
+          (state.date ? formatDate(state.date) : "—") +
+          (state.time ? " · " + state.time : "");
+        document.getElementById("rv-location").textContent =
+          state.location || "—";
+        document.getElementById("rv-ticket").textContent = state.isFree
+          ? "Free"
+          : "₦" + state.price;
+        document.getElementById("rv-capacity").textContent =
+          state.limit + " attendees";
+
+        updatePreviews();
+        showStep(3);
+      }
+
+      function publishEvent() {
+        document.getElementById("pubSub").textContent =
+          '"' +
+          (state.name || "Your Event") +
+          '" is now live. Share it and start receiving attendees.';
+        showStep("published");
+      }
+
+      function resetForm() {
+        // Reset all fields
+        [
+          "eventName",
+          "eventDate",
+          "eventTime",
+          "eventLocation",
+          "eventDesc",
+          "ticketLimit",
+          "ticketPrice",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        document.getElementById("ticketLimit").value = "101";
+
+        document
+          .querySelectorAll(".cat-pill")
+          .forEach((p) => p.classList.remove("selected"));
+        document.getElementById("bannerPreview").style.display = "none";
+        document.getElementById("bannerPreview").src = "";
+        document.getElementById("uploadArea").classList.remove("has-image");
+        document.getElementById("bannerInput").value = "";
+
+        state = {
+          name: "",
+          desc: "",
+          cat: "",
+          date: "",
+          time: "",
+          location: "",
+          bannerSrc: "",
+          isFree: true,
+          price: "",
+          limit: "101",
+          currentStep: 1,
+        };
+
+        // Reset free toggle
+        document.getElementById("freeToggle").classList.add("on");
+        document.getElementById("priceField").classList.add("hidden");
+
+        updatePreviews();
+        showStep(1);
+      }
+
+      /* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+      showStep(1);
+    </script>
+  </body>
+</html>

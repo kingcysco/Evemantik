@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wallet · Evemantik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --bg:#f7f7fb; --surface:#fff; --ink:#0f1020; --muted:#6b7280;
+    --line:#eceef3; --brand:#2a0a4a; --brand-2:#4b1d8e;
+    --accent:#ff5a1f; --green:#16a34a; --red:#dc2626; --blue:#2563eb; --yellow:#eab308; --violet:#7c3aed;
+    --sidebar:300px; --radius:14px; --shadow:0 8px 24px rgba(15,16,32,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* Layout */
+  .app{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:100vh}
+  .sidebar{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:8px;padding:22px 22px 14px;font-weight:800;font-size:22px}
+  .brand .e{color:var(--accent)}
+  .brand .tik{color:var(--accent)}
+  .nav{padding:6px 10px;flex:1}
+  .nav a, .nav button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:#1f2230;font-size:14.5px;width:100%;text-align:left}
+  .nav a:hover,.nav button:hover{background:#f3f1fa}
+  .nav a.active{background:var(--brand);color:#fff}
+  .nav .label{font-size:12px;text-transform:uppercase;color:#9aa0ad;padding:14px 14px 6px;letter-spacing:.06em}
+  .promo{margin:12px;padding:14px;background:#eafff3;border:1px solid #c7f0d8;border-radius:12px}
+  .promo h4{margin:0 0 4px;color:#0a7c3a;font-size:14px}
+  .promo p{margin:0 0 10px;font-size:12.5px;color:#365e49}
+  .promo .btn{display:inline-block;background:#16a34a;color:#fff;padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px}
+  .user{display:flex;gap:10px;align-items:center;padding:14px;border-top:1px solid var(--line)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+  .user small{display:block;color:var(--muted);font-size:12px}
+
+  /* Topbar */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{display:flex;align-items:center;gap:14px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line)}
+  .hamburger{display:none;background:#fff;border:1px solid var(--line);padding:8px;border-radius:10px}
+  .ttitle h1{margin:0;font-size:20px}
+  .ttitle p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .topbar .grow{flex:1}
+  .search{display:flex;align-items:center;gap:8px;background:#f3f4f8;padding:8px 14px;border-radius:999px;min-width:260px;color:var(--muted)}
+  .search input{border:none;background:transparent;outline:none;font-size:13.5px;flex:1}
+  .bell{position:relative;background:#fff;border:1px solid var(--line);padding:8px;border-radius:10px}
+  .bell::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--accent);border-radius:50%}
+  .me{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px}
+
+  /* Page */
+  .page{padding:24px 28px;max-width:1200px;width:100%}
+  .tabs{display:inline-flex;background:#f1f2f6;padding:6px;border-radius:999px;gap:4px;margin-bottom:18px;flex-wrap:wrap}
+  .tabs button{padding:9px 18px;border-radius:999px;font-weight:600;font-size:13.5px;color:#5b6172}
+  .tabs button.active{background:#fff;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+
+  /* Overview */
+  .balance{background:linear-gradient(135deg,#2a0a4a,#4b1d8e 70%,#b9a8d6);color:#fff;border-radius:18px;padding:28px;box-shadow:var(--shadow);margin-bottom:18px}
+  .balance .lbl{opacity:.85;font-size:13px}
+  .balance .amt{font-size:42px;font-weight:800;margin:6px 0 8px}
+  .balance .sub{display:flex;align-items:center;gap:6px;opacity:.85;font-size:13px;margin-bottom:18px}
+  .balance .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .balance .actions button{background:rgba(255,255,255,.16);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+  .balance .actions button:hover{background:rgba(255,255,255,.26)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  .stat{background:#fff;padding:18px;border-radius:14px;border:1px solid var(--line)}
+  .stat .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px}
+  .stat .v{font-size:22px;font-weight:800}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:2px}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .panel h3{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+  .panel h3 a{font-size:13px;color:var(--accent);font-weight:600;cursor:pointer}
+  .tx{display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;background:#f5f6fa;margin-bottom:8px}
+  .tx .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+  .tx .info{flex:1;min-width:0}
+  .tx .info b{font-size:14px;display:block}
+  .tx .info small{color:var(--muted);font-size:12px}
+  .tx .meta{text-align:right;font-size:13px}
+  .tx .meta .amt{font-weight:700}
+  .tx .meta .tag{font-size:11.5px;font-weight:600}
+  .pos{color:var(--green)} .neg{color:var(--red)} .ref{color:var(--blue)}
+  .ico-red{background:#fde2e2;color:#dc2626}
+  .ico-green{background:#dcfce7;color:#16a34a}
+  .ico-yellow{background:#fef3c7;color:#b45309}
+  .ico-violet{background:#ede9fe;color:#7c3aed}
+
+  /* Add Funds */
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+  .card h3{margin:0 0 14px;font-size:15.5px}
+  .amount-input{display:flex;align-items:center;gap:10px;background:#f3f4f8;padding:18px 20px;border-radius:12px;border:1px solid var(--line)}
+  .amount-input .naira{font-size:22px;font-weight:700;color:#4b1d8e}
+  .amount-input input{flex:1;border:none;background:transparent;outline:none;font-size:22px;font-weight:600;color:#1f2230}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .quick button{background:#eef0f5;padding:12px;border-radius:999px;font-weight:600;font-size:13.5px;color:#1f2230}
+  .quick button:hover,.quick button.active{background:#2a0a4a;color:#fff}
+  .pm{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .pm.active{border-color:#2a0a4a;background:#faf7ff}
+  .pm .ico{width:34px;height:34px;border-radius:8px;background:#f3f4f8;display:grid;place-items:center;color:#4b1d8e}
+  .pm .name{flex:1;font-weight:600;font-size:14px}
+  .pm .radio{width:18px;height:18px;border-radius:50%;border:2px solid #c8ccd6;display:grid;place-items:center}
+  .pm.active .radio{border-color:#2a0a4a}
+  .pm.active .radio::after{content:"";width:9px;height:9px;border-radius:50%;background:#2a0a4a}
+  .continue{width:100%;background:#e9eaee;color:#9aa0ad;padding:16px;border-radius:12px;font-weight:700;font-size:15px;margin-top:8px;cursor:not-allowed}
+  .continue.ready{background:var(--accent);color:#fff;cursor:pointer}
+
+  /* Transaction History */
+  .filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .filters button{padding:8px 22px;border-radius:999px;background:#f1f2f6;font-weight:600;font-size:13.5px;color:#5b6172}
+  .filters button.active{background:#0f1020;color:#fff}
+  .tx-row{display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+
+  /* Tabs hide/show */
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* Footer */
+  footer{background:#1b0533;color:#fff;padding:48px 28px 22px;margin-top:auto}
+  .foot-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot-grid h4{margin:0 0 10px;font-size:22px;font-weight:800}
+  .foot-grid p{color:#cdb8e6;font-size:14px;line-height:1.6;max-width:380px}
+  .subscribe{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .subscribe input{flex:1;min-width:200px;padding:14px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:#fff;outline:none;font-size:14px}
+  .subscribe button{background:var(--accent);color:#fff;padding:14px 26px;border-radius:10px;font-weight:700}
+  .foot-col a{display:block;border:1.5px solid var(--accent);padding:12px 22px;border-radius:10px;margin-bottom:12px;text-align:center;font-weight:600;cursor:pointer}
+  .foot-col.social a{border:none;text-align:left;padding:6px 0;display:flex;align-items:center;gap:12px}
+  .foot-col.social .ico{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+  .foot-bottom{max-width:1200px;margin:36px auto 0;border-top:1px solid #3a1b58;padding-top:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#cdb8e6}
+  .foot-bottom a{cursor:pointer}
+
+  /* Toast */
+  .toast{position:fixed;bottom:24px;right:24px;background:#0f1020;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;box-shadow:0 8px 22px rgba(0,0,0,.2);opacity:0;transform:translateY(8px);transition:.25s;z-index:99}
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  /* Overlay */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50}
+  .overlay.show{display:block}
+
+  /* Responsive */
+  @media (max-width: 960px){
+    .stats{grid-template-columns:1fr 1fr}
+    .search{min-width:0;width:160px}
+  }
+  @media (max-width: 820px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:fixed;left:0;top:0;width:280px;z-index:60;transform:translateX(-100%);transition:.25s}
+    .sidebar.open{transform:translateX(0)}
+    .hamburger{display:inline-flex}
+    .search{display:none}
+    .stats{grid-template-columns:1fr}
+    .balance .amt{font-size:32px}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    .quick{grid-template-columns:1fr 1fr}
+    .me span{display:none}
+  }
+  @media (max-width: 480px){
+    .page{padding:16px}
+    .topbar{padding:14px}
+    .balance{padding:20px}
+    .tx .meta{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="e" style="font-style:italic">E</span><span>vemantik</span></div>
+    <nav class="nav">
+      <a data-nav="Home" data-sub="Welcome back"><i data-lucide="home"></i> Home</a>
+      <a data-nav="Explore Events" data-sub="Discover events"><i data-lucide="search"></i> Explore Events</a>
+      <a data-nav="Vendor Marketplace" data-sub="Browse vendors"><i data-lucide="store"></i> Vendor Marketplace</a>
+      <a data-nav="My Tickets" data-sub="Your tickets"><i data-lucide="ticket"></i> My Tickets</a>
+      <a data-nav="Saved Events" data-sub="Your favorites"><i data-lucide="bookmark"></i> Saved Events</a>
+      <a class="active" data-nav="Wallet" data-sub="Manage your balance and transactions"><i data-lucide="wallet"></i> Wallet</a>
+      <a data-nav="Notification" data-sub="Your alerts"><i data-lucide="bell"></i> Notification</a>
+      <a data-nav="Profile" data-sub="Your account"><i data-lucide="user"></i> Profile</a>
+      <div class="label">Organizer</div>
+      <a data-nav="Create Event" data-sub="Build a new event"><i data-lucide="plus"></i> Create Event</a>
+      <a data-nav="My Events" data-sub="Manage events"><i data-lucide="calendar"></i> My Events</a>
+      <a data-nav="Edit Event" data-sub="Update event"><i data-lucide="edit"></i> Edit Event</a>
+      <a data-nav="Attendee List" data-sub="View attendees"><i data-lucide="users"></i> Attendee List</a>
+      <a data-nav="Ticket Management" data-sub="Manage tickets"><i data-lucide="qr-code"></i> Ticket Management</a>
+      <a data-nav="Analytics" data-sub="Performance"><i data-lucide="bar-chart-3"></i> Analytics</a>
+      <a data-nav="Promote Event" data-sub="Boost reach"><i data-lucide="megaphone"></i> Promote Event</a>
+      <a data-nav="Contact & Support" data-sub="Get help"><i data-lucide="headphones"></i> Contact & Support</a>
+    </nav>
+    <div class="promo">
+      <h4>Become a Vendor</h4>
+      <p>List your services and get booked by organizers</p>
+      <a class="btn" onclick="toast('Vendor onboarding starting…')">Get Started</a>
+    </div>
+    <div class="user">
+      <div class="avatar">OM</div>
+      <div><b style="font-size:13.5px">Olusola Moradeyo</b><small>Organizer</small></div>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()"><i data-lucide="menu"></i></button>
+      <div class="ttitle">
+        <h1 id="pageTitle">Wallet</h1>
+        <p id="pageSub">Manage your balance and transactions</p>
+      </div>
+      <div class="grow"></div>
+      <div class="search"><i data-lucide="search" style="width:16px"></i><input placeholder="Search events, people..." /></div>
+      <button class="bell"><i data-lucide="bell"></i></button>
+      <div class="me"><div class="avatar">OM</div><span>Olusola</span><i data-lucide="chevron-down" style="width:14px"></i></div>
+    </header>
+
+    <main class="page">
+      <div class="tabs">
+        <button class="active" data-tab="overview">Overview</button>
+        <button data-tab="add">Add Funds</button>
+        <button data-tab="history">Transaction History</button>
+      </div>
+
+      <!-- Overview -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="balance">
+          <div class="lbl">Available Balance</div>
+          <div class="amt" id="balance">₦85,000</div>
+          <div class="sub"><i data-lucide="trending-up" style="width:14px"></i> +₦2,500 cashback this month</div>
+          <div class="actions">
+            <button onclick="switchTab('add')"><i data-lucide="plus" style="width:16px"></i> Add Funds</button>
+            <button onclick="withdraw()"><i data-lucide="arrow-up-right" style="width:16px"></i> Withdraw</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="ico ico-red"><i data-lucide="arrow-up-right"></i></div><div class="v">₦62,750</div><div class="l">Total Spent</div></div>
+          <div class="stat"><div class="ico ico-yellow"><i data-lucide="arrow-down-left"></i></div><div class="v">₦152,500</div><div class="l">Total Added</div></div>
+          <div class="stat"><div class="ico ico-violet"><i data-lucide="wallet"></i></div><div class="v">₦2,500</div><div class="l">Cashback Earned</div></div>
+        </div>
+        <div class="panel">
+          <h3>Recent Transactions <a onclick="switchTab('history')">View All</a></h3>
+          <div id="recentList"></div>
+        </div>
+      </section>
+
+      <!-- Add Funds -->
+      <section class="tab-panel" id="tab-add">
+        <div class="card">
+          <h3>Enter Amount</h3>
+          <div class="amount-input">
+            <span class="naira">₦</span>
+            <input id="amtInput" type="number" placeholder="0.00" oninput="checkReady()" />
+          </div>
+          <div class="quick">
+            <button data-amt="5000">₦5,000</button>
+            <button data-amt="10000">₦10,000</button>
+            <button data-amt="20000">₦20,000</button>
+            <button data-amt="50000">₦50,000</button>
+            <button data-amt="100000">₦100,000</button>
+            <button data-amt="200000">₦200,000</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Payment Method</h3>
+          <div class="pm active" data-pm="card">
+            <div class="ico"><i data-lucide="credit-card"></i></div>
+            <div class="name">Debit / Credit Card</div>
+            <div class="radio"></div>
+          </div>
+          <div class="pm" data-pm="bank">
+            <div class="ico"><i data-lucide="building-2"></i></div>
+            <div class="name">Bank Transfer</div>
+            <div class="radio"></div>
+          </div>
+        </div>
+        <button class="continue" id="continueBtn" onclick="processFund()">Continue</button>
+      </section>
+
+      <!-- History -->
+      <section class="tab-panel" id="tab-history">
+        <div class="filters">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="credit">Credits</button>
+          <button data-filter="debit">Debits</button>
+        </div>
+        <div id="historyList"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <h4>Evemantik</h4>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <form class="subscribe" onsubmit="event.preventDefault();toast('Subscribed!');this.reset()">
+            <input type="email" placeholder="Your Email" required />
+            <button>Subscribe</button>
+          </form>
+        </div>
+        <div class="foot-col">
+          <a onclick="toast('Homepage')">Homepage</a>
+          <a onclick="toast('About Us')">About Us</a>
+          <a onclick="toast('How it works')">How it works</a>
+        </div>
+        <div class="foot-col social">
+          <a onclick="toast('X (Twitter)')"><span class="ico"><i data-lucide="twitter" style="width:16px;color:#fff"></i></span> X (Twitter)</a>
+          <a onclick="toast('Facebook')"><span class="ico"><i data-lucide="facebook" style="width:16px;color:#fff"></i></span> Facebook</a>
+          <a onclick="toast('Instagram')"><span class="ico"><i data-lucide="instagram" style="width:16px;color:#fff"></i></span> Instagram</a>
+          <a onclick="toast('LinkedIn')"><span class="ico"><i data-lucide="linkedin" style="width:16px;color:#fff"></i></span> Linkedin</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+          <a onclick="toast('Privacy Policy')">Privacy Policy</a>
+          <a onclick="toast('Terms and Conditions')">Terms and Conditions</a>
+          <a onclick="toast('Contact Support')">Contact Support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  lucide.createIcons();
+
+  // Data
+  let balance = 85000;
+  const transactions = [
+    {id:1,title:'Ticket Purchase – Afrobeats Festival',date:'Jun 10, 2026',amount:-45000,type:'debit',tag:'Ticket',tagColor:'#b45309',tagBg:'#fef3c7'},
+    {id:2,title:'Wallet Top-up',date:'Jun 8, 2026',amount:100000,type:'credit',tag:'Top-up',tagColor:'#16a34a',tagBg:'#dcfce7'},
+    {id:3,title:'Ticket Purchase – Lagos Tech Summit',date:'Jun 5, 2026',amount:-15000,type:'debit',tag:'Ticket',tagColor:'#b45309',tagBg:'#fef3c7'},
+    {id:4,title:'Refund – DevFest 2025',date:'May 30, 2026',amount:5000,type:'credit',tag:'Refund',tagColor:'#2563eb',tagBg:'#dbeafe'},
+    {id:5,title:'Ticket Purchase – Nigeria Art Weekend',date:'May 22, 2026',amount:-2000,type:'debit',tag:'Ticket',tagColor:'#b45309',tagBg:'#fef3c7'},
+    {id:6,title:'Wallet Top-up',date:'May 15, 2026',amount:50000,type:'credit',tag:'Top-up',tagColor:'#16a34a',tagBg:'#dcfce7'},
+    {id:7,title:'Service Fee',date:'May 15, 2026',amount:-750,type:'debit',tag:'Fee',tagColor:'#dc2626',tagBg:'#fde2e2'},
+    {id:8,title:'Promotional Cashback',date:'May 10, 2026',amount:2500,type:'credit',tag:'Reward',tagColor:'#7c3aed',tagBg:'#ede9fe'},
+  ];
+
+  const fmt = n => '₦' + Math.abs(n).toLocaleString();
+
+  function txRow(t, compact){
+    const isCredit = t.amount > 0;
+    const icoClass = isCredit ? 'ico-green' : 'ico-red';
+    const icon = isCredit ? 'arrow-down-left' : 'arrow-up-right';
+    const amtClass = isCredit ? 'pos' : 'neg';
+    const sign = isCredit ? '+' : '-';
+    return `<div class="${compact?'tx':'tx-row'}">
+      <div class="ico ${icoClass}"><i data-lucide="${icon}"></i></div>
+      <div class="info"><b>${t.title}</b><small>${t.date} <span style="background:${t.tagBg};color:${t.tagColor};padding:2px 8px;border-radius:6px;font-weight:600;font-size:11px;margin-left:4px">${t.tag}</span></small></div>
+      <div class="meta"><div class="amt ${amtClass}">${sign}${fmt(t.amount)}</div></div>
+    </div>`;
+  }
+
+  function renderRecent(){
+    document.getElementById('recentList').innerHTML = transactions.slice(0,4).map(t=>txRow(t,true)).join('');
+    lucide.createIcons();
+  }
+  let currentFilter='all';
+  function renderHistory(){
+    const list = transactions.filter(t => currentFilter==='all' || t.type===currentFilter);
+    document.getElementById('historyList').innerHTML = list.map(t=>txRow(t,false)).join('') || '<p style="color:#6b7280;text-align:center;padding:30px">No transactions</p>';
+    lucide.createIcons();
+  }
+
+  // Tabs
+  function switchTab(name){
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.id==='tab-'+name));
+  }
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+  // Filters
+  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    currentFilter = b.dataset.filter;
+    renderHistory();
+  }));
+
+  // Nav
+  document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+    document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.getElementById('pageTitle').textContent = a.dataset.nav;
+    document.getElementById('pageSub').textContent = a.dataset.sub;
+    if(a.dataset.nav !== 'Wallet') toast('Navigating to '+a.dataset.nav);
+    if(window.innerWidth<=820) toggleSidebar();
+  }));
+
+  // Quick amounts
+  document.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.quick button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('amtInput').value = b.dataset.amt;
+    checkReady();
+  }));
+
+  // PM
+  document.querySelectorAll('.pm').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.pm').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  }));
+
+  function checkReady(){
+    const v = parseFloat(document.getElementById('amtInput').value);
+    const btn = document.getElementById('continueBtn');
+    btn.classList.toggle('ready', v>0);
+  }
+  function processFund(){
+    const v = parseFloat(document.getElementById('amtInput').value);
+    if(!v || v<=0) return toast('Enter a valid amount');
+    balance += v;
+    transactions.unshift({id:Date.now(),title:'Wallet Top-up',date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),amount:v,type:'credit',tag:'Top-up',tagColor:'#16a34a',tagBg:'#dcfce7'});
+    document.getElementById('balance').textContent = fmt(balance);
+    document.getElementById('amtInput').value='';
+    document.getElementById('continueBtn').classList.remove('ready');
+    renderRecent(); renderHistory();
+    toast('Successfully added '+fmt(v)+' to your wallet');
+    switchTab('overview');
+  }
+  function withdraw(){
+    const a = prompt('Enter amount to withdraw (₦):');
+    const v = parseFloat(a);
+    if(!v||v<=0) return;
+    if(v>balance) return toast('Insufficient balance');
+    balance -= v;
+    transactions.unshift({id:Date.now(),title:'Withdrawal',date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),amount:-v,type:'debit',tag:'Withdraw',tagColor:'#dc2626',tagBg:'#fde2e2'});
+    document.getElementById('balance').textContent = fmt(balance);
+    renderRecent(); renderHistory();
+    toast('Withdrawal of '+fmt(v)+' initiated');
+  }
+
+  function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+
+  let toastT;
+  function toast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(()=>el.classList.remove('show'), 2400);
+  }
+
+  renderRecent();
+  renderHistory();
+</script>
+</body>
+</html>

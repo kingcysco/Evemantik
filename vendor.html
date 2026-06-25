@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evemantik – Vendor Marketplace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-orange: #F05A28;
+      --brand-dark:   #1A0E2E;
+      --brand-black:  #0D0720;
+      --brand-white:  #FFFFFF;
+      --text-primary: #111111;
+      --text-muted:   #6B7280;
+      --border:       #E5E7EB;
+      --bg-light:     #F9FAFB;
+      --sidebar-w:    270px;
+    }
+
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text-primary); background: #fff; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Page switching ───────────────────────────── */
+    .page { display: none; }
+    .page.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ── Sidebar ──────────────────────────────────── */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: #fff;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      /* z-index: 200; */
+      transition: transform .3s ease;
+      overflow-y: auto;
+    }
+    .sidebar-logo {
+      padding: 20px 20px 16px;
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo span { color: var(--brand-orange); }
+    .sidebar-nav { padding: 12px 0; flex: 1; }
+    .nav-item-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 20px;
+      color: var(--text-muted);
+      font-size: .875rem;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background .15s, color .15s;
+    }
+    .nav-item-link:hover { background: var(--bg-light); color: var(--text-primary); }
+    .nav-item-link.active { background: var(--brand-dark); color: #fff; font-weight: 600; }
+    .nav-item-link i { font-size: 1rem; width: 20px; }
+    .nav-section-label {
+      padding: 16px 20px 4px;
+      font-size: .7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+    .sidebar-unlock {
+      margin: 12px 16px;
+      padding: 14px;
+      background: var(--bg-light);
+      border-radius: 10px;
+      font-size: .8rem;
+    }
+    .sidebar-unlock p { color: var(--text-muted); margin-bottom: 10px; }
+    .btn-create {
+      background: var(--brand-orange);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: .85rem; font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-create:hover { opacity: .9; }
+    .sidebar-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      font-size: .8rem;
+    }
+    .avatar-sm {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--brand-dark);
+      color: #fff; font-size: .75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-user .user-info small { color: var(--text-muted); }
+
+    /* ── Topbar ───────────────────────────────────── */
+    .topbar {
+      position: fixed; top: 0; right: 0;
+      left: var(--sidebar-w);
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 24px;
+      z-index: 100;
+      gap: 16px;
+    }
+    .topbar-title { flex: 1; }
+    .topbar-title h5 { font-size: 1rem; font-weight: 700; margin: 0; }
+    .topbar-title small { color: var(--text-muted); font-size: .8rem; }
+    .topbar-search {
+      flex: 0 0 260px;
+      position: relative;
+    }
+    .topbar-search input {
+      width: 100%; padding: 8px 12px 8px 36px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: .85rem; background: var(--bg-light);
+      outline: none;
+    }
+    .topbar-search i {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: .9rem;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-notif {
+      position: relative; background: none; border: none;
+      font-size: 1.1rem; cursor: pointer; padding: 4px;
+      color: var(--text-primary);
+    }
+    .notif-badge {
+      position: absolute; top: 0; right: 0;
+      background: var(--brand-orange); color: #fff;
+      font-size: .6rem; width: 14px; height: 14px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .user-chip {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 10px 4px 4px;
+      border: 1px solid var(--border); border-radius: 20px;
+      font-size: .8rem; font-weight: 600; cursor: pointer;
+    }
+    .avatar-chip {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brand-dark); color: #fff;
+      font-size: .7rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hamburger {
+      display: none; background: none; border: none;
+      font-size: 1.3rem; cursor: pointer; padding: 4px;
+    }
+
+    /* ── Main content wrapper ─────────────────────── */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      margin-top: 64px;
+      flex: 1;
+      display: flex; flex-direction: column;
+    }
+    .content-area { padding: 24px; flex: 1; }
+
+    /* ── Vendor Marketplace ───────────────────────── */
+    .marketplace-search {
+      display: flex; gap: 10px; margin-bottom: 16px;
+    }
+    .marketplace-search .search-wrap {
+      flex: 1; position: relative;
+    }
+    .marketplace-search input {
+      width: 100%; padding: 10px 14px 10px 38px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: .9rem; outline: none;
+    }
+    .marketplace-search input:focus { border-color: var(--brand-orange); }
+    .marketplace-search .si { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .btn-filter {
+      border: 1px solid var(--border); background: #fff;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      font-size: 1rem; color: var(--text-muted);
+    }
+    .btn-filter:hover { background: var(--bg-light); }
+
+    /* Category pills */
+    .category-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pill {
+      padding: 6px 14px; border-radius: 20px;
+      border: 1px solid var(--border); background: #fff;
+      font-size: .8rem; cursor: pointer;
+      transition: all .15s;
+    }
+    .pill:hover { border-color: var(--text-primary); }
+    .pill.active { background: var(--brand-dark); color: #fff; border-color: var(--brand-dark); font-weight: 600; }
+
+    /* Vendor grid */
+    .vendor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 992px) { .vendor-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 576px)  { .vendor-grid { grid-template-columns: 1fr; } }
+
+    .vendor-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; background: #fff;
+      transition: box-shadow .2s;
+    }
+    .vendor-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.09); }
+    .vendor-card-img {
+      position: relative; height: 180px; overflow: hidden;
+    }
+    .vendor-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+    .vendor-card-img .img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #667eea22, #764ba222);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 2rem;
+    }
+    .badge-top-rated {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--brand-orange); color: #fff;
+      font-size: .7rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 4px;
+    }
+    .badge-rating {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,.65); color: #fff;
+      font-size: .75rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .badge-rating i { color: #FBBF24; font-size: .7rem; }
+
+    .vendor-card-body { padding: 14px; }
+    .vendor-meta { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .avatar-card {
+      width: 36px; height: 36px; border-radius: 50%;
+      font-size: .8rem; font-weight: 700; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .vendor-info h6 { font-size: .9rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 4px; }
+    .vendor-info h6 i { color: #3B82F6; font-size: .8rem; }
+    .vendor-info .cat-label { font-size: .75rem; color: var(--text-muted); }
+    .vendor-desc { font-size: .8rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.5; }
+    .vendor-location { font-size: .78rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+    .vendor-price { font-size: 1rem; font-weight: 800; margin-bottom: 2px; }
+    .vendor-reviews { font-size: .75rem; color: var(--text-muted); margin-bottom: 12px; }
+    .vendor-card-footer { display: flex; align-items: center; gap: 8px; }
+    .btn-msg {
+      border: 1px solid var(--border); background: #fff;
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-muted); flex-shrink: 0;
+    }
+    .btn-msg:hover { background: var(--bg-light); }
+    .btn-view-service {
+      flex: 1; background: var(--brand-dark); color: #fff;
+      border: none; padding: 9px 14px; border-radius: 8px;
+      font-size: .85rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: opacity .2s;
+    }
+    .btn-view-service:hover { opacity: .88; }
+
+    /* ── Service Detail Page ──────────────────────── */
+    .service-detail-wrap { max-width: 960px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: .85rem; cursor: pointer;
+      background: #fff; margin-bottom: 20px;
+      transition: background .15s;
+    }
+    .back-btn:hover { background: var(--bg-light); }
+
+    .service-hero {
+      width: 100%; height: 280px; border-radius: 12px;
+      overflow: hidden; background: linear-gradient(135deg, #2d1b69, #c4a882);
+      margin-bottom: 10px; position: relative;
+    }
+    .service-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 20px; }
+    .hero-dot {
+      width: 24px; height: 4px; border-radius: 2px;
+      background: var(--border);
+    }
+    .hero-dot.active { background: var(--brand-dark); }
+
+    .service-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+    @media (max-width: 768px) { .service-layout { grid-template-columns: 1fr; } }
+
+    .service-cat-tag {
+      display: inline-block; padding: 3px 10px;
+      border: 1px solid var(--border); border-radius: 4px;
+      font-size: .75rem; color: var(--text-muted); margin-bottom: 8px;
+    }
+    .service-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .service-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: .85rem; }
+    .service-rating .stars i { color: #FBBF24; font-size: .85rem; }
+    .service-rating .rating-num { font-weight: 700; }
+    .service-rating .review-count { color: var(--text-muted); }
+
+    .vendor-card-info {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-bottom: 20px;
+    }
+    .vendor-card-info .label { font-size: .75rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .vendor-card-inner { display: flex; align-items: center; justify-content: space-between; }
+    .vendor-card-left { display: flex; align-items: center; gap: 10px; }
+    .vendor-card-left h6 { font-size: .9rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 5px; }
+    .vendor-card-left h6 .verified { font-size: .7rem; background: #EFF6FF; color: #3B82F6; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+    .vendor-card-left small { color: var(--text-muted); font-size: .78rem; }
+    .btn-message-vendor {
+      border: 1px solid var(--border); background: #fff;
+      padding: 7px 14px; border-radius: 8px; font-size: .8rem;
+      cursor: pointer; display: flex; align-items: center; gap: 5px;
+      transition: background .15s;
+    }
+    .btn-message-vendor:hover { background: var(--bg-light); }
+
+    .about-section h6 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
+    .about-section p { font-size: .85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* Booking sidebar */
+    .booking-sidebar {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; position: sticky; top: 84px;
+    }
+    .booking-price { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+    .booking-price-sub { font-size: .8rem; color: var(--text-muted); margin-bottom: 14px; }
+    .booking-perks { list-style: none; margin-bottom: 18px; }
+    .booking-perks li {
+      font-size: .8rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 7px; margin-bottom: 6px;
+    }
+    .booking-perks li i { color: #10B981; font-size: .9rem; }
+    .booking-perks li i.bi-circle { color: var(--brand-orange); }
+    .booking-perks li i.bi-calendar3 { color: var(--brand-orange); }
+    .btn-request-service {
+      display: block; width: 100%;
+      background: var(--brand-dark); color: #fff;
+      border: none; padding: 11px;
+      border-radius: 8px; font-size: .9rem; font-weight: 700;
+      cursor: pointer; margin-bottom: 8px;
+      transition: opacity .2s;
+    }
+    .btn-request-service:hover { opacity: .88; }
+    .btn-contact-vendor {
+      display: block; width: 100%;
+      background: var(--brand-orange); color: #fff;
+      border: none; padding: 11px;
+      border-radius: 8px; font-size: .9rem; font-weight: 700;
+      cursor: pointer; margin-bottom: 10px;
+      transition: opacity .2s;
+    }
+    .btn-contact-vendor:hover { opacity: .88; }
+    .booking-note { font-size: .75rem; color: var(--text-muted); text-align: center; }
+
+    /* Reviews */
+    .reviews-section { margin-top: 28px; }
+    .reviews-section h6 { font-size: .95rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+    .reviews-section h6 i { color: #FBBF24; }
+    .review-card {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-bottom: 10px;
+    }
+    .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .review-header .name { font-size: .85rem; font-weight: 700; }
+    .review-header .date { font-size: .75rem; color: var(--text-muted); margin-left: auto; }
+    .review-stars i { color: #FBBF24; font-size: .75rem; }
+    .review-text { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-top: 6px; }
+
+    /* ── Request Service Page ─────────────────────── */
+    .request-wrap { max-width: 700px; }
+    .step-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .step-header h5 { font-size: 1.05rem; font-weight: 700; }
+    .step-label { font-size: .8rem; color: var(--text-muted); }
+    .step-bar {
+      height: 4px; background: var(--border); border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .step-bar-fill { height: 100%; background: var(--brand-dark); border-radius: 2px; width: 50%; }
+
+    .service-mini {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .service-mini .info h6 { font-size: .9rem; font-weight: 700; margin: 0; }
+    .service-mini .info small { color: var(--text-muted); font-size: .8rem; }
+
+    .form-section-label { font-size: .85rem; font-weight: 700; margin-bottom: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: .88rem; outline: none;
+      background: #fff;
+      transition: border-color .15s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--brand-dark); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    .btn-review-request {
+      display: block; width: 100%;
+      background: var(--brand-dark); color: #fff;
+      border: none; padding: 13px;
+      border-radius: 8px; font-size: .95rem; font-weight: 700;
+      cursor: pointer; margin-top: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: opacity .2s;
+    }
+    .btn-review-request:hover { opacity: .88; }
+
+    /* ── Footer ───────────────────────────────────── */
+    .site-footer {
+      background: var(--brand-dark);
+      width:100%;
+      color: #fff;
+      padding: 48px 24px 24px;
+      /* margin-left: var(--sidebar-w); */
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr auto auto;
+      gap: 32px; margin-bottom: 32px; align-items: start;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand h4 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+    .footer-brand p { font-size: .85rem; color: rgba(255,255,255,.6); max-width: 260px; margin-bottom: 20px; }
+    .footer-email { display: flex; gap: 8px; }
+    .footer-email input {
+      padding: 9px 14px; border-radius: 8px;
+      border: 1.5px solid var(--brand-orange); background: transparent;
+      color: #fff; font-size: .85rem; outline: none;
+      width: 200px;
+    }
+    .footer-email input::placeholder { color: rgba(255,255,255,.5); }
+    .btn-subscribe {
+      background: var(--brand-orange); color: #fff;
+      border: none; padding: 9px 18px; border-radius: 8px;
+      font-size: .85rem; font-weight: 700; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-subscribe:hover { opacity: .9; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-link-btn {
+      border: 1px solid rgba(255,255,255,.25); background: transparent;
+      color: #fff; padding: 8px 20px; border-radius: 8px;
+      font-size: .82rem; cursor: pointer; min-width: 130px;
+      transition: background .15s;
+    }
+    .footer-link-btn:hover { background: rgba(255,255,255,.1); }
+    .footer-social { display: flex; flex-direction: column; gap: 10px; }
+    .social-item { display: flex; align-items: center; gap: 8px; font-size: .82rem; cursor: pointer; }
+    .social-item i { font-size: 1rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: .78rem; color: rgba(255,255,255,.5);
+    }
+    .footer-bottom-links { display: flex; gap: 20px; }
+
+    /* ── Mobile overlay ───────────────────────────── */
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.4); z-index: 199;
+    }
+    .sidebar-overlay.show { display: block; }
+
+    /* ── Responsive sidebar ───────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .topbar { left: 0; }
+      .main-content { margin-left: 0; }
+      .site-footer { margin-left: 0; }
+      .hamburger { display: block; }
+    }
+
+    /* ── Showing count text ───────────────────────── */
+    .showing-count { font-size: .82rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    /* Avatar colors */
+    .av-bl { background: #1A0E2E; }
+    .av-gs { background: #9333EA; }
+    .av-sa { background: #0EA5E9; }
+    .av-mc { background: #DC2626; }
+    .av-ca { background: #D97706; }
+    .av-da { background: #059669; }
+    .av-ee { background: #6366F1; }
+    .av-er { background: #F59E0B; }
+    .av-ai { background: #3B82F6; }
+    .av-ec { background: #10B981; }
+    .av-ka { background: #8B5CF6; }
+    .av-ao { background: #1A0E2E; }
+    .av-th { background: #1A0E2E; }
+    .av-om { background: #374151; }
+    .av-z  { background: #1A0E2E; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">Eve<span>man</span>tik</div>
+  <nav class="sidebar-nav">
+    <a class="nav-item-link" onclick="showPage('marketplace')"><i class="bi bi-house"></i> Home</a>
+    <a class="nav-item-link" onclick="showPage('marketplace')"><i class="bi bi-compass"></i> Explore Events</a>
+    <a class="nav-item-link active" id="nav-marketplace" onclick="showPage('marketplace')"><i class="bi bi-bag"></i> Vendor Marketplace</a>
+    <a class="nav-item-link"><i class="bi bi-ticket"></i> My Tickets</a>
+    <a class="nav-item-link"><i class="bi bi-bookmark"></i> Saved Events</a>
+    <a class="nav-item-link"><i class="bi bi-wallet2"></i> Wallet</a>
+    <a class="nav-item-link"><i class="bi bi-chat"></i> Messages</a>
+    <a class="nav-item-link"><i class="bi bi-bell"></i> Notification</a>
+    <a class="nav-item-link"><i class="bi bi-person"></i> Profile</a>
+
+    <div class="nav-section-label">Vendor</div>
+    <a class="nav-item-link"><i class="bi bi-speedometer2"></i> Vendor Dashboard</a>
+    <a class="nav-item-link"><i class="bi bi-grid"></i> My Services</a>
+    <a class="nav-item-link"><i class="bi bi-plus-circle"></i> Add Services</a>
+    <a class="nav-item-link"><i class="bi bi-journal-text"></i> Vendor Bookings</a>
+    <a class="nav-item-link"><i class="bi bi-calendar-check"></i> Booking Request</a>
+    <a class="nav-item-link"><i class="bi bi-headset"></i> Contact & Support</a>
+  </nav>
+
+  <div class="sidebar-unlock">
+    <strong style="font-size:.82rem;">Unlock Organizer</strong>
+    <p>Create your first event to unlock organizer tools</p>
+    <button class="btn-create">Create Event</button>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="avatar-sm av-ao">AO</div>
+    <div class="user-info">
+      <div style="font-weight:600;font-size:.82rem;">Adekunle Ola</div>
+      <small>Vendor</small>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 1 – VENDOR MARKETPLACE
+════════════════════════════════════════════════ -->
+<div class="page active" id="page-marketplace">
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="hamburger" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+    <div class="topbar-title">
+      <h5>Vendor Marketplace</h5>
+      <small>Find trusted service providers for your event</small>
+    </div>
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search events, people..." />
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-notif"><i class="bi bi-bell"></i><span class="notif-badge">3</span></button>
+      <div class="user-chip">
+        <div class="avatar-chip av-om">OM</div>
+        Olusola <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="content-area">
+      <!-- Marketplace search bar -->
+      <div class="marketplace-search">
+        <div class="search-wrap">
+          <i class="bi bi-search si"></i>
+          <input type="text" id="marketplaceSearchInput" placeholder="Search vendors by name or category..." oninput="filterVendors()" />
+        </div>
+        <button class="btn-filter"><i class="bi bi-sliders"></i></button>
+      </div>
+
+      <!-- Category pills -->
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="all" onclick="selectCategory(this,'all')">All (8)</button>
+        <button class="pill" data-cat="Catering" onclick="selectCategory(this,'Catering')">Catering</button>
+        <button class="pill" data-cat="Photography" onclick="selectCategory(this,'Photography')">Photography</button>
+        <button class="pill" data-cat="Decoration" onclick="selectCategory(this,'Decoration')">Decoration</button>
+        <button class="pill" data-cat="Makeup" onclick="selectCategory(this,'Makeup')">Makeup</button>
+        <button class="pill" data-cat="Sound & Lighting" onclick="selectCategory(this,'Sound & Lighting')">Sound & Lighting</button>
+        <button class="pill" data-cat="Security" onclick="selectCategory(this,'Security')">Security</button>
+        <button class="pill" data-cat="MC/Host" onclick="selectCategory(this,'MC/Host')">MC/Host</button>
+      </div>
+
+      <p class="showing-count" id="showingCount">Showing 8 vendors</p>
+
+      <!-- Vendor grid -->
+      <div class="vendor-grid" id="vendorGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Evemantik</h4>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <div class="footer-email">
+            <input type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="footer-links">
+          <button class="footer-link-btn">Homepage</button>
+          <button class="footer-link-btn">About Us</button>
+          <button class="footer-link-btn">How it works</button>
+        </div>
+        <div class="footer-social">
+          <div class="social-item"><i class="bi bi-twitter-x"></i> X (Twitter)</div>
+          <div class="social-item"><i class="bi bi-facebook"></i> Facebook</div>
+          <div class="social-item"><i class="bi bi-instagram"></i> Instagram</div>
+          <div class="social-item"><i class="bi bi-linkedin"></i> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <div class="footer-bottom-links">
+          <span>Privacy Policy</span>
+          <span>Terms and Conditions</span>
+          <span>Contact Support</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 2 – SERVICE DETAIL
+════════════════════════════════════════════════ -->
+<div class="page" id="page-service-detail">
+  <header class="topbar">
+    <button class="hamburger" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+    <div class="topbar-title">
+      <h5>Service Details</h5>
+      <small>View vendor service information</small>
+    </div>
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search events, people..." />
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-notif"><i class="bi bi-bell"></i></button>
+      <div class="user-chip">
+        <div class="avatar-chip av-z">Z</div>
+        Zheey <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="content-area">
+      <div class="service-detail-wrap">
+        <button class="back-btn" onclick="showPage('marketplace')">
+          <i class="bi bi-arrow-left"></i> Back
+        </button>
+
+        <!-- Hero image -->
+        <div class="service-hero">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#2d1b69 0%,#c4a882 100%);display:flex;align-items:center;justify-content:center;">
+            <i class="bi bi-camera" style="font-size:3rem;color:rgba(255,255,255,.3);"></i>
+          </div>
+        </div>
+        <div class="hero-dots">
+          <div class="hero-dot active"></div>
+          <div class="hero-dot"></div>
+          <div class="hero-dot"></div>
+        </div>
+
+        <div class="service-layout">
+          <!-- Left: details -->
+          <div>
+            <span class="service-cat-tag">Photography &amp; Video</span>
+            <h2 class="service-title">Event Photography &amp; Video</h2>
+            <div class="service-rating">
+              <span class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span>
+              <span class="rating-num">4.8</span>
+              <span class="review-count">(41 reviews)</span>
+            </div>
+
+            <div class="vendor-card-info">
+              <div class="label">Vendor</div>
+              <div class="vendor-card-inner">
+                <div class="vendor-card-left">
+                  <div class="avatar-card av-bl">BL</div>
+                  <div>
+                    <h6>Bright Lens Photography <span class="verified">✓ VERIFIED</span></h6>
+                    <small><i class="bi bi-geo-alt"></i> Victoria Island, Lagos &nbsp;·&nbsp; Since 2022</small>
+                  </div>
+                </div>
+                <button class="btn-message-vendor"><i class="bi bi-chat"></i> Message</button>
+              </div>
+            </div>
+
+            <div class="about-section">
+              <h6>About This Service</h6>
+              <p>Full-day event photography and videography coverage. We capture every moment of your special day from setup to final goodbye. Our team of professional photographers and videographers use state-of-the-art equipment to deliver stunning visuals.</p>
+              <br>
+              <p>Package includes:<br>
+              • Full-day coverage (up to 12 hours)<br>
+              • 2 photographers + 1 videographer<br>
+              • Edited photo gallery (300+ images) within 48 hours<br>
+              • 3–5 minute highlight reel<br>
+              • Raw footage on request<br>
+              • Online gallery for easy sharing and download</p>
+            </div>
+
+            <!-- Reviews -->
+            <div class="reviews-section">
+              <h6><i class="bi bi-star-fill"></i> Reviews (3)</h6>
+
+              <div class="review-card">
+                <div class="review-header">
+                  <div class="avatar-sm av-ai">AI</div>
+                  <span class="name">Adaeze Ibe</span>
+                  <span class="date">May 2026</span>
+                </div>
+                <div class="review-stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="review-text">Absolutely stunning photos! The team was professional, unobtrusive and captured every emotion beautifully. The delivery was also super fast – got our gallery within 36 hours.</p>
+              </div>
+
+              <div class="review-card">
+                <div class="review-header">
+                  <div class="avatar-sm av-ec">EC</div>
+                  <span class="name">Emeka Chukwu</span>
+                  <span class="date">April, 2026</span>
+                </div>
+                <div class="review-stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="review-text">Bright Lens covered our product launch event. The highlight reel was cinematic quality. Every speaker, every reaction, every moment. Highly recommend for corporate events.</p>
+              </div>
+
+              <div class="review-card">
+                <div class="review-header">
+                  <div class="avatar-sm av-ka">KA</div>
+                  <span class="name">Kemi Adeyemi</span>
+                  <span class="date">Mar, 2026</span>
+                </div>
+                <div class="review-stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="review-text">Great service overall. Photos were excellent. The only minor issue was they arrived 15 minutes late but made up for it by staying an extra hour. Would book again.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: booking sidebar -->
+          <div class="booking-sidebar">
+            <div class="booking-price">₦80,000</div>
+            <div class="booking-price-sub">per event · negotiable for large events</div>
+            <ul class="booking-perks">
+              <li><i class="bi bi-check-circle-fill"></i> 48h photo delivery guarantee</li>
+              <li><i class="bi bi-circle" style="color:var(--brand-orange);"></i> Secure payment via Evemantik</li>
+              <li><i class="bi bi-calendar3" style="color:var(--brand-orange);"></i> Free date consultation</li>
+            </ul>
+            <button class="btn-request-service" onclick="showPage('request-service')">Request Service</button>
+            <button class="btn-contact-vendor">Contact Vendor</button>
+            <p class="booking-note">No payment charged until booking is confirmed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Evemantik</h4>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <div class="footer-email">
+            <input type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="footer-links">
+          <button class="footer-link-btn">Homepage</button>
+          <button class="footer-link-btn">About Us</button>
+          <button class="footer-link-btn">How it works</button>
+        </div>
+        <div class="footer-social">
+          <div class="social-item"><i class="bi bi-twitter-x"></i> X (Twitter)</div>
+          <div class="social-item"><i class="bi bi-facebook"></i> Facebook</div>
+          <div class="social-item"><i class="bi bi-instagram"></i> Instagram</div>
+          <div class="social-item"><i class="bi bi-linkedin"></i> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <div class="footer-bottom-links">
+          <span>Privacy Policy</span>
+          <span>Terms and Conditions</span>
+          <span>Contact Support</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 3 – REQUEST SERVICE (STEP 1 of 2)
+════════════════════════════════════════════════ -->
+<div class="page" id="page-request-service">
+  <header class="topbar">
+    <button class="hamburger" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+    <div class="topbar-title">
+      <h5>Request Service</h5>
+      <small>Send a booking request to this vendor</small>
+    </div>
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search events, people..." />
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-notif"><i class="bi bi-bell"></i><span class="notif-badge">1</span></button>
+      <div class="user-chip">
+        <div class="avatar-chip av-th">Th</div>
+        Thowo <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="content-area">
+      <div class="request-wrap">
+        <button class="back-btn" onclick="showPage('service-detail')">
+          <i class="bi bi-arrow-left"></i> Back
+        </button>
+
+        <div class="step-header">
+          <h5>Request Service</h5>
+          <span class="step-label">Step 1 of 2</span>
+        </div>
+        <div class="step-bar"><div class="step-bar-fill"></div></div>
+
+        <!-- Service mini card -->
+        <div class="service-mini">
+          <div class="avatar-card av-bl" style="width:44px;height:44px;font-size:.85rem;">BL</div>
+          <div class="info">
+            <h6>Event Photography &amp; Video</h6>
+            <small>Bright Lens Photography · ₦80,000</small>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <p class="form-section-label">Event Information</p>
+
+        <div class="form-group">
+          <label>Event Name</label>
+          <input type="text" id="f-event-name" placeholder="e.g. Lagos Tech Summit 2026" value="Lagos Tech Summit 2026" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="f-event-date" />
+          </div>
+          <div class="form-group">
+            <label>Start Time</label>
+            <input type="time" id="f-start-time" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Venue / Location</label>
+          <input type="text" id="f-venue" placeholder="e.g. Landmark Event Centre, Victoria Island" value="Landmark Event Centre, Victoria Island" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expected Guests</label>
+            <input type="number" id="f-guests" placeholder="0" value="350" />
+          </div>
+          <div class="form-group">
+            <label>Your Budget (₦)</label>
+            <input type="number" id="f-budget" placeholder="0" value="150000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="f-notes" placeholder="Any special requirements, preferences, or details the vendor should know..."></textarea>
+        </div>
+
+        <button class="btn-review-request" onclick="handleReviewRequest()">
+          Review Request <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Evemantik</h4>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <div class="footer-email">
+            <input type="email" placeholder="Your Email" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+        <div class="footer-links">
+          <button class="footer-link-btn">Homepage</button>
+          <button class="footer-link-btn">About Us</button>
+          <button class="footer-link-btn">How it works</button>
+        </div>
+        <div class="footer-social">
+          <div class="social-item"><i class="bi bi-twitter-x"></i> X (Twitter)</div>
+          <div class="social-item"><i class="bi bi-facebook"></i> Facebook</div>
+          <div class="social-item"><i class="bi bi-instagram"></i> Instagram</div>
+          <div class="social-item"><i class="bi bi-linkedin"></i> Linkedin</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <div class="footer-bottom-links">
+          <span>Privacy Policy</span>
+          <span>Terms and Conditions</span>
+          <span>Contact Support</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ─── Vendor Data ─────────────────────────────── */
+const vendors = [
+  {
+    id: 'bl',
+    initials: 'BL',
+    avClass: 'av-bl',
+    name: 'Bright Lens Photography',
+    cat: 'Photography',
+    desc: 'Award-winning event photography and videography with same-day preview and 48h delivery guarantee.',
+    location: 'Victoria Island, Lagos',
+    price: '₦80,000',
+    reviews: 41,
+    rating: 4.9,
+    topRated: true
+  },
+  {
+    id: 'gs',
+    initials: 'GS',
+    avClass: 'av-gs',
+    name: 'Glam Studio by Titi',
+    cat: 'Makeup',
+    desc: 'Bridal and event makeup artistry. Glam looks that last all day and night. Trial sessions available.',
+    location: 'Yaba, Lagos',
+    price: '₦35,000',
+    reviews: 58,
+    rating: null,
+    topRated: false
+  },
+  {
+    id: 'sa',
+    initials: 'SA',
+    avClass: 'av-sa',
+    name: 'Sonique AV Productions',
+    cat: 'Sound & Lighting',
+    desc: 'Professional sound systems, LED screens, and dynamic lighting rigs for events up to 2,000 guests.',
+    location: 'Ikeja, Lagos',
+    price: '₦150,000+',
+    reviews: 24,
+    rating: null,
+    topRated: false
+  },
+  {
+    id: 'mc',
+    initials: 'MC',
+    avClass: 'av-mc',
+    name: 'MC Chizi Entertainment',
+    cat: 'MC/Host',
+    desc: 'Bilingual MC for corporate, social, and concert events. Fluent in English, Yoruba, and Igbo.',
+    location: 'Ajah, Lagos',
+    price: '₦50,000',
+    reviews: 45,
+    rating: null,
+    topRated: false
+  },
+  {
+    id: 'ca',
+    initials: 'CA',
+    avClass: 'av-ca',
+    name: "Chef Amaka's Catering",
+    cat: 'Catering',
+    desc: 'Authentic Nigerian and continental buffet catering for corporate and social events. Up to 500 pax.',
+    location: 'Lekki, Lagos',
+    price: '₦200,000',
+    reviews: 17,
+    rating: 4.7,
+    topRated: false
+  },
+  {
+    id: 'da',
+    initials: 'DA',
+    avClass: 'av-da',
+    name: 'Decor by Adunola',
+    cat: 'Decoration',
+    desc: 'Full venue decoration including floral arrangements, centrepieces, arches, and thematic concepts.',
+    location: 'Surulere, Lagos',
+    price: '₦120,000',
+    reviews: 32,
+    rating: 4.6,
+    topRated: false
+  },
+  {
+    id: 'ee',
+    initials: 'EE',
+    avClass: 'av-ee',
+    name: 'Eagle Eye Security',
+    cat: 'Security',
+    desc: 'Licensed security personnel for events of all sizes. Crowd management, VIP protection, and perimeter security.',
+    location: 'Ajah, Lagos',
+    price: '₦80,000',
+    reviews: 19,
+    rating: 4.5,
+    topRated: false
+  },
+  {
+    id: 'er',
+    initials: 'ER',
+    avClass: 'av-er',
+    name: 'EasyRide Event Logistics',
+    cat: 'Catering',
+    desc: 'Event logistics, guest transportation, and shuttle services across Lagos and surrounding areas.',
+    location: 'Mainland, Lagos',
+    price: '₦60,000',
+    reviews: 12,
+    rating: 4.4,
+    topRated: false
+  }
+];
+
+let currentCategory = 'all';
+
+/* ─── Render vendor cards ─────────────────────── */
+function renderVendors(list) {
+  const grid = document.getElementById('vendorGrid');
+  grid.innerHTML = '';
+  list.forEach(v => {
+    const ratingBadge = v.rating
+      ? `<div class="badge-rating"><i class="bi bi-star-fill"></i> ${v.rating}</div>`
+      : '';
+    const topBadge = v.topRated
+      ? `<div class="badge-top-rated">Top Rated</div>`
+      : '';
+
+    const card = document.createElement('div');
+    card.className = 'vendor-card';
+    card.innerHTML = `
+      <div class="vendor-card-img">
+        <div class="img-placeholder">
+          <i class="bi bi-image"></i>
+        </div>
+        ${topBadge}
+        ${ratingBadge}
+      </div>
+      <div class="vendor-card-body">
+        <div class="vendor-meta">
+          <div class="avatar-card ${v.avClass}">${v.initials}</div>
+          <div class="vendor-info">
+            <h6>${v.name} <i class="bi bi-patch-check-fill"></i></h6>
+            <div class="cat-label">${v.cat}</div>
+          </div>
+        </div>
+        <p class="vendor-desc">${v.desc}</p>
+        <div class="vendor-location"><i class="bi bi-geo-alt"></i> ${v.location}</div>
+        <div class="vendor-price">${v.price}</div>
+        <div class="vendor-reviews">${v.reviews} reviews</div>
+        <div class="vendor-card-footer">
+          <button class="btn-msg"><i class="bi bi-chat"></i></button>
+          <button class="btn-view-service" onclick="viewService('${v.id}')">View Service <i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Update count
+  const cat = currentCategory === 'all' ? '' : ` in ${currentCategory}`;
+  document.getElementById('showingCount').textContent = `Showing ${list.length} vendor${list.length !== 1 ? 's' : ''}${cat}`;
+}
+
+/* ─── Category filter ─────────────────────────── */
+function selectCategory(el, cat) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentCategory = cat;
+  filterVendors();
+}
+
+function filterVendors() {
+  const query = document.getElementById('marketplaceSearchInput').value.toLowerCase();
+  let list = vendors;
+  if (currentCategory !== 'all') {
+    list = list.filter(v => v.cat === currentCategory);
+  }
+  if (query) {
+    list = list.filter(v =>
+      v.name.toLowerCase().includes(query) ||
+      v.cat.toLowerCase().includes(query) ||
+      v.desc.toLowerCase().includes(query)
+    );
+  }
+  renderVendors(list);
+}
+
+/* ─── Page switching ──────────────────────────── */
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  window.scrollTo(0, 0);
+  closeSidebar();
+
+  // update sidebar active link
+  document.querySelectorAll('.nav-item-link').forEach(l => l.classList.remove('active'));
+  if (pageId === 'marketplace') {
+    document.getElementById('nav-marketplace').classList.add('active');
+  }
+}
+
+/* ─── View service ────────────────────────────── */
+function viewService(id) {
+  showPage('service-detail');
+}
+
+/* ─── Review request validation ──────────────── */
+function handleReviewRequest() {
+  const name  = document.getElementById('f-event-name').value.trim();
+  const date  = document.getElementById('f-event-date').value;
+  const time  = document.getElementById('f-start-time').value;
+  const venue = document.getElementById('f-venue').value.trim();
+
+  if (!name || !date || !time || !venue) {
+    alert('Please fill in Event Name, Date, Start Time, and Venue before continuing.');
+    return;
+  }
+  // In a real app this would navigate to step 2; for now acknowledge
+  alert('Request ready for review! (Step 2 coming soon)');
+}
+
+/* ─── Sidebar mobile ─────────────────────────── */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+/* ─── Init ────────────────────────────────────── */
+renderVendors(vendors);
+</script>
+</body>
+</html>

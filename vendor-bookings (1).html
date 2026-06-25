@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vendor Bookings · Evemantik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --bg:#f7f7fb; --card:#ffffff; --ink:#0d0f1a; --muted:#6b7280; --line:#ececf2;
+    --brand:#1a0b3b; --brand-2:#3a0ca3; --orange:#ff5a1f; --orange-2:#ff7a3a;
+    --green:#16a34a; --green-bg:#e7f8ee; --amber:#d97706; --amber-bg:#fff4e0;
+    --red:#dc2626; --red-bg:#fde7e7; --grey-bg:#f1f1f5; --radius:14px;
+    --shadow:0 1px 2px rgba(15,15,30,.04),0 8px 24px rgba(15,15,30,.05);
+    --sidebar:248px; --footer:#1c0a45;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input{font-family:inherit}
+
+  /* Layout */
+  .app{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:100vh}
+  /* Sidebar */
+  .sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:6px;padding:6px 8px 14px;font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .brand .e{color:var(--orange)}
+  .nav-section{font-size:11px;text-transform:uppercase;color:#9ca3af;letter-spacing:.08em;padding:14px 10px 6px;font-weight:600}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#1f2937;font-size:14px;font-weight:500;cursor:pointer;transition:.15s}
+  .nav-item:hover{background:#f4f4f8}
+  .nav-item.active{background:var(--brand);color:#fff}
+  .nav-item i{width:18px;height:18px;flex:0 0 18px}
+  .promo{margin-top:auto;background:#f6f4fb;border:1px solid #ece8f5;border-radius:14px;padding:14px}
+  .promo h4{margin:0 0 4px;font-size:13px}
+  .promo p{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.4}
+  .promo button{width:100%;background:var(--orange);color:#fff;font-weight:600;padding:10px;border-radius:10px;font-size:13px}
+  .user{display:flex;align-items:center;gap:10px;padding:12px 8px 4px;margin-top:10px;border-top:1px solid var(--line)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .user .meta{font-size:13px;font-weight:600;line-height:1.2}
+  .user .meta small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}
+
+  /* Main */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{display:flex;align-items:center;gap:16px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .hamburger{display:none;width:38px;height:38px;border-radius:8px;background:#f3f3f7;align-items:center;justify-content:center}
+  .titles{flex:1;min-width:0}
+  .titles h1{margin:0;font-size:17px;font-weight:700}
+  .titles p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .search{flex:0 1 320px;display:flex;align-items:center;gap:8px;background:#f3f3f7;border-radius:999px;padding:9px 14px}
+  .search input{border:0;background:none;outline:0;flex:1;font-size:13px;color:var(--ink)}
+  .icon-btn{width:38px;height:38px;border-radius:50%;background:#f3f3f7;display:grid;place-items:center;position:relative}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--orange);border:2px solid #fff}
+  .user-chip{display:flex;align-items:center;gap:8px;background:#f3f3f7;border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;font-weight:600}
+  .user-chip .avatar{width:28px;height:28px;font-size:10px}
+
+  .content{padding:24px 28px 40px;max-width:1280px;width:100%;margin:0 auto}
+  .page-h{margin:6px 0 18px}
+  .page-h h2{margin:0;font-size:20px;font-weight:700}
+  .page-h p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+
+  /* Stat cards */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat .n{font-size:26px;font-weight:800;line-height:1}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:6px}
+  .stat.purple .n{color:#6d28d9}
+  .stat.amber .n{color:var(--amber)}
+  .stat.green .n{color:var(--green)}
+  .stat.blue .n{color:#2563eb}
+
+  /* Tabs */
+  .tabs{display:inline-flex;background:#eef0f4;border-radius:999px;padding:4px;gap:2px;margin:8px 0 18px}
+  .tab{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;color:#52525b}
+  .tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+  /* Booking cards */
+  .list{display:flex;flex-direction:column;gap:14px}
+  .booking{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:48px 1fr auto;gap:16px;box-shadow:var(--shadow)}
+  .bk-avatar{width:48px;height:48px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px}
+  .bk-body{min-width:0}
+  .bk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bk-top h3{margin:0;font-size:15px;font-weight:700}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+  .badge i{width:13px;height:13px}
+  .b-accepted{background:var(--green-bg);color:var(--green)}
+  .b-pending{background:var(--amber-bg);color:var(--amber)}
+  .b-completed{background:var(--grey-bg);color:#52525b}
+  .b-rejected{background:var(--red-bg);color:var(--red)}
+  .bk-by{margin:4px 0 8px;color:var(--muted);font-size:13px}
+  .bk-meta{display:flex;flex-wrap:wrap;gap:14px;color:#4b5563;font-size:12.5px}
+  .bk-meta span{display:inline-flex;align-items:center;gap:5px}
+  .bk-meta i{width:14px;height:14px;color:#9ca3af}
+  .bk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:600;transition:.15s}
+  .btn i{width:14px;height:14px}
+  .btn-accept{background:#dcfce7;color:var(--green)}
+  .btn-accept:hover{background:#bbf7d0}
+  .btn-decline{background:#fee2e2;color:var(--red)}
+  .btn-decline:hover{background:#fecaca}
+  .btn-msg{background:#f1f1f5;color:#374151}
+  .btn-msg:hover{background:#e4e4ea}
+  .bk-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:14px;text-align:right;min-width:120px}
+  .price{font-size:18px;font-weight:800}
+  .code{color:var(--muted);font-size:12px;margin-top:2px}
+  .view{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .view i{width:14px;height:14px}
+  .view:hover{color:var(--brand-2)}
+
+  .empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:40px;text-align:center;color:var(--muted);font-size:14px}
+
+  /* Footer */
+  footer{background:var(--footer);color:#fff;margin-top:auto;padding:48px 28px 22px}
+  .f-wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:40px;align-items:start}
+  .f-brand h3{margin:0 0 12px;font-size:24px;font-weight:800}
+  .f-brand p{margin:0 0 18px;color:#cfc8e3;font-size:14px;line-height:1.6;max-width:360px}
+  .sub{display:flex;gap:10px;flex-wrap:wrap}
+  .sub input{flex:1;min-width:160px;padding:12px 14px;border-radius:8px;background:transparent;border:1.5px solid var(--orange);color:#fff;outline:0;font-size:13px}
+  .sub input::placeholder{color:#d4cce8}
+  .sub button{background:var(--orange);color:#fff;font-weight:600;padding:12px 22px;border-radius:8px}
+  .sub button:hover{background:var(--orange-2)}
+  .f-links{display:flex;flex-direction:column;gap:12px}
+  .f-links a{border:1.5px solid var(--orange);padding:12px;border-radius:8px;text-align:center;font-weight:600;font-size:13.5px;transition:.15s}
+  .f-links a:hover{background:var(--orange);color:#fff}
+  .f-social{display:flex;flex-direction:column;gap:14px}
+  .f-social a{display:flex;align-items:center;gap:10px;font-size:14px}
+  .f-social a i{width:18px;height:18px;color:var(--orange)}
+  .f-bottom{max-width:1280px;margin:36px auto 0;padding-top:22px;border-top:1px solid #2e1763;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px}
+  .f-bottom .links{display:flex;gap:32px;flex-wrap:wrap}
+  .f-bottom a:hover{color:var(--orange)}
+
+  /* Toast */
+  .toast{position:fixed;bottom:24px;right:24px;background:#0d0f1a;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.25s;z-index:1000;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  /* Overlay */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(10,10,20,.4);z-index:40}
+  .overlay.show{display:block}
+
+  /* Responsive */
+  @media (max-width:1080px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:fixed;left:0;top:0;width:280px;z-index:50;transform:translateX(-100%);transition:.25s;box-shadow:2px 0 24px rgba(0,0,0,.1)}
+    .sidebar.open{transform:translateX(0)}
+    .hamburger{display:flex}
+    .search{flex-basis:auto;flex:1}
+    .user-chip span:not(.avatar){display:none}
+    .f-wrap{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:640px){
+    .topbar{padding:14px 16px}
+    .content{padding:18px 16px 28px}
+    .search{display:none}
+    .booking{grid-template-columns:42px 1fr;padding:14px}
+    .bk-right{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .stat{padding:14px}
+    .stat .n{font-size:22px}
+    .tabs{width:100%;justify-content:space-between;display:flex}
+    .tab{flex:1;text-align:center;padding:8px 6px}
+    .f-bottom{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="e">E</span>vemantik</div>
+    <div class="nav-item" data-title="Home" data-sub="Welcome back"><i data-lucide="home"></i>Home</div>
+    <div class="nav-item" data-title="Explore Events" data-sub="Discover events near you"><i data-lucide="search"></i>Explore Events</div>
+    <div class="nav-item" data-title="Vendor Marketplace" data-sub="Find trusted vendors"><i data-lucide="store"></i>Vendor Marketplace</div>
+    <div class="nav-item" data-title="My Tickets" data-sub="Your purchased tickets"><i data-lucide="ticket"></i>My Tickets</div>
+    <div class="nav-item" data-title="Saved Events" data-sub="Events you bookmarked"><i data-lucide="bookmark"></i>Saved Events</div>
+    <div class="nav-item" data-title="Wallet" data-sub="Manage your funds"><i data-lucide="wallet"></i>Wallet</div>
+    <div class="nav-item" data-title="Messages" data-sub="Your conversations"><i data-lucide="message-square"></i>Messages</div>
+    <div class="nav-item" data-title="Notification" data-sub="Latest updates"><i data-lucide="bell"></i>Notification</div>
+    <div class="nav-item" data-title="Profile" data-sub="Manage your account"><i data-lucide="user"></i>Profile</div>
+
+    <div class="nav-section">Vendor</div>
+    <div class="nav-item" data-title="Vendor Dashboard" data-sub="Overview of your business"><i data-lucide="layout-dashboard"></i>Vendor Dashboard</div>
+    <div class="nav-item" data-title="My Services" data-sub="Services you offer"><i data-lucide="package"></i>My Services</div>
+    <div class="nav-item" data-title="Add Services" data-sub="Create a new listing"><i data-lucide="plus"></i>Add Services</div>
+    <div class="nav-item active" data-title="Vendor Bookings" data-sub="Manage booking requests from organizers"><i data-lucide="book-open"></i>Vendor Bookings</div>
+    <div class="nav-item" data-title="Booking Request" data-sub="New incoming requests"><i data-lucide="file-text"></i>Booking Request</div>
+    <div class="nav-item" data-title="Contact & Support" data-sub="We're here to help"><i data-lucide="headphones"></i>Contact & Support</div>
+
+    <div class="promo">
+      <h4>Unlock Organizer</h4>
+      <p>Create your first event to unlock organizer tools</p>
+      <button id="createEvent">Create Event</button>
+    </div>
+    <div class="user">
+      <div class="avatar">AO</div>
+      <div class="meta">Adekunle Ola<small>Vendor</small></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="titles">
+        <h1 id="pageTitle">Vendor Bookings</h1>
+        <p id="pageSub">Manage booking requests from organizers</p>
+      </div>
+      <div class="search"><i data-lucide="search" style="width:16px;height:16px;color:#9ca3af"></i><input id="searchInput" placeholder="Search events, people..." /></div>
+      <button class="icon-btn" id="notifBtn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot"></span></button>
+      <button class="user-chip" id="userBtn"><span class="avatar">AO</span><span>Adekunle</span><i data-lucide="chevron-down" style="width:14px;height:14px"></i></button>
+    </header>
+
+    <main class="content">
+      <div class="page-h">
+        <h2>Vendor Bookings</h2>
+        <p>Manage booking requests from event organizers</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat purple"><div class="n" id="stTotal">0</div><div class="l">Total bookings</div></div>
+        <div class="stat amber"><div class="n" id="stPending">0</div><div class="l">Pending bookings</div></div>
+        <div class="stat green"><div class="n" id="stAccepted">0</div><div class="l">Accepted bookings</div></div>
+        <div class="stat blue"><div class="n" id="stCompleted">0</div><div class="l">Completed bookings</div></div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="pending">Pending</button>
+        <button class="tab" data-filter="accepted">Accepted</button>
+        <button class="tab" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="list" id="bookingList"></div>
+    </main>
+
+    <footer>
+      <div class="f-wrap">
+        <div class="f-brand">
+          <h3>Evemantik</h3>
+          <p>Manage events, sell tickets, and connect with trusted vendors all in one place</p>
+          <form class="sub" id="subForm">
+            <input type="email" required placeholder="Your Email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="f-links">
+          <a href="#" data-foot="Homepage">Homepage</a>
+          <a href="#" data-foot="About Us">About Us</a>
+          <a href="#" data-foot="How it works">How it works</a>
+        </div>
+        <div class="f-social">
+          <a href="#" data-foot="X"><i data-lucide="x"></i>X (Twitter)</a>
+          <a href="#" data-foot="Facebook"><i data-lucide="facebook"></i>Facebook</a>
+          <a href="#" data-foot="Instagram"><i data-lucide="instagram"></i>Instagram</a>
+          <a href="#" data-foot="LinkedIn"><i data-lucide="linkedin"></i>Linkedin</a>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>2026 Evemantik All right reserved</span>
+        <div class="links">
+          <a href="#" data-foot="Privacy Policy">Privacy Policy</a>
+          <a href="#" data-foot="Terms and Conditions">Terms and Conditions</a>
+          <a href="#" data-foot="Contact Support">Contact Support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Data
+  const bookings = [
+    {id:'BK-001', initials:'FH', event:'Afrobeats Summer Festival', by:'Festival HQ Africa', svc:'Full AV & Sound Production', date:'Jul 12, 2026', loc:'Eko Convention Centre', guests:'800 guests', price:'₦150,000', status:'accepted'},
+    {id:'BK-002', initials:'KA', event:'Naija Entrepreneurs Night', by:'Kemi Adeyemi', svc:'Event Photography & Video', date:'Jun 28, 2026', loc:'Four Points Hotel, VI', guests:'150 guests', price:'₦80,000', status:'pending'},
+    {id:'BK-003', initials:'DT', event:'DevFest Lagos 2026', by:'DevFest Team', svc:'Full AV & Sound Production', date:'Jul 19, 2026', loc:'Google Office, VI', guests:'500 guests', price:'₦180,000', status:'pending'},
+    {id:'BK-004', initials:'AO', event:'Code & Coffee Meetup', by:'Alex Okonkwo', svc:'Event Photography & Video', date:'Jun 14, 2026', loc:'Co-Creation Hub, Yaba', guests:'80 guests', price:'₦80,000', status:'completed'},
+    {id:'BK-005', initials:'LF', event:'Lagos Fashion Week', by:'LFW Organizers', svc:'Event Photography & Video', date:'Oct 4, 2026', loc:'Eko Hotel & Suites', guests:'400 guests', price:'₦120,000', status:'rejected'},
+  ];
+
+  let currentFilter = 'all';
+  const list = document.getElementById('bookingList');
+
+  const badgeMap = {
+    accepted:{cls:'b-accepted', icon:'check-circle', label:'Accepted'},
+    pending:{cls:'b-pending', icon:'clock', label:'Pending'},
+    completed:{cls:'b-completed', icon:'check-circle', label:'Completed'},
+    rejected:{cls:'b-rejected', icon:'x-circle', label:'Rejected'},
+  };
+
+  function actionsFor(b){
+    if(b.status==='pending'){
+      return `
+        <button class="btn btn-accept" data-act="accept" data-id="${b.id}"><i data-lucide="check"></i>Accept Booking</button>
+        <button class="btn btn-decline" data-act="decline" data-id="${b.id}"><i data-lucide="x"></i>Decline</button>
+        <button class="btn btn-msg" data-act="message" data-id="${b.id}"><i data-lucide="message-square"></i>Message Organizer</button>`;
+    }
+    if(b.status==='accepted'){
+      return `<button class="btn btn-msg" data-act="message" data-id="${b.id}"><i data-lucide="message-square"></i>Message Organizer</button>`;
+    }
+    return '';
+  }
+
+  function render(){
+    const items = bookings.filter(b => currentFilter==='all' ? true : b.status===currentFilter);
+    if(!items.length){
+      list.innerHTML = `<div class="empty">No ${currentFilter==='all'?'':currentFilter+' '}bookings to show.</div>`;
+    } else {
+      list.innerHTML = items.map(b=>{
+        const bg = badgeMap[b.status];
+        return `
+        <article class="booking" data-id="${b.id}">
+          <div class="bk-avatar">${b.initials}</div>
+          <div class="bk-body">
+            <div class="bk-top">
+              <h3>${b.event}</h3>
+              <span class="badge ${bg.cls}"><i data-lucide="${bg.icon}"></i>${bg.label}</span>
+            </div>
+            <div class="bk-by">by ${b.by} · ${b.svc}</div>
+            <div class="bk-meta">
+              <span><i data-lucide="calendar"></i>${b.date}</span>
+              <span><i data-lucide="map-pin"></i>${b.loc}</span>
+              <span><i data-lucide="users"></i>${b.guests}</span>
+            </div>
+            <div class="bk-actions">${actionsFor(b)}</div>
+          </div>
+          <div class="bk-right">
+            <div><div class="price">${b.price}</div><div class="code">${b.id}</div></div>
+            <button class="view" data-act="view" data-id="${b.id}">View Details <i data-lucide="chevron-right"></i></button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    updateStats();
+    lucide.createIcons();
+  }
+
+  function updateStats(){
+    document.getElementById('stTotal').textContent = bookings.length;
+    document.getElementById('stPending').textContent = bookings.filter(b=>b.status==='pending').length;
+    document.getElementById('stAccepted').textContent = bookings.filter(b=>b.status==='accepted').length;
+    document.getElementById('stCompleted').textContent = bookings.filter(b=>b.status==='completed').length;
+  }
+
+  // Toast
+  let tTimer;
+  function toast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      currentFilter = t.dataset.filter;
+      render();
+    });
+  });
+
+  // Booking actions (delegated)
+  list.addEventListener('click', e=>{
+    const btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    const b = bookings.find(x=>x.id===id);
+    if(!b) return;
+    switch(btn.dataset.act){
+      case 'accept':
+        b.status='accepted';
+        toast(`Accepted booking ${id}`);
+        render(); break;
+      case 'decline':
+        b.status='rejected';
+        toast(`Declined booking ${id}`);
+        render(); break;
+      case 'message':
+        toast(`Messaging ${b.by}…`); break;
+      case 'view':
+        toast(`Opening details for ${id}`); break;
+    }
+  });
+
+  // Sidebar nav
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  function closeSidebar(){sidebar.classList.remove('open');overlay.classList.remove('show');}
+  document.getElementById('hamburger').addEventListener('click', ()=>{sidebar.classList.add('open');overlay.classList.add('show');});
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e=>{if(e.key==='Escape') closeSidebar();});
+
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.addEventListener('click', ()=>{
+      document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+      n.classList.add('active');
+      document.getElementById('pageTitle').textContent = n.dataset.title;
+      document.getElementById('pageSub').textContent = n.dataset.sub;
+      toast(`Navigated to ${n.dataset.title}`);
+      if(window.innerWidth<=900) closeSidebar();
+    });
+  });
+
+  // Topbar buttons
+  document.getElementById('createEvent').addEventListener('click', ()=>toast('Create Event flow coming soon'));
+  document.getElementById('notifBtn').addEventListener('click', ()=>toast('No new notifications'));
+  document.getElementById('userBtn').addEventListener('click', ()=>toast('Profile menu'));
+  document.getElementById('searchInput').addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ toast(`Searching "${e.target.value}"`); }
+  });
+
+  // Subscribe
+  document.getElementById('subForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    toast(`Subscribed ${input.value}`);
+    input.value='';
+  });
+
+  // Footer links
+  document.querySelectorAll('[data-foot]').forEach(a=>{
+    a.addEventListener('click', e=>{e.preventDefault();toast(`${a.dataset.foot} clicked`);});
+  });
+
+  // Init
+  render();
+  lucide.createIcons();
+</script>
+</body>
+</html>

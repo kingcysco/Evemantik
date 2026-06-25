@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Saved Events</title>
+
+<!-- Roboto -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+<link rel="stylesheet" href="/saved-events.css">
+</head>
+
+<body>
+
+<button class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div>
+
+            <div class="logo">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <span class="section-title">MAIN</span>
+
+            <nav>
+
+                <a href="#">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Explore Events
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-ticket"></i>
+                    My Tickets
+                </a>
+
+                <a href="#" class="active">
+                    <i class="fa-regular fa-bookmark"></i>
+                    Saved Events
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-message"></i>
+                    Messages
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-user"></i>
+                    Profile
+                </a>
+
+            </nav>
+
+            <div class="organizer">
+
+                <div class="title-row">
+                    <span>ORGANIZER</span>
+                    <span class="pro">PRO</span>
+                </div>
+
+                <nav>
+
+                    <a href="#">
+                        <i class="fa-solid fa-plus"></i>
+                        Create Event
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-regular fa-calendar"></i>
+                        My Events
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-users"></i>
+                        Attendee List
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-qrcode"></i>
+                        Ticket Management
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Analytics
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+        <div class="profile-box">
+            <div class="avatar">OY</div>
+
+            <div>
+                <small>Organizer</small>
+                <h4>Ola Yinka</h4>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <header class="header">
+
+            <div>
+                <h1>Saved Events</h1>
+                <p>Events you've bookmarked</p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        placeholder="Search events, people..."
+                    >
+                </div>
+
+                <button class="bell">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-pill">
+                    <div class="mini-avatar">OY</div>
+                    Ola
+                    <i class="fa-solid fa-angle-down"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="saved-count">
+            <i class="fa-regular fa-bookmark"></i>
+            <span>4 saved events</span>
+        </div>
+
+        <section class="events-grid">
+
+            <!-- CARD -->
+            <div class="event-card">
+
+                <div class="image-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1200" alt="">
+
+                    <span class="tag music">Music</span>
+
+                    <button class="bookmark">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </button>
+
+                    <div class="price">₦8,000</div>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Afrobeats Summer Festival 2026</h3>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Jul 12, 2026
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Eko Convention Centre, Lagos
+                    </p>
+
+                    <button class="view-btn">
+                        View Event
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="event-card">
+
+                <div class="image-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200">
+
+                    <span class="tag tech">Tech</span>
+
+                    <button class="bookmark">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </button>
+
+                    <div class="price">₦12,000</div>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Lagos Tech Summit 2026</h3>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Aug 3, 2026
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Landmark Event Centre, VI
+                    </p>
+
+                    <button class="view-btn">
+                        View Event
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="event-card">
+
+                <div class="image-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200">
+
+                    <span class="tag business">Business</span>
+
+                    <button class="bookmark">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </button>
+
+                    <div class="price">₦25,000</div>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Africa Business Forum</h3>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Sep 15, 2026
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Civic Centre, Victoria Island
+                    </p>
+
+                    <button class="view-btn">
+                        View Event
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="event-card">
+
+                <div class="image-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200">
+
+                    <span class="tag art">Art</span>
+
+                    <button class="bookmark">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </button>
+
+                    <div class="price">₦2,000</div>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Naija Art Weekend</h3>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Jun 21, 2026
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Nike Art Gallery, Lekki
+                    </p>
+
+                    <button class="view-btn">
+                        View Event
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="./saved-events.js"></script>
+
+</body>
+</html>
